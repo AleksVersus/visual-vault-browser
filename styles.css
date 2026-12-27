@@ -263,6 +263,16 @@
 	box-shadow: var(--shadow-s);
 }
 
+/* Hidden tile used to measure the grid's row height. */
+.mfb-tile.mfb-measure-probe {
+	position: absolute;
+	visibility: hidden;
+	pointer-events: none;
+	box-sizing: border-box;
+	left: -9999px;
+	top: 0;
+}
+
 .mfb-tile.is-selected {
 	border-color: var(--interactive-accent);
 	box-shadow: 0 0 0 2px var(--interactive-accent);

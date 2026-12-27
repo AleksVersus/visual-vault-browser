@@ -2961,16 +2961,10 @@ function measureVirtualMetrics(grid: HTMLElement): VirtualMetrics | null {
 	// so the probe must use the track width rather than a stretched column width.
 	const tileWidth = minTile;
 
-	const probe = createDiv({ cls: 'mfb-tile' });
+	const probe = createDiv({ cls: 'mfb-tile mfb-measure-probe' });
 	probe.createDiv({ cls: 'mfb-thumb' });
 	probe.createDiv({ cls: 'mfb-name', text: 'M' });
-	probe.style.position = 'absolute';
-	probe.style.visibility = 'hidden';
-	probe.style.pointerEvents = 'none';
-	probe.style.boxSizing = 'border-box';
 	probe.style.width = `${tileWidth}px`;
-	probe.style.left = '-9999px';
-	probe.style.top = '0';
 	grid.appendChild(probe);
 	const measuredHeight = probe.getBoundingClientRect().height;
 	probe.remove();

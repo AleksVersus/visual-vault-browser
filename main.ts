@@ -136,12 +136,14 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 
 	async openBrowser(folderPath: string): Promise<void> {
 		const leaf = this.app.workspace.getLeaf('tab');
+		// `active: true` already brings the new tab to the foreground, so
+		// `revealLeaf()` (which needs a newer `minAppVersion` for its Promise
+		// return type) is not required here.
 		await leaf.setViewState({
 			type: VIEW_TYPE_VAULT_BROWSER,
 			active: true,
 			state: { folderPath: normalizeFolderPath(folderPath) },
 		});
-		await this.app.workspace.revealLeaf(leaf);
 	}
 
 	/**
