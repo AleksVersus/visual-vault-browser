@@ -565,8 +565,7 @@ export class VaultBrowserView extends ItemView {
 
 		if (this.virtualActive) {
 			this.teardownVirtualization();
-			grid.style.paddingTop = '';
-			grid.style.paddingBottom = '';
+			grid.setCssProps({ 'padding-top': '', 'padding-bottom': '' });
 		}
 		this.renderAllTiles();
 		this.updateEmptyState();
@@ -656,8 +655,7 @@ export class VaultBrowserView extends ItemView {
 				this.tiles.delete(path);
 			}
 			this.parentTile?.remove();
-			grid.style.paddingTop = '';
-			grid.style.paddingBottom = '';
+			grid.setCssProps({ 'padding-top': '', 'padding-bottom': '' });
 			return;
 		}
 
@@ -725,8 +723,10 @@ export class VaultBrowserView extends ItemView {
 			grid.insertBefore(tile, reference);
 		}
 
-		grid.style.paddingTop = `${startRow * metrics.stride}px`;
-		grid.style.paddingBottom = `${(totalRows - endRow) * metrics.stride}px`;
+		grid.setCssProps({
+			'padding-top': `${startRow * metrics.stride}px`,
+			'padding-bottom': `${(totalRows - endRow) * metrics.stride}px`,
+		});
 	}
 
 	private renderAllTiles(): void {
@@ -2964,7 +2964,7 @@ function measureVirtualMetrics(grid: HTMLElement): VirtualMetrics | null {
 	const probe = createDiv({ cls: 'mfb-tile mfb-measure-probe' });
 	probe.createDiv({ cls: 'mfb-thumb' });
 	probe.createDiv({ cls: 'mfb-name', text: 'M' });
-	probe.style.width = `${tileWidth}px`;
+	probe.setCssProps({ width: `${tileWidth}px` });
 	grid.appendChild(probe);
 	const measuredHeight = probe.getBoundingClientRect().height;
 	probe.remove();
