@@ -2639,7 +2639,7 @@ export class VaultBrowserView extends ItemView {
 				.getThumbnail(file)
 				.then((url) => {
 					if (!url || cancelled || !tile.isConnected) return;
-					const img = tile.ownerDocument.createElement('img');
+					const img = createEl('img');
 					img.decoding = 'async';
 					img.draggable = false;
 					img.alt = file.name;
