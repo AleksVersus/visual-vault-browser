@@ -1,0 +1,28 @@
+{
+  "name": "visual-vault-browser",
+  "version": "1.1.0",
+  "description": "Visual vault browser plugin for Obsidian",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production && node scripts/deploy.mjs && node scripts/release.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "release": "node scripts/release.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "gallery",
+    "file-browser"
+  ],
+  "author": "AleksVersus",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "node-unrar-js": "^2.0.2"
+  }
+}
