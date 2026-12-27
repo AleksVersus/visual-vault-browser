@@ -235,6 +235,8 @@
 	grid-template-columns: repeat(auto-fill, var(--mfb-tile-min));
 	align-content: start;
 	gap: var(--mfb-grid-gap);
+	padding-top: var(--mfb-virtual-pad-top, 0px);
+	padding-bottom: var(--mfb-virtual-pad-bottom, 0px);
 }
 
 .mfb-grid.is-empty {

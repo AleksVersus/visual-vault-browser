@@ -1,6 +1,6 @@
 {
   "name": "visual-vault-browser",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Visual vault browser plugin for Obsidian",
   "main": "dist/main.js",
   "scripts": {

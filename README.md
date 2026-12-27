@@ -5,7 +5,7 @@ English | [Русский](README_RU.md)
 A visual grid browser for folders in Obsidian, handy for managing images, references and other media assets. It never creates service files in your vault.
 
 - **Plugin id:** `visual-vault-browser`
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Requires:** Obsidian 1.6.6+ (desktop)
 
 ![scr_](assets/screenshot.png)

@@ -565,7 +565,10 @@ export class VaultBrowserView extends ItemView {
 
 		if (this.virtualActive) {
 			this.teardownVirtualization();
-			grid.setCssProps({ 'padding-top': '', 'padding-bottom': '' });
+			grid.setCssProps({
+				'--mfb-virtual-pad-top': '',
+				'--mfb-virtual-pad-bottom': '',
+			});
 		}
 		this.renderAllTiles();
 		this.updateEmptyState();
@@ -655,7 +658,10 @@ export class VaultBrowserView extends ItemView {
 				this.tiles.delete(path);
 			}
 			this.parentTile?.remove();
-			grid.setCssProps({ 'padding-top': '', 'padding-bottom': '' });
+			grid.setCssProps({
+				'--mfb-virtual-pad-top': '',
+				'--mfb-virtual-pad-bottom': '',
+			});
 			return;
 		}
 
@@ -724,8 +730,8 @@ export class VaultBrowserView extends ItemView {
 		}
 
 		grid.setCssProps({
-			'padding-top': `${startRow * metrics.stride}px`,
-			'padding-bottom': `${(totalRows - endRow) * metrics.stride}px`,
+			'--mfb-virtual-pad-top': `${startRow * metrics.stride}px`,
+			'--mfb-virtual-pad-bottom': `${(totalRows - endRow) * metrics.stride}px`,
 		});
 	}
 
