@@ -639,7 +639,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	column-gap: 6px;
+	gap: 0 6px;
 	padding: 3px 0;
 	border-bottom: 1px solid var(--background-modifier-border);
 	font-size: var(--font-ui-small);
