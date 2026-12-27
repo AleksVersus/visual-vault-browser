@@ -26,7 +26,7 @@ interface WorkerScope {
 	postMessage(message: RarWorkerResponse, transfer?: Transferable[]): void;
 }
 
-const scope = globalThis as unknown as WorkerScope;
+const scope = self as unknown as WorkerScope;
 
 scope.onmessage = (event) => {
 	const request = event.data;

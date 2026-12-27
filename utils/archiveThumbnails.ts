@@ -285,10 +285,9 @@ async function createByteSource(app: App, file: TFile): Promise<ByteSource> {
 function getNodeFsPromises(): NodeFsPromises | null {
 	if (!Platform.isDesktopApp) return null;
 
-	const globalHost = globalThis as unknown as NodeRequireHost;
 	const windowHost = typeof window !== 'undefined' ? (window as unknown as NodeRequireHost) : null;
 	const bareRequire = typeof require === 'function' ? require : null;
-	const req = windowHost?.require ?? globalHost.require ?? bareRequire;
+	const req = windowHost?.require ?? bareRequire;
 	if (typeof req !== 'function') return null;
 
 	try {
