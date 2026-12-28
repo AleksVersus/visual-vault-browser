@@ -245,10 +245,20 @@ export class VaultBrowserView extends ItemView {
 
 	async onOpen(): Promise<void> {
 		this.isOpen = true;
+		this.contentEl.tabIndex = -1;
 		this.unsubscribeSettings = this.plugin.onSettingsChange(() => this.handleSettingsChange());
 		this.registerVaultEvents();
 		this.registerInteractionEvents();
 		this.render();
+	}
+
+	/**
+	 * Moves DOM focus back into the browser view so native controls (sort
+	 * dropdown, tile-size slider) cannot keep arrow keys trapped after use.
+	 */
+	focusBrowser(): void {
+		if (!this.isOpen) return;
+		this.contentEl.focus({ preventScroll: true });
 	}
 
 	async onClose(): Promise<void> {
@@ -467,6 +477,7 @@ export class VaultBrowserView extends ItemView {
 		select.value = this.sortMode;
 		select.addEventListener('change', () => {
 			if (isSortMode(select.value)) this.setSortMode(select.value);
+			this.focusBrowser();
 		});
 	}
 
@@ -491,6 +502,11 @@ export class VaultBrowserView extends ItemView {
 			const size = TILE_SIZE_ORDER[Number(slider.value)];
 			if (size) this.setTileSize(size);
 		});
+		// After pointer interaction the slider keeps focus and its handler
+		// would consider every arrow press an "editable" key. Return focus to
+		// the grid; keyboard users can still Tab into the slider and step it.
+		slider.addEventListener('pointerup', () => this.focusBrowser());
+		slider.addEventListener('pointercancel', () => this.focusBrowser());
 
 		this.updateSizeControlLabel(sizeControl);
 	}
@@ -795,8 +811,17 @@ export class VaultBrowserView extends ItemView {
 
 	private registerInteractionEvents(): void {
 		const doc = this.containerEl.ownerDocument;
-		this.registerDomEvent(doc, 'keydown', (event) => this.handleKeyDown(event));
+		// Capture phase so focused controls or child handlers cannot swallow
+		// view-level shortcuts before the browser sees them.
+		this.registerDomEvent(doc, 'keydown', (event) => this.handleKeyDown(event), true);
 		this.registerDomEvent(this.containerEl, 'click', (event) => this.handleContainerClick(event));
+		const activateFromBrowser = (): void => {
+			if (this.app.workspace.activeLeaf !== this.leaf) {
+				this.app.workspace.setActiveLeaf(this.leaf, { focus: false });
+			}
+		};
+		this.registerDomEvent(this.containerEl, 'mousedown', activateFromBrowser, true);
+		this.registerDomEvent(this.containerEl, 'focusin', activateFromBrowser, true);
 
 		// Safety net for tile drags: clear the state even if `dragend` is lost
 		// (e.g. the source tile was detached or the drop happened outside Obsidian).
@@ -837,7 +862,7 @@ export class VaultBrowserView extends ItemView {
 		if (!this.isOpen) return;
 		if (isEditableTarget(event.target)) return;
 		if (hasOpenModal(this.containerEl.ownerDocument)) return;
-		if (this.app.workspace.getActiveViewOfType(VaultBrowserView) !== this) return;
+		if (!this.isKeyboardTarget(event)) return;
 
 		const mod = event.ctrlKey || event.metaKey;
 		const noModifiers = !event.ctrlKey && !event.metaKey && !event.altKey;
@@ -882,6 +907,18 @@ export class VaultBrowserView extends ItemView {
 			event.stopPropagation();
 			void this.trashEntries(entries);
 		}
+	}
+
+	/**
+	 * A view owns keyboard shortcuts when its leaf is the workspace active
+	 * leaf, or when the event/active element is inside this view (popout
+	 * windows and clicks that have not yet propagated to the workspace).
+	 */
+	private isKeyboardTarget(event: KeyboardEvent): boolean {
+		if (this.app.workspace.activeLeaf === this.leaf) return true;
+		const active = this.containerEl.ownerDocument.activeElement;
+		if (active instanceof Node && this.containerEl.contains(active)) return true;
+		return event.target instanceof Node && this.containerEl.contains(event.target);
 	}
 
 	private moveSelectionByArrow(key: ArrowKey, extend: boolean): void {
@@ -2561,7 +2598,7 @@ export class VaultBrowserView extends ItemView {
 				return;
 			}
 			this.selectOnly(file.path);
-			void this.plugin.openFile(file);
+			void this.plugin.openFile(file, this.leaf);
 		});
 		this.attachFileDrag(tile, file);
 		this.attachContextMenu(tile, file);
@@ -2921,7 +2958,11 @@ function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 function hasOpenModal(doc: Document): boolean {
-	return doc.querySelector('.modal-container') !== null;
+	for (const modal of Array.from(doc.querySelectorAll<HTMLElement>('.modal-container'))) {
+		if (modal.classList.contains('is-hidden')) continue;
+		if (modal.getClientRects().length > 0) return true;
+	}
+	return false;
 }
 
 function isWithinTile(target: EventTarget | null): boolean {

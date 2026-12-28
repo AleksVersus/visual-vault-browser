@@ -12,6 +12,11 @@
 	overflow: hidden;
 }
 
+.workspace-leaf-content .mfb-root:focus,
+.workspace-leaf-content .mfb-root:focus-visible {
+	outline: none;
+}
+
 .workspace-leaf-content .mfb-root[data-tile-size="compact"] {
 	--mfb-tile-min: 110px;
 	--mfb-grid-gap: 8px;

@@ -154,8 +154,12 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 		).revealLeaf;
 		if (typeof revealLeaf === 'function') {
 			await revealLeaf.call(workspace, leaf);
-		} else {
+		}
+		if (workspace.activeLeaf !== leaf) {
 			workspace.setActiveLeaf(leaf, { focus: true });
+		}
+		if (leaf.view instanceof VaultBrowserView) {
+			leaf.view.focusBrowser();
 		}
 	}
 
@@ -168,11 +172,29 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 	 * - files Obsidian cannot render natively never touch the viewer tab and are
 	 *   opened with the OS default application.
 	 */
-	async openFile(file: TFile): Promise<void> {
+	async openFile(file: TFile, sourceLeaf?: WorkspaceLeaf): Promise<void> {
 		if (isMediaFile(file)) {
-			const leaf = this.getReusableViewerLeaf() ?? this.app.workspace.getLeaf('tab');
+			const workspace = this.app.workspace;
+			const sourceWasActive = sourceLeaf !== undefined && workspace.activeLeaf === sourceLeaf;
+			const reusableViewer = this.getReusableViewerLeaf();
+			const leaf = reusableViewer ?? workspace.getLeaf('tab');
 			if (await this.openFileInLeaf(leaf, file)) {
 				this.lastViewerLeaf = leaf;
+				// Reusing a preview tab in another split must show the new media
+				// without permanently stealing keyboard focus from the browser.
+				// Otherwise the first click on a tile makes arrows and shortcuts
+				// stop working in the browser until the user clicks it again.
+				if (
+					sourceWasActive &&
+					sourceLeaf &&
+					reusableViewer !== null &&
+					leaf.parent !== sourceLeaf.parent
+				) {
+					workspace.setActiveLeaf(sourceLeaf, { focus: true });
+					if (sourceLeaf.view instanceof VaultBrowserView) {
+						sourceLeaf.view.focusBrowser();
+					}
+				}
 			}
 			return;
 		}
@@ -226,7 +248,13 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 			return remembered;
 		}
 
-		return null;
+		// The workspace may be restored with a non-media leaf active, so the
+		// remembered viewer can be missing even though a media tab is open.
+		let found: WorkspaceLeaf | null = null;
+		this.app.workspace.iterateAllLeaves((leaf) => {
+			if (found === null && this.isViewerLeaf(leaf)) found = leaf;
+		});
+		return found;
 	}
 
 	private isViewerLeaf(leaf: WorkspaceLeaf): boolean {
