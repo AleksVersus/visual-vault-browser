@@ -5,7 +5,7 @@ English | [Русский](README_RU.md)
 A visual grid browser for folders in Obsidian, handy for managing images, references and other media assets. It never creates service files in your vault.
 
 - **Plugin id:** `visual-vault-browser`
-- **Version:** 1.1.2
+- **Version:** 1.1.3
 - **Requires:** Obsidian 1.6.6+ (desktop)
 
 ![scr_](assets/screenshot.png)
@@ -16,13 +16,13 @@ A visual grid browser for folders in Obsidian, handy for managing images, refere
 - **Previews** — image and video thumbnails, archive covers for `.cbz`/`.cbr` and type icons for other files.
 - **Real-time sync** — tracks vault changes and keeps all open browser tabs up to date.
 - **Smart tab reuse** — opens images, video, audio and PDF in the last media viewer tab; non-native files open with the OS default app, and notes/canvases open in a new tab.
-- **Selection & keyboard** — click, Ctrl/Cmd-click or Shift-click to select; arrow keys move selection, Shift+arrows extend it, Backspace goes up, Ctrl/Cmd+A selects all, Ctrl/Cmd+X / Ctrl/Cmd+V cut and paste. Delete or the hover trash button moves selected items to trash.
+- **Selection & keyboard** — click, Ctrl/Cmd-click or Shift-click to select; arrow keys move selection, Shift+arrows extend it, Enter opens the active folder or opens the active file with the OS default app (for a multi-selection, the last selected tile is used), Backspace goes up, Ctrl/Cmd+A selects all, Ctrl/Cmd+X / Ctrl/Cmd+V cut and paste. Delete or the hover trash button moves selected items to trash.
 - **Drag & drop** — reorder tiles with custom per-folder order, move items onto folders or the `..` tile, or drag them to another browser tab, File Explorer, editor or canvas. Multi-selection is supported.
 - **Context menu** — Rename, Delete, Show in system explorer, Copy Obsidian URL.
 - **Sorting & layout** — Name / Date modified / Size / Custom sort and Compact / Normal / Large tiles per tab; large folders stay responsive.
 - **Batch rename** — rename selected files by template with live preview, conflict checks and swap/cycle handling. Assign a hotkey to **Batch rename selected files**.
 
-![vvb.mp4](assets/vvb.mp4)
+![vvb.mp4](assets/vvb.gif)
 
 ## Installation
 

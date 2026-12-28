@@ -276,7 +276,7 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 		}
 	}
 
-	private openInDefaultApp(file: TFile): void {
+	openInDefaultApp(file: TFile): void {
 		const app = this.app as InternalAppApi;
 		if (typeof app.openWithDefaultApp === 'function') {
 			app.openWithDefaultApp(file.path);

@@ -195,6 +195,8 @@ export class VaultBrowserView extends ItemView {
 	private tabHeaderEl: HTMLElement | null = null;
 	private readonly selectedPaths = new Set<string>();
 	private selectionAnchor: string | null = null;
+	/** Last tile the user selected/focused: Enter acts on it even in a multi-selection. */
+	private activePath: string | null = null;
 	private pasteInFlight = false;
 	private tileDrag: TileDragState | null = null;
 	/** Pointer went down on a tile checkbox or delete button: block tile drags until release. */
@@ -270,6 +272,7 @@ export class VaultBrowserView extends ItemView {
 		this.unsubscribeSettings = null;
 		this.selectedPaths.clear();
 		this.selectionAnchor = null;
+		this.activePath = null;
 		this.tiles.clear();
 		this.entries = [];
 		this.parentFolder = null;
@@ -419,6 +422,7 @@ export class VaultBrowserView extends ItemView {
 		contentEl.dataset.tileSize = this.tileSize;
 		this.selectedPaths.clear();
 		this.selectionAnchor = null;
+		this.activePath = null;
 		this.tiles.clear();
 		this.entries = [];
 		this.parentFolder = null;
@@ -882,6 +886,21 @@ export class VaultBrowserView extends ItemView {
 			return;
 		}
 
+		if (noModifiers && event.key === 'Enter') {
+			if (isNativeControlTarget(event.target)) return;
+			const entry = this.getActiveEntry();
+			if (!entry) return;
+			event.preventDefault();
+			event.stopPropagation();
+			if (event.repeat) return;
+			if (entry instanceof TFolder) {
+				this.setFolder(entry.path);
+			} else {
+				this.plugin.openInDefaultApp(entry);
+			}
+			return;
+		}
+
 		if (mod && !event.altKey && !event.shiftKey) {
 			const letter = event.key.toLowerCase();
 			const isSelectAll = event.code === 'KeyA' || letter === 'a';
@@ -1049,7 +1068,11 @@ export class VaultBrowserView extends ItemView {
 		for (const path of entryPaths) {
 			if (!this.selectedPaths.has(path)) this.setTileSelected(path, true);
 		}
-		this.selectionAnchor = this.entries[0]?.path ?? null;
+		const firstPath = this.entries[0]?.path ?? null;
+		this.selectionAnchor = firstPath;
+		if (!this.activePath || !entryPaths.has(this.activePath)) {
+			this.activePath = firstPath;
+		}
 	}
 
 	private cutSelection(): void {
@@ -1164,6 +1187,7 @@ export class VaultBrowserView extends ItemView {
 		const isVisible = getParentPath(file.path) === this.folderPath;
 		const wasSelected = this.selectedPaths.has(oldPath);
 		const wasAnchor = this.selectionAnchor === oldPath;
+		const wasActive = this.activePath === oldPath;
 
 		// Obsidian mutates the TFile/TFolder path in place before/around the rename
 		// event, so the entry may already be found under file.path rather than oldPath.
@@ -1173,6 +1197,7 @@ export class VaultBrowserView extends ItemView {
 			if (wasSelected) {
 				this.setTileSelected(file.path, true);
 				if (wasAnchor) this.selectionAnchor = file.path;
+				if (wasActive) this.activePath = file.path;
 			}
 		}
 	}
@@ -1185,11 +1210,13 @@ export class VaultBrowserView extends ItemView {
 		// (vault.getResourcePath embeds the file mtime for cache busting).
 		const wasSelected = this.selectedPaths.has(file.path);
 		const wasAnchor = this.selectionAnchor === file.path;
+		const wasActive = this.activePath === file.path;
 		this.removeEntry(file.path);
 		this.addEntry(file);
 		if (wasSelected) {
 			this.setTileSelected(file.path, true);
 			if (wasAnchor) this.selectionAnchor = file.path;
+			if (wasActive) this.activePath = file.path;
 		}
 	}
 
@@ -1201,11 +1228,13 @@ export class VaultBrowserView extends ItemView {
 
 		const wasSelected = this.selectedPaths.has(entry.path);
 		const wasAnchor = this.selectionAnchor === entry.path;
+		const wasActive = this.activePath === entry.path;
 		this.removeEntry(entry.path);
 		this.insertEntrySorted(entry);
 		this.syncGridWithEntries();
 		if (wasSelected) this.setTileSelected(entry.path, true);
 		if (wasAnchor) this.selectionAnchor = entry.path;
+		if (wasActive) this.activePath = entry.path;
 		this.updateEmptyState();
 	}
 
@@ -1291,6 +1320,7 @@ export class VaultBrowserView extends ItemView {
 	private deselectPath(path: string): void {
 		this.setTileSelected(path, false);
 		if (this.selectionAnchor === path) this.selectionAnchor = null;
+		if (this.activePath === path) this.activePath = null;
 	}
 
 	private selectOnly(path: string): void {
@@ -1299,11 +1329,18 @@ export class VaultBrowserView extends ItemView {
 		}
 		this.setTileSelected(path, true);
 		this.selectionAnchor = path;
+		this.activePath = path;
 	}
 
 	private toggleSelection(path: string): void {
-		this.setTileSelected(path, !this.selectedPaths.has(path));
+		const selected = !this.selectedPaths.has(path);
+		this.setTileSelected(path, selected);
 		this.selectionAnchor = path;
+		if (selected) {
+			this.activePath = path;
+		} else if (this.activePath === path) {
+			this.activePath = Array.from(this.selectedPaths).pop() ?? null;
+		}
 	}
 
 	private selectRange(targetPath: string): void {
@@ -1326,12 +1363,26 @@ export class VaultBrowserView extends ItemView {
 		for (const path of range) {
 			if (!this.selectedPaths.has(path)) this.setTileSelected(path, true);
 		}
+		this.activePath = targetPath;
 	}
 
 	private clearSelection(): void {
 		if (this.selectedPaths.size === 0) return;
 		for (const path of Array.from(this.selectedPaths)) this.setTileSelected(path, false);
 		this.selectionAnchor = null;
+		this.activePath = null;
+	}
+
+	/** Entry targeted by Enter: the last tile selected/focused. */
+	private getActiveEntry(): BrowserEntry | null {
+		const candidate =
+			this.activePath && this.selectedPaths.has(this.activePath)
+				? this.activePath
+				: this.selectionAnchor && this.selectedPaths.has(this.selectionAnchor)
+					? this.selectionAnchor
+					: Array.from(this.selectedPaths).pop();
+		if (!candidate) return null;
+		return this.entries.find((entry) => entry.path === candidate) ?? null;
 	}
 
 	isBatchRenameAvailable(): boolean {
@@ -2771,6 +2822,7 @@ export class VaultBrowserView extends ItemView {
 				this.selectOnly(entry.path);
 			} else {
 				this.selectionAnchor = entry.path;
+				this.activePath = entry.path;
 			}
 			this.showTileMenu(event, entry);
 		});
@@ -2955,6 +3007,10 @@ function isEditableTarget(target: EventTarget | null): boolean {
 		return type !== 'checkbox' && type !== 'radio' && type !== 'button';
 	}
 	return tag === 'TEXTAREA' || tag === 'SELECT';
+}
+
+function isNativeControlTarget(target: EventTarget | null): boolean {
+	return target instanceof Element && target.closest('button, a, input, select, textarea') !== null;
 }
 
 function hasOpenModal(doc: Document): boolean {
