@@ -136,14 +136,27 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 
 	async openBrowser(folderPath: string): Promise<void> {
 		const leaf = this.app.workspace.getLeaf('tab');
-		// `active: true` already brings the new tab to the foreground, so
-		// `revealLeaf()` (which needs a newer `minAppVersion` for its Promise
-		// return type) is not required here.
 		await leaf.setViewState({
 			type: VIEW_TYPE_VAULT_BROWSER,
 			active: true,
 			state: { folderPath: normalizeFolderPath(folderPath) },
 		});
+		// `active: true` alone does not reliably make the new leaf the workspace
+		// active leaf, and the keyboard controls require the browser view to be
+		// active. `revealLeaf()` was added in a newer Obsidian version than our
+		// minAppVersion, so call it only when available and fall back to
+		// `setActiveLeaf()` on older versions.
+		const workspace = this.app.workspace;
+		const revealLeaf = (
+			workspace as unknown as {
+				revealLeaf?: (leaf: WorkspaceLeaf) => Promise<void>;
+			}
+		).revealLeaf;
+		if (typeof revealLeaf === 'function') {
+			await revealLeaf.call(workspace, leaf);
+		} else {
+			workspace.setActiveLeaf(leaf, { focus: true });
+		}
 	}
 
 	/**

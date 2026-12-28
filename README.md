@@ -26,11 +26,11 @@ A visual grid browser for folders in Obsidian, handy for managing images, refere
 
 ## Installation
 
-%%### From Community Plugins (after approval)
+### From Community Plugins
 
 1. Open Settings → Community Plugins
 2. Search for "Visual Folder Browser"
-3. Click Install → Enable%%
+3. Click Install → Enable
 
 ### Manual Installation
 

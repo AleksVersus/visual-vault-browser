@@ -26,6 +26,12 @@
 
 ## Установка
 
+### Из раздела Плагины Сообщества
+
+1. Откройте настройки → Сторонние плагины → Плагины сообщества → Обзор
+2. Найдите "Visual Folder Browser"
+3. Нажмите "Установить", а затем "Включить".
+
 ### Ручная установка
 
 1. Скачайте `main.js`, `manifest.json`, `styles.css` и `versions.json` из [последнего релиза](https://github.com/AleksVersus/visual-vault-browser/releases).
