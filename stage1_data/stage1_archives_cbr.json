@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "startedAt": "2026-12-29T07:12:20.563Z",
+    "mode": "archives-cbr",
+    "obsidianVersion": "app",
+    "appVersion": {
+      "v": "1.16.2"
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    }
+  },
+  "scenarios": [
+    {
+      "group": "archive-disabled",
+      "folder": "archive-cbr-200",
+      "flags": {
+        "disableArchives": true
+      },
+      "repeat": 1,
+      "settleMs": 2000,
+      "page": {
+        "openMs": 627.2000000011176,
+        "twoRafMs": 689.9000000003725,
+        "totalMs": 2704.2000000011176,
+        "settleMs": 2000,
+        "stats": {
+          "renderCalls": 2,
+          "sortCalls": 2,
+          "sortMs": 14.199999999254942,
+          "tileCreateCalls": 204
+        },
+        "dom": {
+          "tiles": 201,
+          "rootNodes": 3646,
+          "rootTextLen": 4049,
+          "imgs": 0,
+          "videos": 0,
+          "archives": 0,
+          "fallbacks": 201,
+          "svgs": 405,
+          "scrollHeight": 6080,
+          "clientHeight": 655
+        },
+        "viewType": "visual-vault-browser",
+        "activeTiles": 200,
+        "virtualActive": false,
+        "longTasks": [
+          {
+            "start": 28189.200000001118,
+            "duration": 628
+          },
+          {
+            "start": 28817.300000000745,
+            "duration": 52
+          }
+        ],
+        "longTaskTotalMs": 680,
+        "longTaskMaxMs": 628
+      },
+      "perf": {
+        "TaskDuration": 0.8005239999999999,
+        "ScriptDuration": 0.009655,
+        "LayoutDuration": 0.06653999999999999,
+        "RecalcStyleDuration": 0.450765,
+        "LayoutCount": 15,
+        "RecalcStyleCount": 17,
+        "Nodes": 3970,
+        "JSHeapUsedSize": -516864,
+        "Documents": -1
+      },
+      "cpuSecondsByProcess": {
+        "browser:5708": 0.08196899999999996,
+        "renderer:9576": 1.1439240000000002,
+        "GPU:6372": 0.07403800000000005,
+        "network.mojom.NetworkService:2732": 0.0009109999999999951
+      },
+      "totalCpuSeconds": 1.3008420000000003
+    },
+    {
+      "group": "archive-disabled",
+      "folder": "archive-cbr-200",
+      "flags": {
+        "disableArchives": true
+      },
+      "repeat": 2,
+      "settleMs": 2000,
+      "page": {
+        "openMs": 435.69999999925494,
+        "twoRafMs": 490.5,
+        "totalMs": 2504.0999999996275,
+        "settleMs": 2000,
+        "stats": {
+          "renderCalls": 2,
+          "sortCalls": 2,
+          "sortMs": 12.300000000745058,
+          "tileCreateCalls": 204
+        },
+        "dom": {
+          "tiles": 201,
+          "rootNodes": 3646,
+          "rootTextLen": 4049,
+          "imgs": 0,
+          "videos": 0,
+          "archives": 0,
+          "fallbacks": 201,
+          "svgs": 405,
+          "scrollHeight": 6080,
+          "clientHeight": 655
+        },
+        "viewType": "visual-vault-browser",
+        "activeTiles": 200,
+        "virtualActive": false,
+        "longTasks": [
+          {
+            "start": 32004.5,
+            "duration": 436
+          }
+        ],
+        "longTaskTotalMs": 436,
+        "longTaskMaxMs": 436
+      },
+      "perf": {
+        "TaskDuration": 0.5132040000000002,
+        "ScriptDuration": 0.009146000000000001,
+        "LayoutDuration": 0.059486999999999984,
+        "RecalcStyleDuration": 0.2930989999999999,
+        "LayoutCount": 15,
+        "RecalcStyleCount": 17,
+        "Nodes": 4329,
+        "JSHeapUsedSize": 979128,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:5708": 0.014985999999999944,
+        "renderer:9576": 0.5432740000000003,
+        "GPU:6372": 0.061323999999999934
+      },
+      "totalCpuSeconds": 0.6195840000000001
+    },
+    {
+      "group": "archive-normal",
+      "folder": "archive-cbr-200",
+      "flags": {},
+      "repeat": 1,
+      "settleMs": 3000,
+      "page": {
+        "openMs": 446.30000000074506,
+        "twoRafMs": 510.2000000011176,
+        "totalMs": 3511.60000000149,
+        "settleMs": 3000,
+        "stats": {
+          "renderCalls": 2,
+          "sortCalls": 2,
+          "sortMs": 18.599999997764826,
+          "tileCreateCalls": 204
+        },
+        "dom": {
+          "tiles": 201,
+          "rootNodes": 3546,
+          "rootTextLen": 4049,
+          "imgs": 20,
+          "videos": 0,
+          "archives": 20,
+          "fallbacks": 181,
+          "svgs": 385,
+          "scrollHeight": 6080,
+          "clientHeight": 655
+        },
+        "viewType": "visual-vault-browser",
+        "activeTiles": 200,
+        "virtualActive": false,
+        "longTasks": [
+          {
+            "start": 35602.800000000745,
+            "duration": 447
+          },
+          {
+            "start": 36050.09999999963,
+            "duration": 54
+          }
+        ],
+        "longTaskTotalMs": 501,
+        "longTaskMaxMs": 447
+      },
+      "perf": {
+        "TaskDuration": 1.8879449999999998,
+        "ScriptDuration": 0.021347999999999992,
+        "LayoutDuration": 0.13842800000000002,
+        "RecalcStyleDuration": 0.30506600000000006,
+        "LayoutCount": 35,
+        "RecalcStyleCount": 37,
+        "Nodes": 4076,
+        "JSHeapUsedSize": -1896804,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:5708": 0.13012200000000007,
+        "renderer:9576": 4.931902000000001,
+        "GPU:6372": 0.5300939999999996,
+        "network.mojom.NetworkService:2732": 0.00044099999999999695
+      },
+      "totalCpuSeconds": 5.592559000000001
+    }
+  ]
+}

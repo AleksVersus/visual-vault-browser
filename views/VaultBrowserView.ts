@@ -43,7 +43,8 @@ const MFB_ENTRIES_DRAG_TYPE = 'application/x-mfb-entries';
 const MAX_NAME_LENGTH = 22;
 const REORDER_AUTOSCROLL_EDGE_PX = 48;
 const REORDER_AUTOSCROLL_MAX_PX = 22;
-const VIRTUALIZATION_THRESHOLD = 400;
+const VIRTUALIZATION_MIN_ENTRIES = 80;
+const VIRTUALIZATION_VIEWPORT_MULTIPLIER = 3;
 const VIRTUAL_OVERSCAN_ROWS = 2;
 
 type BrowserEntry = TFile | TFolder;
@@ -571,7 +572,8 @@ export class VaultBrowserView extends ItemView {
 		const grid = this.gridEl;
 		if (!grid) return;
 
-		if (this.entries.length >= VIRTUALIZATION_THRESHOLD) {
+		const itemCount = this.entries.length + (this.parentTile ? 1 : 0);
+		if (this.shouldVirtualize(itemCount)) {
 			if (!this.virtualActive) {
 				this.enableVirtualization();
 			} else if (!this.virtualMetrics) {
@@ -592,6 +594,35 @@ export class VaultBrowserView extends ItemView {
 		}
 		this.renderAllTiles();
 		this.updateEmptyState();
+	}
+
+	/**
+	 * Only virtualize when the folder has enough items to be worth keeping a
+	 * windowed set of tiles. Small folders render everything; densely filled
+	 * panes still virtualize once the list exceeds a few viewports.
+	 */
+	private shouldVirtualize(itemCount: number): boolean {
+		if (itemCount < VIRTUALIZATION_MIN_ENTRIES) return false;
+
+		const grid = this.gridEl;
+		const body = this.getBodyEl();
+		if (!grid || !body) return true;
+
+		const viewportHeight = body.clientHeight;
+		if (viewportHeight <= 0) return true;
+
+		const metrics = this.virtualMetrics ?? measureVirtualMetrics(grid);
+		if (!metrics) return true;
+
+		const visibleRows = Math.ceil(viewportHeight / metrics.stride);
+		const visibleTiles = Math.max(1, visibleRows * metrics.columns);
+		return (
+			itemCount >=
+			Math.max(
+				VIRTUALIZATION_MIN_ENTRIES,
+				visibleTiles * VIRTUALIZATION_VIEWPORT_MULTIPLIER,
+			)
+		);
 	}
 
 	private enableVirtualization(): void {
