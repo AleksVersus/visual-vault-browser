@@ -205,9 +205,9 @@ export class VaultBrowserView extends ItemView {
 	private unsubscribeSettings: (() => void) | null = null;
 	private readonly tiles = new Map<string, HTMLElement>();
 	private readonly deletingPaths = new Set<string>();
-	private archiveThumbObserver: IntersectionObserver | null = null;
-	private readonly archiveThumbCallbacks = new WeakMap<Element, () => void>();
-	private readonly tileThumbCancels = new Map<HTMLElement, () => void>();
+	private mediaObserver: IntersectionObserver | null = null;
+	private readonly mediaCallbacks = new WeakMap<Element, () => void>();
+	private readonly tileMediaCleanups = new Map<HTMLElement, () => void>();
 	/** All entries of the current folder in display order (independent of which tiles are mounted). */
 	private entries: BrowserEntry[] = [];
 	/** Parent of the viewed folder (null at vault root): shown as a fixed `..` tile. */
@@ -267,7 +267,7 @@ export class VaultBrowserView extends ItemView {
 	async onClose(): Promise<void> {
 		if (this.tileDrag) this.finishTileDrag();
 		this.teardownVirtualization();
-		this.clearArchiveThumbnails();
+		this.clearMediaLoaders();
 		this.isOpen = false;
 		this.unsubscribeSettings?.();
 		this.unsubscribeSettings = null;
@@ -416,7 +416,7 @@ export class VaultBrowserView extends ItemView {
 
 		this.teardownVirtualization();
 		const { contentEl } = this;
-		this.clearArchiveThumbnails();
+		this.clearMediaLoaders();
 		contentEl.empty();
 		contentEl.addClass('mfb-root');
 		contentEl.dataset.sortMode = this.sortMode;
@@ -2688,31 +2688,50 @@ export class VaultBrowserView extends ItemView {
 		const thumb = tile.createDiv({ cls: 'mfb-thumb' });
 
 		if (IMAGE_EXTENSIONS.has(ext)) {
-			thumb.createEl('img', {
-				attr: {
-					src: this.app.vault.getResourcePath(file),
-					alt: file.name,
-					loading: 'lazy',
-					decoding: 'async',
-					draggable: 'false',
-				},
+			this.registerLazyMedia(tile, () => {
+				const img = thumb.createEl('img', {
+					attr: {
+						src: this.app.vault.getResourcePath(file),
+						alt: file.name,
+						loading: 'lazy',
+						decoding: 'async',
+						draggable: 'false',
+					},
+				});
+				return () => {
+					img.removeAttribute('src');
+					img.remove();
+				};
 			});
 		} else if (VIDEO_EXTENSIONS.has(ext)) {
-			const video = thumb.createEl('video', {
-				attr: {
-					src: this.app.vault.getResourcePath(file),
-					preload: 'metadata',
-					playsinline: '',
-					draggable: 'false',
-				},
-			});
-			video.muted = true;
-			tile.addEventListener('mouseenter', () => {
-				void video.play().catch(() => undefined);
-			});
-			tile.addEventListener('mouseleave', () => {
-				video.pause();
-				video.currentTime = 0;
+			this.registerLazyMedia(tile, () => {
+				const video = thumb.createEl('video', {
+					attr: {
+						src: this.app.vault.getResourcePath(file),
+						preload: 'metadata',
+						playsinline: '',
+						draggable: 'false',
+					},
+				});
+				video.muted = true;
+				const play = (): void => {
+					void video.play().catch(() => undefined);
+				};
+				const pause = (): void => {
+					video.pause();
+					video.currentTime = 0;
+				};
+				tile.addEventListener('mouseenter', play);
+				tile.addEventListener('mouseleave', pause);
+				if (tile.matches(':hover')) play();
+				return () => {
+					tile.removeEventListener('mouseenter', play);
+					tile.removeEventListener('mouseleave', pause);
+					video.pause();
+					video.removeAttribute('src');
+					video.load();
+					video.remove();
+				};
 			});
 		} else if (ARCHIVE_EXTENSIONS.has(ext)) {
 			this.attachArchiveThumbnail(thumb, tile, file, ext);
@@ -2739,39 +2758,23 @@ export class VaultBrowserView extends ItemView {
 		setIcon(icon, iconForExtension(ext));
 		fallback.createSpan({ cls: 'mfb-ext', text: ext ? ext.toUpperCase() : 'FILE' });
 
-		let cancelled = false;
-		let started = false;
-		let unobserve: (() => void) | null = null;
-
-		const cancel = (): void => {
-			cancelled = true;
-			if (unobserve) {
-				unobserve();
-				unobserve = null;
-			}
-		};
-		this.tileThumbCancels.set(tile, cancel);
-
-		const start = (): void => {
-			if (cancelled || started) return;
-			started = true;
-			if (unobserve) {
-				unobserve();
-				unobserve = null;
-			}
-
+		this.registerLazyMedia(tile, () => {
+			let disposed = false;
+			let pendingImg: HTMLImageElement | null = null;
 			void this.plugin.archiveThumbnails
 				.getThumbnail(file)
 				.then((url) => {
-					if (!url || cancelled || !tile.isConnected) return;
+					if (!url || disposed || !tile.isConnected) return;
 					const img = createEl('img');
+					pendingImg = img;
 					img.decoding = 'async';
 					img.draggable = false;
 					img.alt = file.name;
 					img.addEventListener(
 						'load',
 						() => {
-							if (cancelled || !thumb.isConnected) return;
+							if (disposed || !thumb.isConnected) return;
+							pendingImg = null;
 							thumb.empty();
 							thumb.appendChild(img);
 							thumb.createDiv({
@@ -2785,64 +2788,106 @@ export class VaultBrowserView extends ItemView {
 					img.src = url;
 				})
 				.catch(() => undefined);
+			return () => {
+				disposed = true;
+				if (pendingImg) {
+					pendingImg.removeAttribute('src');
+					pendingImg = null;
+				}
+			};
+		});
+	}
+
+	private registerLazyMedia(
+		tile: HTMLElement,
+		start: () => (() => void) | void,
+	): void {
+		let cancelled = false;
+		let activated = false;
+		let activeCleanup: (() => void) | null = null;
+		let unobserve: (() => void) | null = null;
+
+		const cancel = (): void => {
+			if (cancelled) return;
+			cancelled = true;
+			if (unobserve) {
+				unobserve();
+				unobserve = null;
+			}
+			if (activeCleanup) {
+				activeCleanup();
+				activeCleanup = null;
+			}
+		};
+		this.tileMediaCleanups.set(tile, cancel);
+
+		const activate = (): void => {
+			if (cancelled || activated) return;
+			activated = true;
+			if (unobserve) {
+				unobserve();
+				unobserve = null;
+			}
+			const cleanup = start();
+			if (typeof cleanup === 'function') {
+				activeCleanup = cleanup;
+				if (cancelled) {
+					cleanup();
+					activeCleanup = null;
+				}
+			}
 		};
 
-		if (typeof IntersectionObserver === 'undefined') {
-			start();
-			return;
-		}
-
-		const observer = this.getArchiveThumbObserver();
+		const observer = this.getMediaObserver();
 		if (!observer) {
-			start();
+			activate();
 			return;
 		}
 
-		this.archiveThumbCallbacks.set(tile, start);
+		this.mediaCallbacks.set(tile, activate);
 		observer.observe(tile);
 		unobserve = () => {
-			this.archiveThumbCallbacks.delete(tile);
+			this.mediaCallbacks.delete(tile);
 			observer.unobserve(tile);
 		};
 	}
 
-	private getArchiveThumbObserver(): IntersectionObserver | null {
-		if (this.archiveThumbObserver) return this.archiveThumbObserver;
+	private getMediaObserver(): IntersectionObserver | null {
+		if (this.mediaObserver) return this.mediaObserver;
 
 		const root = this.getBodyEl();
-		const win = root?.ownerDocument.defaultView ?? window;
+		if (!root) return null;
+		const win = root.ownerDocument.defaultView ?? window;
 		if (typeof win.IntersectionObserver !== 'function') return null;
 
-		this.archiveThumbObserver = new win.IntersectionObserver(
+		this.mediaObserver = new win.IntersectionObserver(
 			(entries) => {
 				for (const entry of entries) {
 					if (!entry.isIntersecting) continue;
-					const callback = this.archiveThumbCallbacks.get(entry.target);
+					const callback = this.mediaCallbacks.get(entry.target);
 					if (!callback) continue;
-					this.archiveThumbCallbacks.delete(entry.target);
-					this.archiveThumbObserver?.unobserve(entry.target);
 					callback();
 				}
 			},
 			{ root, rootMargin: '200px 0px' },
 		);
-		return this.archiveThumbObserver;
+		return this.mediaObserver;
 	}
 
 	private disposeTile(tile: HTMLElement): void {
-		const cancel = this.tileThumbCancels.get(tile);
-		if (cancel) {
-			this.tileThumbCancels.delete(tile);
-			cancel();
+		const cleanup = this.tileMediaCleanups.get(tile);
+		if (cleanup) {
+			this.tileMediaCleanups.delete(tile);
+			cleanup();
 		}
 		tile.remove();
 	}
 
-	private clearArchiveThumbnails(): void {
-		for (const cancel of Array.from(this.tileThumbCancels.values())) cancel();
-		this.tileThumbCancels.clear();
-		this.archiveThumbObserver?.disconnect();
-		this.archiveThumbObserver = null;
+	private clearMediaLoaders(): void {
+		for (const cleanup of Array.from(this.tileMediaCleanups.values())) cleanup();
+		this.tileMediaCleanups.clear();
+		this.mediaObserver?.disconnect();
+		this.mediaObserver = null;
 	}
 
 	private attachContextMenu(tile: HTMLElement, entry: BrowserEntry): void {
