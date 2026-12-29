@@ -221,6 +221,7 @@ export class VaultBrowserView extends ItemView {
 	private virtualScrollHandler: (() => void) | null = null;
 	private virtualResizeObserver: ResizeObserver | null = null;
 	private virtualLastWidth = 0;
+	private initialRenderTimer: number | null = null;
 
 	constructor(leaf: WorkspaceLeaf, private readonly plugin: VisualVaultBrowserPlugin) {
 		super(leaf);
@@ -252,7 +253,26 @@ export class VaultBrowserView extends ItemView {
 		this.unsubscribeSettings = this.plugin.onSettingsChange(() => this.handleSettingsChange());
 		this.registerVaultEvents();
 		this.registerInteractionEvents();
-		this.render();
+		// Obsidian calls `setState()` right after `onOpen()`. Rendering now would
+		// build the whole grid for the default root folder and immediately throw
+		// it away for the requested folder. Defer until the state has arrived.
+		this.scheduleInitialRender();
+	}
+
+	private scheduleInitialRender(): void {
+		const win = this.containerEl.ownerDocument.defaultView ?? window;
+		if (this.initialRenderTimer !== null) win.clearTimeout(this.initialRenderTimer);
+		this.initialRenderTimer = win.setTimeout(() => {
+			this.initialRenderTimer = null;
+			if (this.isOpen) this.render();
+		}, 0);
+	}
+
+	private cancelInitialRender(): void {
+		if (this.initialRenderTimer === null) return;
+		const win = this.containerEl.ownerDocument.defaultView ?? window;
+		win.clearTimeout(this.initialRenderTimer);
+		this.initialRenderTimer = null;
 	}
 
 	/**
@@ -265,6 +285,7 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	async onClose(): Promise<void> {
+		this.cancelInitialRender();
 		if (this.tileDrag) this.finishTileDrag();
 		this.teardownVirtualization();
 		this.clearMediaLoaders();
@@ -412,6 +433,7 @@ export class VaultBrowserView extends ItemView {
 
 	private render(): void {
 		if (!this.isOpen) return;
+		this.cancelInitialRender();
 		if (this.tileDrag) this.finishTileDrag();
 
 		this.teardownVirtualization();
