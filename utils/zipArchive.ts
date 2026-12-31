@@ -23,7 +23,7 @@ export interface ZipImageCandidate {
 
 export interface ZipArchive {
 	readonly candidates: readonly ZipImageCandidate[];
-	readEntry(candidate: ZipImageCandidate): Promise<Uint8Array>;
+	readEntry(candidate: ZipImageCandidate, signal?: AbortSignal): Promise<Uint8Array>;
 }
 
 const MAX_CENTRAL_DIRECTORY_BYTES = 32 * 1024 * 1024;
@@ -41,21 +41,36 @@ interface CentralDirectoryInfo {
 	offset: number;
 }
 
-export async function openZipArchive(source: ByteSource): Promise<ZipArchive | null> {
-	const directory = await readCentralDirectoryInfo(source);
+export async function openZipArchive(
+	source: ByteSource,
+	signal?: AbortSignal,
+): Promise<ZipArchive | null> {
+	throwIfAborted(signal);
+	const directory = await readCentralDirectoryInfo(source, signal);
 	if (!directory) return null;
 	if (directory.size > MAX_CENTRAL_DIRECTORY_BYTES) return null;
 	if (directory.offset + directory.size > source.size) return null;
 
 	const bytes = await source.read(directory.offset, directory.size);
+	throwIfAborted(signal);
 	const candidates = parseCentralDirectory(bytes, directory.entryCount);
 
 	return {
 		candidates,
-		async readEntry(candidate: ZipImageCandidate): Promise<Uint8Array> {
-			return readZipEntry(source, candidate);
+		async readEntry(candidate: ZipImageCandidate, entrySignal?: AbortSignal): Promise<Uint8Array> {
+			throwIfAborted(entrySignal ?? signal);
+			const bytes = await readZipEntry(source, candidate, entrySignal ?? signal);
+			throwIfAborted(entrySignal ?? signal);
+			return bytes;
 		},
 	};
+}
+
+function throwIfAborted(signal?: AbortSignal): void {
+	if (!signal?.aborted) return;
+	const error = new Error('The operation was aborted.');
+	error.name = 'AbortError';
+	throw error;
 }
 
 function parseCentralDirectory(
@@ -178,11 +193,16 @@ function applyZip64Extra(
 	return { compressedSize, uncompressedSize, localHeaderOffset, hasAesExtra };
 }
 
-async function readCentralDirectoryInfo(source: ByteSource): Promise<CentralDirectoryInfo | null> {
+async function readCentralDirectoryInfo(
+	source: ByteSource,
+	signal?: AbortSignal,
+): Promise<CentralDirectoryInfo | null> {
+	throwIfAborted(signal);
 	if (source.size < 22) return null;
 
 	const tailLength = Math.min(source.size, 22 + 65535);
 	const tail = await source.read(source.size - tailLength, tailLength);
+	throwIfAborted(signal);
 	if (tail.byteLength < 22) return null;
 	const view = new DataView(tail.buffer, tail.byteOffset, tail.byteLength);
 
@@ -216,7 +236,7 @@ async function readCentralDirectoryInfo(source: ByteSource): Promise<CentralDire
 		offset === MAX_UINT32;
 	if (needsZip64) {
 		const eocdAbsolute = source.size - tailLength + eocdIndex;
-		const locator = await readZip64Locator(source, eocdAbsolute);
+		const locator = await readZip64Locator(source, eocdAbsolute, signal);
 		if (!locator) return null;
 		entryCount = locator.entryCount;
 		size = locator.size;
@@ -228,6 +248,7 @@ async function readCentralDirectoryInfo(source: ByteSource): Promise<CentralDire
 	if (entryCount > 0) {
 		if (size < 4) return null;
 		const probe = await source.read(offset, 4);
+		throwIfAborted(signal);
 		if (probe.byteLength < 4) return null;
 		const probeView = new DataView(probe.buffer, probe.byteOffset, probe.byteLength);
 		if (probeView.getUint32(0, true) !== CENTRAL_ENTRY_SIGNATURE) return null;
@@ -239,9 +260,12 @@ async function readCentralDirectoryInfo(source: ByteSource): Promise<CentralDire
 async function readZip64Locator(
 	source: ByteSource,
 	eocdAbsolute: number,
+	signal?: AbortSignal,
 ): Promise<CentralDirectoryInfo | null> {
+	throwIfAborted(signal);
 	if (eocdAbsolute < 20) return null;
 	const locatorBytes = await source.read(eocdAbsolute - 20, 20);
+	throwIfAborted(signal);
 	if (locatorBytes.byteLength < 20) return null;
 	const locatorView = new DataView(
 		locatorBytes.buffer,
@@ -254,6 +278,7 @@ async function readZip64Locator(
 	if (zip64EocdOffset < 0 || zip64EocdOffset + 56 > source.size) return null;
 
 	const record = await source.read(zip64EocdOffset, 56);
+	throwIfAborted(signal);
 	if (record.byteLength < 56) return null;
 	const view = new DataView(record.buffer, record.byteOffset, record.byteLength);
 	if (view.getUint32(0, true) !== ZIP64_EOCD_SIGNATURE) return null;
@@ -268,11 +293,14 @@ async function readZip64Locator(
 async function readZipEntry(
 	source: ByteSource,
 	candidate: ZipImageCandidate,
+	signal?: AbortSignal,
 ): Promise<Uint8Array> {
+	throwIfAborted(signal);
 	if (candidate.localHeaderOffset + 30 > source.size) {
 		throw new Error('Local header is outside of the archive');
 	}
 	const header = await source.read(candidate.localHeaderOffset, 30);
+	throwIfAborted(signal);
 	if (header.byteLength < 30) throw new Error('Truncated local header');
 	const view = new DataView(header.buffer, header.byteOffset, header.byteLength);
 	if (view.getUint32(0, true) !== LOCAL_ENTRY_SIGNATURE) {
@@ -287,6 +315,7 @@ async function readZipEntry(
 	}
 
 	const compressed = await source.read(dataStart, candidate.compressedSize);
+	throwIfAborted(signal);
 	if (compressed.byteLength !== candidate.compressedSize) {
 		throw new Error('Truncated compressed data');
 	}
@@ -298,10 +327,11 @@ async function readZipEntry(
 		}
 		data = compressed;
 	} else if (candidate.compressionMethod === 8) {
-		data = await inflateRaw(compressed, candidate.uncompressedSize);
+		data = await inflateRaw(compressed, candidate.uncompressedSize, signal);
 	} else {
 		throw new Error(`Unsupported compression method ${candidate.compressionMethod}`);
 	}
+	throwIfAborted(signal);
 
 	if (data.byteLength !== candidate.uncompressedSize) {
 		throw new Error('Uncompressed size mismatch');
@@ -312,10 +342,15 @@ async function readZipEntry(
 	return data;
 }
 
-async function inflateRaw(input: Uint8Array, expectedSize: number): Promise<Uint8Array> {
+async function inflateRaw(
+	input: Uint8Array,
+	expectedSize: number,
+	signal?: AbortSignal,
+): Promise<Uint8Array> {
 	if (typeof DecompressionStream === 'undefined') {
 		throw new Error('Deflate decompression is not supported on this platform');
 	}
+	throwIfAborted(signal);
 	const limit = Math.min(expectedSize, MAX_ARCHIVE_IMAGE_BYTES);
 	const stream = new Blob([toOwnedArrayBuffer(input)])
 		.stream()
@@ -326,6 +361,7 @@ async function inflateRaw(input: Uint8Array, expectedSize: number): Promise<Uint
 
 	try {
 		while (true) {
+			throwIfAborted(signal);
 			const { done, value } = await reader.read();
 			if (done) break;
 			if (!value || value.byteLength === 0) continue;
@@ -336,6 +372,9 @@ async function inflateRaw(input: Uint8Array, expectedSize: number): Promise<Uint
 			}
 			chunks.push(value);
 		}
+	} catch (error) {
+		await reader.cancel().catch(() => undefined);
+		throw error;
 	} finally {
 		reader.releaseLock();
 	}

@@ -71,6 +71,13 @@ export function iconForExtension(ext: string): string {
 		case 'aac':
 		case '3gp':
 			return 'music';
+		case 'mp4':
+		case 'webm':
+		case 'mov':
+		case 'ogv':
+		case 'mkv':
+		case 'm4v':
+			return 'film';
 		case 'cbz':
 		case 'cbr':
 		case 'zip':

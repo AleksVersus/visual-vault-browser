@@ -14,6 +14,7 @@ import {
 	type TileSize,
 } from './utils/settings';
 import { ArchiveThumbnailService } from './utils/archiveThumbnails';
+import { ImageThumbnailService } from './utils/imageThumbnails';
 
 /** Extensions Obsidian renders in a workspace view out of the box. */
 const FALLBACK_NATIVE_EXTENSIONS = new Set<string>([
@@ -38,6 +39,7 @@ interface InternalAppApi extends App {
 export default class VisualVaultBrowserPlugin extends Plugin {
 	settings: VaultBrowserSettings = { ...DEFAULT_SETTINGS, customOrder: {} };
 	archiveThumbnails!: ArchiveThumbnailService;
+	imageThumbnails!: ImageThumbnailService;
 	private cutPaths: string[] = [];
 	private lastViewerLeaf: WorkspaceLeaf | null = null;
 	private nativeExtensionsCache: Set<string> | null = null;
@@ -47,6 +49,7 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 	async onload(): Promise<void> {
 		await this.loadSettings();
 		this.archiveThumbnails = new ArchiveThumbnailService(this.app);
+		this.imageThumbnails = new ImageThumbnailService(this.app);
 
 		this.registerView(
 			VIEW_TYPE_VAULT_BROWSER,
@@ -292,6 +295,7 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 
 	onunload(): void {
 		this.archiveThumbnails?.dispose();
+		this.imageThumbnails?.dispose();
 		if (this.saveTimer !== null) {
 			window.clearTimeout(this.saveTimer);
 			this.saveTimer = null;

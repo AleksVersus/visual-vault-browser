@@ -240,11 +240,13 @@
 	grid-template-columns: repeat(auto-fill, var(--mfb-tile-min));
 	align-content: start;
 	gap: var(--mfb-grid-gap);
-	padding-top: var(--mfb-virtual-pad-top, 0px);
-	padding-bottom: var(--mfb-virtual-pad-bottom, 0px);
 }
 
 .mfb-grid.is-empty {
+	display: none;
+}
+
+.mfb-virtual-spare {
 	display: none;
 }
 
@@ -253,6 +255,7 @@
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
+	contain: layout style;
 	overflow: hidden;
 	border: 1px solid var(--background-modifier-border);
 	border-radius: var(--radius-m);

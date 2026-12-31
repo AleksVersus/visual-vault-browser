@@ -21,6 +21,7 @@ type RarWorkerResponse =
 interface PendingRequest {
 	id: number;
 	resolve: (image: RarImage | null) => void;
+	onAbort?: () => void;
 }
 
 let sharedWorker: Worker | null = null;
@@ -38,12 +39,20 @@ let generation = 0;
 /**
  * Extracts the first usable RAR image, off the main thread when Workers are
  * available. The `data` buffer is transferred to the worker and detached.
+ * Aborting the signal cancels queued work immediately; an active worker is
+ * terminated so WASM cannot keep burning CPU for a thumbnail nobody needs.
  */
-export function extractFirstRarImageAsync(data: ArrayBuffer): Promise<RarImage | null> {
+export function extractFirstRarImageAsync(
+	data: ArrayBuffer,
+	signal?: AbortSignal,
+): Promise<RarImage | null> {
+	if (signal?.aborted) return Promise.resolve(null);
 	const requestGeneration = generation;
 	const run = (): Promise<RarImage | null> => {
-		if (requestGeneration !== generation) return Promise.resolve(null);
-		return extractSerialized(data);
+		if (requestGeneration !== generation || signal?.aborted) {
+			return Promise.resolve(null);
+		}
+		return extractSerialized(data, signal);
 	};
 	const result = queue.then(run, run);
 	queue = result.then(
@@ -62,16 +71,28 @@ export function disposeRarExtractor(): void {
 	pending?.resolve(null);
 }
 
-function extractSerialized(data: ArrayBuffer): Promise<RarImage | null> {
-	if (workerUnavailable) return extractFirstRarImage(data);
+function extractSerialized(
+	data: ArrayBuffer,
+	signal?: AbortSignal,
+): Promise<RarImage | null> {
+	if (workerUnavailable) return extractInProcess(data, signal);
 
 	const worker = ensureWorker();
 	if (!worker) {
 		// Workers are blocked in this environment: unpack in-process rather than
 		// dropping CBR thumbnails completely.
-		return extractFirstRarImage(data);
+		return extractInProcess(data, signal);
 	}
-	return runInWorker(worker, data);
+	return runInWorker(worker, data, signal);
+}
+
+async function extractInProcess(
+	data: ArrayBuffer,
+	signal?: AbortSignal,
+): Promise<RarImage | null> {
+	if (signal?.aborted) return null;
+	const image = await extractFirstRarImage(data);
+	return signal?.aborted ? null : image;
 }
 
 function ensureWorker(): Worker | null {
@@ -123,17 +144,62 @@ function ensureWorker(): Worker | null {
 	}
 }
 
-function runInWorker(worker: Worker, data: ArrayBuffer): Promise<RarImage | null> {
+function runInWorker(
+	worker: Worker,
+	data: ArrayBuffer,
+	signal?: AbortSignal,
+): Promise<RarImage | null> {
 	return new Promise<RarImage | null>((resolve) => {
 		const id = ++requestSequence;
-		pendingRequest = { id, resolve };
+		let done = false;
+		const pending: PendingRequest = {
+			id,
+			resolve: (image) => {
+				if (done) return;
+				done = true;
+				if (signal && pending.onAbort) {
+					signal.removeEventListener('abort', pending.onAbort);
+					pending.onAbort = undefined;
+				}
+				if (pendingRequest === pending) pendingRequest = null;
+				resolve(image);
+			},
+		};
+
+		const onAbort = (): void => {
+			if (done) return;
+			if (pendingRequest === pending) {
+				// WASM extraction is synchronous inside the worker; terminating the
+				// worker is the only way to stop an in-flight solid archive.
+				pendingRequest = null;
+				releaseWorker();
+			}
+			pending.resolve(null);
+		};
+		pending.onAbort = onAbort;
+		pendingRequest = pending;
+
+		if (signal) {
+			if (signal.aborted) {
+				onAbort();
+				return;
+			}
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
+
 		try {
 			worker.postMessage({ id, data }, [data]);
 		} catch {
-			pendingRequest = null;
+			if (pendingRequest === pending) pendingRequest = null;
+			if (signal?.aborted) {
+				pending.resolve(null);
+				return;
+			}
 			// The payload never reached the worker, so the bytes are still
 			// usable in-process.
-			resolve(extractFirstRarImage(data));
+			void extractFirstRarImage(data).then((image) => {
+				pending.resolve(signal?.aborted ? null : image);
+			});
 		}
 	});
 }

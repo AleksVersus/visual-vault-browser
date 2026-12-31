@@ -46,6 +46,18 @@ const REORDER_AUTOSCROLL_MAX_PX = 22;
 const VIRTUALIZATION_MIN_ENTRIES = 80;
 const VIRTUALIZATION_VIEWPORT_MULTIPLIER = 3;
 const VIRTUAL_OVERSCAN_ROWS = 2;
+/** Reused by every sort; constructing Intl.Collator is expensive. */
+const NAME_COLLATOR = new Intl.Collator(undefined, {
+	numeric: true,
+	sensitivity: 'base',
+});
+/** Maximum detached tile roots kept for reuse while scrolling. */
+const MAX_TILE_POOL_SIZE = 96;
+
+interface TileBinding {
+	entry: BrowserEntry;
+	controller: AbortController;
+}
 
 type BrowserEntry = TFile | TFolder;
 type TileDragKind = 'file' | 'folder';
@@ -119,6 +131,14 @@ interface VirtualMetrics {
 	rowHeight: number;
 	stride: number;
 	rowGap: number;
+}
+
+interface SortedEntriesCache {
+	folderPath: string;
+	folder: TFolder;
+	sortMode: SortMode;
+	customKey: string;
+	entries: BrowserEntry[];
 }
 
 const EMPTY_INDEX = new Map<string, number>();
@@ -204,6 +224,17 @@ export class VaultBrowserView extends ItemView {
 	private checkboxDragBlock = false;
 	private unsubscribeSettings: (() => void) | null = null;
 	private readonly tiles = new Map<string, HTMLElement>();
+	private readonly tilePool: HTMLElement[] = [];
+	/**
+	 * Virtualized mode keeps a fixed set of tile roots attached to the grid and
+	 * orders them with CSS `order`. Removing/re-inserting tile roots triggers a
+	 * full style recalculation in Obsidian; in-place rebinding does not.
+	 */
+	private readonly virtualSlots: HTMLElement[] = [];
+	private readonly virtualSpareTiles: HTMLElement[] = [];
+	private readonly tileBindings = new Map<HTMLElement, TileBinding>();
+	private readonly dragBoundTiles = new WeakSet<HTMLElement>();
+	private readonly tileVideoStops = new Map<HTMLElement, () => void>();
 	private readonly deletingPaths = new Set<string>();
 	private mediaObserver: IntersectionObserver | null = null;
 	private readonly mediaCallbacks = new WeakMap<Element, () => void>();
@@ -221,6 +252,13 @@ export class VaultBrowserView extends ItemView {
 	private virtualScrollHandler: (() => void) | null = null;
 	private virtualResizeObserver: ResizeObserver | null = null;
 	private virtualLastWidth = 0;
+	private virtualGridOffset = 0;
+	private virtualViewportHeight = 0;
+	private virtualPadTop = '';
+	private virtualPadBottom = '';
+	private sortedEntriesCache: SortedEntriesCache | null = null;
+	private gridSyncScheduled = false;
+	private gridSyncToken = 0;
 	private initialRenderTimer: number | null = null;
 
 	constructor(leaf: WorkspaceLeaf, private readonly plugin: VisualVaultBrowserPlugin) {
@@ -295,7 +333,12 @@ export class VaultBrowserView extends ItemView {
 		this.selectedPaths.clear();
 		this.selectionAnchor = null;
 		this.activePath = null;
+		this.gridSyncToken++;
+		this.gridSyncScheduled = false;
+		for (const tile of this.tiles.values()) this.disposeTile(tile);
 		this.tiles.clear();
+		for (const tile of this.tilePool) this.disposeTile(tile);
+		this.tilePool.length = 0;
 		this.entries = [];
 		this.parentFolder = null;
 		this.parentTile = null;
@@ -446,7 +489,12 @@ export class VaultBrowserView extends ItemView {
 		this.selectedPaths.clear();
 		this.selectionAnchor = null;
 		this.activePath = null;
+		this.gridSyncToken++;
+		this.gridSyncScheduled = false;
+		for (const tile of this.tiles.values()) this.disposeTile(tile);
 		this.tiles.clear();
+		for (const tile of this.tilePool) this.disposeTile(tile);
+		this.tilePool.length = 0;
 		this.entries = [];
 		this.parentFolder = null;
 		this.parentTile = null;
@@ -488,9 +536,37 @@ export class VaultBrowserView extends ItemView {
 		this.parentFolder = parentFolder;
 		this.parentTile = parentFolder ? this.createParentTile(parentFolder) : null;
 
-		this.entries = getSortedEntries(folder, this.sortMode, this.getCurrentCustomIndex());
+		this.entries = this.getSortedEntriesForFolder(folder).slice();
 		this.syncGridWithEntries();
 		this.updateEmptyState();
+	}
+
+	/**
+	 * Full sorts are memoized for the lifetime of the view and invalidated by
+	 * vault events and custom-order changes (captured in the cache key).
+	 */
+	private getSortedEntriesForFolder(folder: TFolder): BrowserEntry[] {
+		const order = this.plugin.settings.customOrder[this.folderPath];
+		const customKey = order ? order.join('\u0000') : '';
+		const cache = this.sortedEntriesCache;
+		if (
+			cache &&
+			cache.folderPath === this.folderPath &&
+			cache.folder === folder &&
+			cache.sortMode === this.sortMode &&
+			cache.customKey === customKey
+		) {
+			return cache.entries;
+		}
+		const entries = getSortedEntries(folder, this.sortMode, this.getCurrentCustomIndex());
+		this.sortedEntriesCache = {
+			folderPath: this.folderPath,
+			folder,
+			sortMode: this.sortMode,
+			customKey,
+			entries,
+		};
+		return entries;
 	}
 
 	private renderSortSelect(parent: HTMLElement): void {
@@ -580,14 +656,32 @@ export class VaultBrowserView extends ItemView {
 		const folder = this.getFolder();
 		if (!folder) return;
 
-		const sorted = getSortedEntries(folder, this.sortMode, this.getCurrentCustomIndex());
+		const sorted = this.getSortedEntriesForFolder(folder);
 		if (sameEntryOrder(this.entries, sorted)) return;
 
 		const body = this.getBodyEl();
 		const scrollTop = body?.scrollTop ?? 0;
-		this.entries = sorted;
+		this.entries = sorted.slice();
 		this.syncGridWithEntries();
 		if (body && body.scrollTop !== scrollTop) body.scrollTop = scrollTop;
+	}
+
+	/** Coalesces multiple vault events in the same task into one grid sync. */
+	private requestGridSync(): void {
+		if (!this.isOpen) return;
+		if (!this.gridEl) {
+			this.render();
+			return;
+		}
+		if (this.gridSyncScheduled) return;
+		this.gridSyncScheduled = true;
+		const token = ++this.gridSyncToken;
+		queueMicrotask(() => {
+			if (token !== this.gridSyncToken || !this.isOpen || !this.gridEl) return;
+			this.gridSyncScheduled = false;
+			this.syncGridWithEntries();
+			this.updateEmptyState();
+		});
 	}
 
 	private syncGridWithEntries(): void {
@@ -609,10 +703,7 @@ export class VaultBrowserView extends ItemView {
 
 		if (this.virtualActive) {
 			this.teardownVirtualization();
-			grid.setCssProps({
-				'--mfb-virtual-pad-top': '',
-				'--mfb-virtual-pad-bottom': '',
-			});
+			this.setVirtualPadding(grid, '', '');
 		}
 		this.renderAllTiles();
 		this.updateEmptyState();
@@ -680,8 +771,29 @@ export class VaultBrowserView extends ItemView {
 		}
 		this.virtualBodyEl = null;
 		this.virtualScrollHandler = null;
+		if (this.virtualSlots.length > 0) {
+			const owned = new Set(this.virtualSlots);
+			for (const [path, tile] of Array.from(this.tiles)) {
+				if (owned.has(tile)) this.tiles.delete(path);
+			}
+			for (const tile of this.virtualSlots) {
+				this.unbindTile(tile);
+				tile.remove();
+			}
+			this.virtualSlots.length = 0;
+			this.virtualSpareTiles.length = 0;
+		}
+		if (this.parentTile) {
+			if (this.parentTile.parentElement === this.gridEl) this.parentTile.remove();
+			this.parentTile.removeAttribute('style');
+			this.parentTile.className = 'mfb-tile mfb-folder-tile mfb-parent-tile';
+		}
 		this.virtualMetrics = null;
 		this.virtualLastWidth = 0;
+		this.virtualGridOffset = 0;
+		this.virtualViewportHeight = 0;
+		this.virtualPadTop = '';
+		this.virtualPadBottom = '';
 		this.virtualActive = false;
 	}
 
@@ -699,9 +811,12 @@ export class VaultBrowserView extends ItemView {
 		if (!this.virtualActive) return;
 		const grid = this.gridEl;
 		if (!grid) return;
+		const body = this.virtualBodyEl;
+		if (body) this.virtualViewportHeight = body.clientHeight;
 		if (!this.virtualMetrics || grid.clientWidth !== this.virtualLastWidth) {
 			this.recomputeVirtualLayout();
 		} else {
+			this.ensureVirtualSlots();
 			this.renderVirtualWindow();
 		}
 	}
@@ -713,7 +828,48 @@ export class VaultBrowserView extends ItemView {
 		this.virtualMetrics = metrics;
 		if (!metrics) return;
 		this.virtualLastWidth = grid.clientWidth;
+		const body = this.virtualBodyEl;
+		if (body) {
+			const bodyRect = body.getBoundingClientRect();
+			const gridRect = grid.getBoundingClientRect();
+			this.virtualGridOffset = gridRect.top - bodyRect.top + body.scrollTop;
+			this.virtualViewportHeight = body.clientHeight;
+		}
+		this.ensureVirtualSlots();
 		this.renderVirtualWindow();
+	}
+
+	/**
+	 * Preallocates enough hidden tile roots for the largest window so scrolling
+	 * never inserts/removes root nodes. The roots stay attached and are rebound
+	 * in place with CSS `order` driving their visual position.
+	 */
+	private ensureVirtualSlots(): void {
+		const grid = this.gridEl;
+		const metrics = this.virtualMetrics;
+		if (!grid || !metrics || !this.virtualActive) return;
+
+		if (this.parentTile && this.parentTile.parentElement !== grid) {
+			this.parentTile.removeAttribute('style');
+			this.parentTile.style.display = 'none';
+			grid.appendChild(this.parentTile);
+		}
+
+		const total = this.entries.length + (this.parentTile ? 1 : 0);
+		const overscanPx = VIRTUAL_OVERSCAN_ROWS * metrics.stride;
+		const viewportHeight =
+			this.virtualViewportHeight || this.virtualBodyEl?.clientHeight || 0;
+		const maxRows = Math.max(
+			1,
+			Math.ceil((viewportHeight + overscanPx * 2) / metrics.stride) + 1,
+		);
+		const desired = Math.min(total, maxRows * metrics.columns);
+		while (this.virtualSlots.length < desired) {
+			const tile = createDiv({ cls: 'mfb-virtual-spare' });
+			grid.appendChild(tile);
+			this.virtualSlots.push(tile);
+			this.virtualSpareTiles.push(tile);
+		}
 	}
 
 	private renderVirtualWindow(): void {
@@ -727,22 +883,23 @@ export class VaultBrowserView extends ItemView {
 		const total = this.entries.length + itemOffset;
 		if (total === 0) {
 			for (const [path, tile] of Array.from(this.tiles)) {
-				this.disposeTile(tile);
 				this.tiles.delete(path);
+				this.releaseTile(tile);
 			}
-			this.parentTile?.remove();
-			grid.setCssProps({
-				'--mfb-virtual-pad-top': '',
-				'--mfb-virtual-pad-bottom': '',
-			});
+			this.setParentTileVisible(false);
+			if (this.virtualPadTop || this.virtualPadBottom) {
+				this.virtualPadTop = '';
+				this.virtualPadBottom = '';
+				this.setVirtualPadding(grid, '', '');
+			}
 			return;
 		}
 
 		const totalRows = Math.ceil(total / metrics.columns);
-		const bodyRect = body.getBoundingClientRect();
-		const gridRect = grid.getBoundingClientRect();
-		const viewTop = bodyRect.top - gridRect.top;
-		const viewBottom = bodyRect.bottom - gridRect.top;
+		// Grid offset and viewport height are measured only on layout changes;
+		// scroll frames just read scrollTop and compute the visible range.
+		const viewTop = body.scrollTop - this.virtualGridOffset;
+		const viewBottom = viewTop + (this.virtualViewportHeight || body.clientHeight);
 		const overscanPx = VIRTUAL_OVERSCAN_ROWS * metrics.stride;
 
 		let startRow = Math.floor((viewTop - overscanPx) / metrics.stride);
@@ -771,41 +928,65 @@ export class VaultBrowserView extends ItemView {
 				tile.addClass('is-reorder-pinned');
 				continue;
 			}
-			this.disposeTile(tile);
 			this.tiles.delete(path);
+			this.releaseTile(tile);
 		}
 
-		if (!wantParent) this.parentTile?.remove();
+		this.setParentTileVisible(wantParent);
 
-		const desiredTiles: HTMLElement[] = [];
-		if (wantParent && this.parentTile) {
-			this.parentTile.removeClass('is-drag-over');
-			desiredTiles.push(this.parentTile);
-		}
-		for (const entry of desiredEntries) {
+		for (let index = 0; index < desiredEntries.length; index++) {
+			const entry = desiredEntries[index];
+			if (!entry) continue;
 			let tile = this.tiles.get(entry.path);
 			if (!tile) {
-				tile = this.createTile(entry);
+				tile = this.acquireVirtualTile(entry);
 				this.tiles.set(entry.path, tile);
 			}
 			tile.removeClass('is-reorder-pinned');
-			if (dragSourcePaths.has(entry.path)) tile.addClass('is-reorder-dragging');
-			desiredTiles.push(tile);
-		}
-
-		let reference = grid.firstElementChild;
-		for (const tile of desiredTiles) {
-			if (tile === reference) {
-				reference = reference.nextElementSibling;
-				continue;
+			if (dragSourcePaths.has(entry.path)) {
+				tile.addClass('is-reorder-dragging');
+			} else if (tile.hasClass('is-reorder-dragging')) {
+				tile.removeClass('is-reorder-dragging');
 			}
-			grid.insertBefore(tile, reference);
+			// CSS `order` only needs to preserve relative order. Global item
+			// indices stay stable while scrolling, so existing tiles are not
+			// restyled and their subtrees are not invalidated.
+			const order = String(entryStartIndex + index + itemOffset);
+			if (tile.style.order !== order) tile.style.order = order;
 		}
 
-		grid.setCssProps({
-			'--mfb-virtual-pad-top': `${startRow * metrics.stride}px`,
-			'--mfb-virtual-pad-bottom': `${(totalRows - endRow) * metrics.stride}px`,
-		});
+		const padTop = `${startRow * metrics.stride}px`;
+		const padBottom = `${(totalRows - endRow) * metrics.stride}px`;
+		if (padTop !== this.virtualPadTop || padBottom !== this.virtualPadBottom) {
+			this.virtualPadTop = padTop;
+			this.virtualPadBottom = padBottom;
+			// Direct padding (not inherited CSS custom properties) keeps the
+			// spacer change from invalidating styles on every rendered tile.
+			this.setVirtualPadding(grid, padTop, padBottom);
+		}
+	}
+
+	private setVirtualPadding(grid: HTMLElement, top: string, bottom: string): void {
+		grid.style.paddingTop = top;
+		grid.style.paddingBottom = bottom;
+	}
+
+	private setParentTileVisible(visible: boolean): void {
+		const tile = this.parentTile;
+		if (!tile) return;
+		if (visible) {
+			tile.removeClass('is-drag-over');
+			tile.removeClass('mfb-virtual-spare');
+			tile.addClass('mfb-tile');
+			if (tile.style.display === 'none') tile.style.display = '';
+			if (tile.style.order !== '0') tile.style.order = '0';
+		} else {
+			if (tile.hasClass('mfb-tile')) {
+				tile.removeClass('mfb-tile');
+				tile.addClass('mfb-virtual-spare');
+			}
+			if (tile.style.display !== 'none') tile.style.display = 'none';
+		}
 	}
 
 	private renderAllTiles(): void {
@@ -818,8 +999,8 @@ export class VaultBrowserView extends ItemView {
 
 		for (const [path, tile] of Array.from(this.tiles)) {
 			if (desiredPaths.has(path)) continue;
-			this.disposeTile(tile);
 			this.tiles.delete(path);
+			this.releaseTile(tile);
 		}
 
 		// The synthetic parent tile always stays first in the grid.
@@ -833,7 +1014,7 @@ export class VaultBrowserView extends ItemView {
 		for (const entry of this.entries) {
 			let tile = this.tiles.get(entry.path);
 			if (!tile) {
-				tile = this.createTile(entry);
+				tile = this.acquireTile(entry);
 				this.tiles.set(entry.path, tile);
 			}
 			if (tile === reference) {
@@ -1195,11 +1376,13 @@ export class VaultBrowserView extends ItemView {
 		if (!this.isOpen) return;
 
 		if (this.folderPath && file.path === this.folderPath) {
+			this.sortedEntriesCache = null;
 			this.render();
 			return;
 		}
 
 		if (getParentPath(file.path) !== this.folderPath) return;
+		this.sortedEntriesCache = null;
 		if (isBrowserEntry(file)) this.addEntry(file);
 	}
 
@@ -1207,10 +1390,13 @@ export class VaultBrowserView extends ItemView {
 		if (!this.isOpen) return;
 
 		if (this.isCurrentFolderOrAncestor(file.path)) {
+			this.sortedEntriesCache = null;
 			this.render();
 			return;
 		}
 
+		if (getParentPath(file.path) !== this.folderPath) return;
+		this.sortedEntriesCache = null;
 		this.removeEntry(file.path);
 	}
 
@@ -1238,6 +1424,8 @@ export class VaultBrowserView extends ItemView {
 
 		const wasVisible = getParentPath(oldPath) === this.folderPath;
 		const isVisible = getParentPath(file.path) === this.folderPath;
+		if (!wasVisible && !isVisible) return;
+		this.sortedEntriesCache = null;
 		const wasSelected = this.selectedPaths.has(oldPath);
 		const wasAnchor = this.selectionAnchor === oldPath;
 		const wasActive = this.activePath === oldPath;
@@ -1258,6 +1446,7 @@ export class VaultBrowserView extends ItemView {
 	private handleModify(file: TAbstractFile): void {
 		if (!this.isOpen || !(file instanceof TFile)) return;
 		if (getParentPath(file.path) !== this.folderPath) return;
+		this.sortedEntriesCache = null;
 
 		// Re-create the tile so the preview picks up the fresh resource path
 		// (vault.getResourcePath embeds the file mtime for cache busting).
@@ -1284,7 +1473,7 @@ export class VaultBrowserView extends ItemView {
 		const wasActive = this.activePath === entry.path;
 		this.removeEntry(entry.path);
 		this.insertEntrySorted(entry);
-		this.syncGridWithEntries();
+		this.requestGridSync();
 		if (wasSelected) this.setTileSelected(entry.path, true);
 		if (wasAnchor) this.selectionAnchor = entry.path;
 		if (wasActive) this.activePath = entry.path;
@@ -1295,11 +1484,23 @@ export class VaultBrowserView extends ItemView {
 		const mode = this.sortMode;
 		const customIndex = this.getCurrentCustomIndex();
 		const info = toSortInfo(entry);
-		let index = this.entries.findIndex(
-			(existing) => compareSortInfo(info, toSortInfo(existing), mode, customIndex) < 0,
-		);
-		if (index === -1) index = this.entries.length;
-		this.entries.splice(index, 0, entry);
+		// Binary search: the array is already sorted, so one insert costs
+		// O(log n) comparisons instead of rebuilding or scanning all entries.
+		let low = 0;
+		let high = this.entries.length;
+		while (low < high) {
+			const middle = (low + high) >> 1;
+			const existing = this.entries[middle];
+			if (
+				existing &&
+				compareSortInfo(info, toSortInfo(existing), mode, customIndex) < 0
+			) {
+				high = middle;
+			} else {
+				low = middle + 1;
+			}
+		}
+		this.entries.splice(low, 0, entry);
 	}
 
 	/**
@@ -1335,12 +1536,12 @@ export class VaultBrowserView extends ItemView {
 
 		this.entries = this.entries.filter((entry) => !matches(entry));
 		if (tile && tileKey !== null) {
-			this.disposeTile(tile);
 			this.tiles.delete(tileKey);
+			this.releaseTile(tile);
 		}
 		this.deselectPath(path);
 		if (hasNewPath && movedFile) this.deselectPath(movedFile.path);
-		this.syncGridWithEntries();
+		this.requestGridSync();
 		this.updateEmptyState();
 	}
 
@@ -1764,42 +1965,94 @@ export class VaultBrowserView extends ItemView {
 		return app.dragManager ?? null;
 	}
 
-	private attachFileDrag(tile: HTMLElement, file: TFile): void {
+	/**
+	 * Obsidian's drag manager attaches a permanent, anonymous dragstart listener
+	 * to the element. Attach it once per tile and dispatch to the tile's current
+	 * binding so recycled tiles always drag their current entry.
+	 */
+	private ensureTileDragBinding(tile: HTMLElement): void {
+		if (this.dragBoundTiles.has(tile)) return;
 		const dragManager = this.getInternalDragManager();
 		const handleDrag = dragManager?.handleDrag;
+		if (!dragManager || !handleDrag) return;
+		this.dragBoundTiles.add(tile);
+		handleDrag.call(dragManager, tile, (event) => {
+			const entry = this.tileBindings.get(tile)?.entry;
+			if (!entry) return null;
+			return entry instanceof TFolder
+				? this.dragFolderWithManager(event, entry, tile)
+				: this.dragFileWithManager(event, entry, tile);
+		});
+	}
+
+	private dragFileWithManager(
+		event: DragEvent,
+		file: TFile,
+		tile: HTMLElement,
+	): InternalDragData | null {
+		const dragManager = this.getInternalDragManager();
 		const dragFile = dragManager?.dragFile;
+		if (!dragManager || !dragFile) return null;
+		if (!this.beginTileDrag(event, file.path, 'file', tile)) {
+			event.preventDefault();
+			return null;
+		}
+		const entries = this.getDraggedLiveEntries(file.path);
+		const dragPaths = entries.length > 0 ? entries.map((entry) => entry.path) : [file.path];
+		this.setDragTransferData(event.dataTransfer, dragPaths, file.path, 'file');
+		if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+		// Hand the whole selection to Obsidian's drag system so external
+		// targets (File Explorer, editor, canvas) receive every dragged
+		// entry. Our MIME payload stays available for in-plugin targets.
+		if (entries.length > 1 && dragManager.dragFiles) {
+			return dragManager.dragFiles.call(dragManager, event, entries);
+		}
+		return dragFile.call(dragManager, event, file);
+	}
+
+	private dragFolderWithManager(
+		event: DragEvent,
+		folder: TFolder,
+		tile: HTMLElement,
+	): InternalDragData | null {
+		const dragManager = this.getInternalDragManager();
 		const dragFiles = dragManager?.dragFiles;
+		if (!dragManager || !dragFiles) return null;
+		if (!this.beginTileDrag(event, folder.path, 'folder', tile)) {
+			event.preventDefault();
+			return null;
+		}
+		const entries = this.getDraggedLiveEntries(folder.path);
+		const dragPaths = entries.length > 0 ? entries.map((entry) => entry.path) : [folder.path];
+		this.setDragTransferData(event.dataTransfer, dragPaths, folder.path, 'folder');
+		if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+		// A single folder stays plugin-only (reorder / cross-tab move); a
+		// multi-selection is handed to Obsidian so external targets receive it.
+		if (entries.length > 1) {
+			return dragFiles.call(dragManager, event, entries);
+		}
+		return null;
+	}
+
+	private attachFileDrag(tile: HTMLElement, file: TFile): void {
+		const dragManager = this.getInternalDragManager();
 
 		// Use Obsidian's internal drag manager when available so drops on the
 		// File Explorer, editor, canvas and tabs behave like native file drags.
-		if (dragManager && handleDrag && dragFile) {
-			handleDrag.call(dragManager, tile, (event) => {
-				if (!this.beginTileDrag(event, file.path, 'file', tile)) {
-					event.preventDefault();
-					return null;
-				}
-				const entries = this.getDraggedLiveEntries(file.path);
-				const dragPaths = entries.length > 0 ? entries.map((entry) => entry.path) : [file.path];
-				this.setDragTransferData(event.dataTransfer, dragPaths, file.path, 'file');
-				if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
-				// Hand the whole selection to Obsidian's drag system so external
-				// targets (File Explorer, editor, canvas) receive every dragged
-				// entry. Our MIME payload stays available for in-plugin targets.
-				if (entries.length > 1 && dragFiles) {
-					return dragFiles.call(dragManager, event, entries);
-				}
-				return dragFile.call(dragManager, event, file);
-			});
+		if (dragManager?.handleDrag && dragManager.dragFile) {
+			this.ensureTileDragBinding(tile);
+			tile.draggable = true;
 			return;
 		}
 
 		tile.draggable = true;
-		tile.addEventListener('dragstart', (event) => {
-			if (!this.beginTileDrag(event, file.path, 'file', tile)) {
-				event.preventDefault();
+		this.addTileListener(tile, tile, 'dragstart', (event) => {
+			const drag = event as DragEvent;
+			if (!this.beginTileDrag(drag, file.path, 'file', tile)) {
+				drag.preventDefault();
 				return;
 			}
-			const dataTransfer = event.dataTransfer;
+			const dataTransfer = drag.dataTransfer;
 			if (!dataTransfer) return;
 			const dragPaths = this.getDraggedSourcePaths(file.path);
 			this.setDragTransferData(dataTransfer, dragPaths, file.path, 'file');
@@ -1810,36 +2063,21 @@ export class VaultBrowserView extends ItemView {
 
 	private attachFolderDrag(tile: HTMLElement, folder: TFolder): void {
 		const dragManager = this.getInternalDragManager();
-		const handleDrag = dragManager?.handleDrag;
-		const dragFiles = dragManager?.dragFiles;
 
-		if (dragManager && handleDrag && dragFiles) {
-			handleDrag.call(dragManager, tile, (event) => {
-				if (!this.beginTileDrag(event, folder.path, 'folder', tile)) {
-					event.preventDefault();
-					return null;
-				}
-				const entries = this.getDraggedLiveEntries(folder.path);
-				const dragPaths = entries.length > 0 ? entries.map((entry) => entry.path) : [folder.path];
-				this.setDragTransferData(event.dataTransfer, dragPaths, folder.path, 'folder');
-				if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
-				// A single folder stays plugin-only (reorder / cross-tab move); a
-				// multi-selection is handed to Obsidian so external targets receive it.
-				if (entries.length > 1) {
-					return dragFiles.call(dragManager, event, entries);
-				}
-				return null;
-			});
+		if (dragManager?.handleDrag && dragManager.dragFiles) {
+			this.ensureTileDragBinding(tile);
+			tile.draggable = true;
 			return;
 		}
 
 		tile.draggable = true;
-		tile.addEventListener('dragstart', (event) => {
-			if (!this.beginTileDrag(event, folder.path, 'folder', tile)) {
-				event.preventDefault();
+		this.addTileListener(tile, tile, 'dragstart', (event) => {
+			const drag = event as DragEvent;
+			if (!this.beginTileDrag(drag, folder.path, 'folder', tile)) {
+				drag.preventDefault();
 				return;
 			}
-			const dataTransfer = event.dataTransfer;
+			const dataTransfer = drag.dataTransfer;
 			if (!dataTransfer) return;
 			const dragPaths = this.getDraggedSourcePaths(folder.path);
 			this.setDragTransferData(dataTransfer, dragPaths, folder.path, 'folder');
@@ -2473,10 +2711,16 @@ export class VaultBrowserView extends ItemView {
 			this.registerDomEvent(target, 'dragleave', (event) => onDragLeave(event));
 			this.registerDomEvent(target, 'drop', (event) => onDrop(event));
 		} else {
-			target.addEventListener('dragenter', onDragOver);
-			target.addEventListener('dragover', onDragOver);
-			target.addEventListener('dragleave', onDragLeave);
-			target.addEventListener('drop', onDrop);
+			this.addTileListener(target, target, 'dragenter', (event) =>
+				onDragOver(event as DragEvent),
+			);
+			this.addTileListener(target, target, 'dragover', (event) =>
+				onDragOver(event as DragEvent),
+			);
+			this.addTileListener(target, target, 'dragleave', (event) =>
+				onDragLeave(event as DragEvent),
+			);
+			this.addTileListener(target, target, 'drop', (event) => onDrop(event as DragEvent));
 		}
 	}
 
@@ -2537,11 +2781,101 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	private createTile(entry: BrowserEntry): HTMLDivElement {
-		const tile = entry instanceof TFolder ? this.createFolderTile(entry) : this.createFileTile(entry);
+		const tile = createDiv({ cls: 'mfb-tile' });
+		this.bindTile(tile, entry);
+		return tile;
+	}
+
+	private acquireTile(entry: BrowserEntry): HTMLElement {
+		if (this.virtualActive) return this.acquireVirtualTile(entry);
+		const pooled = this.tilePool.pop();
+		if (!pooled) return this.createTile(entry);
+		this.bindTile(pooled, entry);
+		return pooled;
+	}
+
+	/** Reuses an attached virtual slot, rebinding its contents in place. */
+	private acquireVirtualTile(entry: BrowserEntry): HTMLElement {
+		const grid = this.gridEl;
+		let tile = this.virtualSpareTiles.pop();
+		if (!tile) {
+			tile = createDiv({ cls: 'mfb-tile' });
+			this.virtualSlots.push(tile);
+			grid?.appendChild(tile);
+		}
+		this.bindTile(tile, entry);
+		return tile;
+	}
+
+	private releaseTile(tile: HTMLElement): void {
+		if (this.virtualActive && this.virtualSlots.includes(tile)) {
+			this.parkVirtualTile(tile);
+			return;
+		}
+		this.unbindTile(tile);
+		tile.remove();
+		// Drop the old subtree so detached pooled tiles keep no stale media.
+		tile.empty();
+		if (this.tilePool.length < MAX_TILE_POOL_SIZE) this.tilePool.push(tile);
+	}
+
+	private parkVirtualTile(tile: HTMLElement): void {
+		this.unbindTile(tile);
+		tile.empty();
+		tile.className = 'mfb-virtual-spare';
+		tile.removeAttribute('style');
+		tile.style.display = 'none';
+		if (!this.virtualSpareTiles.includes(tile)) this.virtualSpareTiles.push(tile);
+	}
+
+	private bindTile(tile: HTMLElement, entry: BrowserEntry): void {
+		this.unbindTile(tile);
+		tile.className = 'mfb-tile';
+		tile.removeAttribute('title');
+		tile.removeAttribute('style');
+		tile.draggable = false;
+		delete tile.dataset.path;
+		delete tile.dataset.kind;
+		delete tile.dataset.name;
+		delete tile.dataset.mtime;
+		delete tile.dataset.size;
+		tile.empty();
+
+		const binding: TileBinding = { entry, controller: new AbortController() };
+		this.tileBindings.set(tile, binding);
+		if (entry instanceof TFolder) {
+			this.populateFolderTile(tile, entry);
+		} else {
+			this.populateFileTile(tile, entry);
+		}
 		this.appendSelectionCheckbox(tile, entry);
 		if (this.selectedPaths.has(entry.path)) tile.addClass('is-selected');
 		if (this.plugin.isCutPath(entry.path)) tile.addClass('is-cut');
-		return tile;
+	}
+
+	private unbindTile(tile: HTMLElement): void {
+		const binding = this.tileBindings.get(tile);
+		if (binding) {
+			this.tileBindings.delete(tile);
+			binding.controller.abort();
+		}
+		this.cleanupTileMedia(tile);
+		this.stopTileVideo(tile);
+	}
+
+	/** Registers an event listener that is removed when the tile is recycled. */
+	private addTileListener(
+		tile: HTMLElement,
+		target: EventTarget,
+		type: string,
+		listener: EventListenerOrEventListenerObject,
+	): void {
+		const signal = this.tileBindings.get(tile)?.controller.signal;
+		if (signal) {
+			target.addEventListener(type, listener, { signal });
+		} else {
+			target.addEventListener(type, listener);
+		}
 	}
 
 	private appendSelectionCheckbox(tile: HTMLElement, entry: BrowserEntry): void {
@@ -2558,18 +2892,19 @@ export class VaultBrowserView extends ItemView {
 
 		// Keep checkbox interactions away from the tile: they must not open the
 		// file/folder, start a tile drag or reset the multi-selection.
-		checkbox.addEventListener('mousedown', (event) => {
+		this.addTileListener(tile, checkbox, 'mousedown', (event) => {
 			this.checkboxDragBlock = true;
 			event.stopPropagation();
 		});
-		checkbox.addEventListener('dragstart', (event) => {
+		this.addTileListener(tile, checkbox, 'dragstart', (event) => {
 			event.preventDefault();
 			event.stopPropagation();
 		});
-		checkbox.addEventListener('dblclick', (event) => event.stopPropagation());
-		checkbox.addEventListener('click', (event) => {
+		this.addTileListener(tile, checkbox, 'dblclick', (event) => event.stopPropagation());
+		this.addTileListener(tile, checkbox, 'click', (event) => {
 			event.stopPropagation();
-			if (event.shiftKey) {
+			const click = event as MouseEvent;
+			if (click.shiftKey) {
 				this.selectRange(entry.path);
 			} else {
 				this.toggleSelection(entry.path);
@@ -2621,8 +2956,9 @@ export class VaultBrowserView extends ItemView {
 		return tile;
 	}
 
-	private createFolderTile(folder: TFolder): HTMLDivElement {
-		const tile = createDiv({ cls: 'mfb-tile mfb-folder-tile', title: folder.name });
+	private populateFolderTile(tile: HTMLElement, folder: TFolder): void {
+		tile.addClass('mfb-folder-tile');
+		tile.title = folder.name;
 		tile.dataset.path = folder.path;
 		tile.dataset.kind = 'folder';
 		tile.dataset.name = folder.name;
@@ -2646,21 +2982,23 @@ export class VaultBrowserView extends ItemView {
 			false,
 		);
 
-		tile.addEventListener('mousedown', (event) => {
-			if (event.button !== 0) return;
-			if (event.shiftKey || event.ctrlKey || event.metaKey) return;
+		this.addTileListener(tile, tile, 'mousedown', (event) => {
+			const mouse = event as MouseEvent;
+			if (mouse.button !== 0) return;
+			if (mouse.shiftKey || mouse.ctrlKey || mouse.metaKey) return;
 			// Keep a multi-selection intact on mousedown so a drag can move every
 			// selected tile. A plain click still collapses + navigates in the click handler.
 			if (this.selectedPaths.size > 1 && this.selectedPaths.has(folder.path)) return;
 			this.selectOnly(folder.path);
 		});
-		tile.addEventListener('click', (event) => {
-			if (event.shiftKey) {
+		this.addTileListener(tile, tile, 'click', (event) => {
+			const click = event as MouseEvent;
+			if (click.shiftKey) {
 				event.preventDefault();
 				this.selectRange(folder.path);
 				return;
 			}
-			if (event.ctrlKey || event.metaKey) {
+			if (click.ctrlKey || click.metaKey) {
 				event.preventDefault();
 				this.toggleSelection(folder.path);
 				return;
@@ -2670,33 +3008,34 @@ export class VaultBrowserView extends ItemView {
 		});
 
 		this.attachContextMenu(tile, folder);
-		return tile;
 	}
 
-	private createFileTile(file: TFile): HTMLDivElement {
+	private populateFileTile(tile: HTMLElement, file: TFile): void {
 		const ext = file.extension.toLowerCase();
-		const tile = createDiv({ cls: 'mfb-tile', title: file.name });
+		tile.title = file.name;
 		tile.dataset.path = file.path;
 		tile.dataset.kind = 'file';
 		tile.dataset.name = file.name;
 		tile.dataset.mtime = String(file.stat.mtime);
 		tile.dataset.size = String(file.stat.size);
 
-		tile.addEventListener('mousedown', (event) => {
-			if (event.button !== 0) return;
-			if (event.shiftKey || event.ctrlKey || event.metaKey) return;
+		this.addTileListener(tile, tile, 'mousedown', (event) => {
+			const mouse = event as MouseEvent;
+			if (mouse.button !== 0) return;
+			if (mouse.shiftKey || mouse.ctrlKey || mouse.metaKey) return;
 			// Keep a multi-selection intact on mousedown so a drag can move every
 			// selected tile. A plain click still collapses + opens in the click handler.
 			if (this.selectedPaths.size > 1 && this.selectedPaths.has(file.path)) return;
 			this.selectOnly(file.path);
 		});
-		tile.addEventListener('click', (event) => {
-			if (event.shiftKey) {
+		this.addTileListener(tile, tile, 'click', (event) => {
+			const click = event as MouseEvent;
+			if (click.shiftKey) {
 				event.preventDefault();
 				this.selectRange(file.path);
 				return;
 			}
-			if (event.ctrlKey || event.metaKey) {
+			if (click.ctrlKey || click.metaKey) {
 				event.preventDefault();
 				this.toggleSelection(file.path);
 				return;
@@ -2710,51 +3049,9 @@ export class VaultBrowserView extends ItemView {
 		const thumb = tile.createDiv({ cls: 'mfb-thumb' });
 
 		if (IMAGE_EXTENSIONS.has(ext)) {
-			this.registerLazyMedia(tile, () => {
-				const img = thumb.createEl('img', {
-					attr: {
-						src: this.app.vault.getResourcePath(file),
-						alt: file.name,
-						loading: 'lazy',
-						decoding: 'async',
-						draggable: 'false',
-					},
-				});
-				return () => {
-					img.removeAttribute('src');
-					img.remove();
-				};
-			});
+			this.attachImagePreview(thumb, tile, file);
 		} else if (VIDEO_EXTENSIONS.has(ext)) {
-			this.registerLazyMedia(tile, () => {
-				const video = thumb.createEl('video', {
-					attr: {
-						src: this.app.vault.getResourcePath(file),
-						preload: 'metadata',
-						playsinline: '',
-						draggable: 'false',
-					},
-				});
-				video.muted = true;
-				const play = (): void => {
-					void video.play().catch(() => undefined);
-				};
-				const pause = (): void => {
-					video.pause();
-					video.currentTime = 0;
-				};
-				tile.addEventListener('mouseenter', play);
-				tile.addEventListener('mouseleave', pause);
-				if (tile.matches(':hover')) play();
-				return () => {
-					tile.removeEventListener('mouseenter', play);
-					tile.removeEventListener('mouseleave', pause);
-					video.pause();
-					video.removeAttribute('src');
-					video.load();
-					video.remove();
-				};
-			});
+			this.attachVideoPreview(thumb, tile, file, ext);
 		} else if (ARCHIVE_EXTENSIONS.has(ext)) {
 			this.attachArchiveThumbnail(thumb, tile, file, ext);
 		} else {
@@ -2766,7 +3063,148 @@ export class VaultBrowserView extends ItemView {
 
 		tile.createDiv({ cls: 'mfb-name', text: truncateFileName(file.name) });
 		this.appendDeleteButton(tile, file);
-		return tile;
+	}
+
+	private attachImagePreview(
+		thumb: HTMLElement,
+		tile: HTMLElement,
+		file: TFile,
+	): void {
+		const service = this.plugin.imageThumbnails;
+		if (!service || !service.isRasterImage(file)) {
+			// SVG is already small vector data and can be shown directly.
+			this.registerLazyMedia(tile, () => this.mountOriginalImage(thumb, file));
+			return;
+		}
+
+		this.registerLazyMedia(tile, () => {
+			const controller = new AbortController();
+			let disposed = false;
+			let cleanup: (() => void) | null = null;
+			const mountOriginal = (): void => {
+				if (disposed || cleanup || !tile.isConnected) return;
+				cleanup = this.mountOriginalImage(thumb, file);
+			};
+
+			void service
+				.getThumbnail(file, controller.signal)
+				.then((url) => {
+					if (disposed || !tile.isConnected) return;
+					if (!url) {
+						// Corrupt/unsupported raster or cache-unavailable fallback:
+						// preserve the original preview instead of a blank tile.
+						if (!controller.signal.aborted) mountOriginal();
+						return;
+					}
+					const img = thumb.createEl('img', {
+						attr: {
+							src: url,
+							alt: file.name,
+							decoding: 'async',
+							draggable: 'false',
+						},
+					});
+					cleanup = () => {
+						img.removeAttribute('src');
+						img.remove();
+					};
+				})
+				.catch(() => {
+					if (!disposed && !controller.signal.aborted) mountOriginal();
+				});
+
+			return () => {
+				disposed = true;
+				controller.abort();
+				if (cleanup) {
+					cleanup();
+					cleanup = null;
+				}
+			};
+		});
+	}
+
+	private mountOriginalImage(thumb: HTMLElement, file: TFile): () => void {
+		const img = thumb.createEl('img', {
+			attr: {
+				src: this.app.vault.getResourcePath(file),
+				alt: file.name,
+				loading: 'lazy',
+				decoding: 'async',
+				draggable: 'false',
+			},
+		});
+		return () => {
+			img.removeAttribute('src');
+			img.remove();
+		};
+	}
+
+	private attachVideoPreview(
+		thumb: HTMLElement,
+		tile: HTMLElement,
+		file: TFile,
+		ext: string,
+	): void {
+		// Video tiles show a lightweight placeholder. No <video> element or
+		// decoder exists until the pointer actually hovers the tile, and the
+		// element is torn down again on leave/dispose.
+		const fallback = thumb.createDiv({ cls: 'mfb-fallback mfb-video-fallback' });
+		const icon = fallback.createDiv({ cls: 'mfb-file-icon' });
+		setIcon(icon, iconForExtension(ext));
+		fallback.createSpan({
+			cls: 'mfb-ext',
+			text: ext ? ext.toUpperCase() : 'VIDEO',
+		});
+
+		this.registerLazyMedia(tile, () => {
+			let disposed = false;
+			let activeVideo: HTMLVideoElement | null = null;
+
+			const stop = (): void => {
+				const video = activeVideo;
+				if (!video) return;
+				activeVideo = null;
+				if (this.tileVideoStops.get(tile) === stop) this.tileVideoStops.delete(tile);
+				tile.removeClass('is-video-playing');
+				video.pause();
+				video.removeAttribute('src');
+				video.load();
+				video.remove();
+				fallback.style.display = '';
+			};
+
+			const start = (): void => {
+				if (disposed || activeVideo) return;
+				// Only one video decoder may be active at a time across the view.
+				this.stopOtherTileVideos(tile);
+				fallback.style.display = 'none';
+				const video = thumb.createEl('video', {
+					attr: {
+						src: this.app.vault.getResourcePath(file),
+						preload: 'none',
+						playsinline: '',
+						draggable: 'false',
+					},
+				});
+				video.muted = true;
+				activeVideo = video;
+				tile.addClass('is-video-playing');
+				this.tileVideoStops.set(tile, stop);
+				void video.play().catch(() => undefined);
+			};
+
+			this.addTileListener(tile, tile, 'mouseenter', start);
+			this.addTileListener(tile, tile, 'mouseleave', stop);
+			if (tile.matches(':hover')) start();
+
+			return () => {
+				disposed = true;
+				tile.removeEventListener('mouseenter', start);
+				tile.removeEventListener('mouseleave', stop);
+				stop();
+			};
+		});
 	}
 
 	private attachArchiveThumbnail(
@@ -2781,10 +3219,11 @@ export class VaultBrowserView extends ItemView {
 		fallback.createSpan({ cls: 'mfb-ext', text: ext ? ext.toUpperCase() : 'FILE' });
 
 		this.registerLazyMedia(tile, () => {
+			const controller = new AbortController();
 			let disposed = false;
 			let pendingImg: HTMLImageElement | null = null;
 			void this.plugin.archiveThumbnails
-				.getThumbnail(file)
+				.getThumbnail(file, controller.signal)
 				.then((url) => {
 					if (!url || disposed || !tile.isConnected) return;
 					const img = createEl('img');
@@ -2796,7 +3235,6 @@ export class VaultBrowserView extends ItemView {
 						'load',
 						() => {
 							if (disposed || !thumb.isConnected) return;
-							pendingImg = null;
 							thumb.empty();
 							thumb.appendChild(img);
 							thumb.createDiv({
@@ -2812,8 +3250,10 @@ export class VaultBrowserView extends ItemView {
 				.catch(() => undefined);
 			return () => {
 				disposed = true;
+				controller.abort();
 				if (pendingImg) {
 					pendingImg.removeAttribute('src');
+					pendingImg.remove();
 					pendingImg = null;
 				}
 			};
@@ -2896,24 +3336,43 @@ export class VaultBrowserView extends ItemView {
 		return this.mediaObserver;
 	}
 
-	private disposeTile(tile: HTMLElement): void {
+	private cleanupTileMedia(tile: HTMLElement): void {
 		const cleanup = this.tileMediaCleanups.get(tile);
 		if (cleanup) {
 			this.tileMediaCleanups.delete(tile);
 			cleanup();
 		}
+	}
+
+	private disposeTile(tile: HTMLElement): void {
+		this.unbindTile(tile);
 		tile.remove();
 	}
 
 	private clearMediaLoaders(): void {
 		for (const cleanup of Array.from(this.tileMediaCleanups.values())) cleanup();
 		this.tileMediaCleanups.clear();
+		for (const binding of this.tileBindings.values()) binding.controller.abort();
+		this.tileBindings.clear();
+		this.tileVideoStops.clear();
 		this.mediaObserver?.disconnect();
 		this.mediaObserver = null;
 	}
 
+	private stopTileVideo(tile: HTMLElement): void {
+		const stop = this.tileVideoStops.get(tile);
+		if (!stop) return;
+		stop();
+	}
+
+	private stopOtherTileVideos(except: HTMLElement): void {
+		for (const tile of Array.from(this.tileVideoStops.keys())) {
+			if (tile !== except) this.stopTileVideo(tile);
+		}
+	}
+
 	private attachContextMenu(tile: HTMLElement, entry: BrowserEntry): void {
-		tile.addEventListener('contextmenu', (event) => {
+		this.addTileListener(tile, tile, 'contextmenu', (event) => {
 			event.preventDefault();
 			event.stopPropagation();
 			if (!this.selectedPaths.has(entry.path)) {
@@ -2922,7 +3381,7 @@ export class VaultBrowserView extends ItemView {
 				this.selectionAnchor = entry.path;
 				this.activePath = entry.path;
 			}
-			this.showTileMenu(event, entry);
+			this.showTileMenu(event as MouseEvent, entry);
 		});
 	}
 
@@ -3001,12 +3460,12 @@ export class VaultBrowserView extends ItemView {
 			},
 		});
 		setIcon(button, 'trash-2');
-		button.addEventListener('mousedown', () => (this.checkboxDragBlock = true));
-		button.addEventListener('dragstart', (event) => {
+		this.addTileListener(tile, button, 'mousedown', () => (this.checkboxDragBlock = true));
+		this.addTileListener(tile, button, 'dragstart', (event) => {
 			event.preventDefault();
 			event.stopPropagation();
 		});
-		button.addEventListener('click', (event) => {
+		this.addTileListener(tile, button, 'click', (event) => {
 			event.preventDefault();
 			event.stopPropagation();
 			void this.trashEntry(entry);
@@ -3239,15 +3698,17 @@ function getSortedEntries(
 	mode: SortMode,
 	customIndex: Map<string, number>,
 ): BrowserEntry[] {
-	const entries: BrowserEntry[] = [];
+	const decorated: Array<{ entry: BrowserEntry; info: SortInfo }> = [];
 	for (const child of folder.children) {
-		if (isBrowserEntry(child)) entries.push(child);
+		if (!isBrowserEntry(child)) continue;
+		decorated.push({ entry: child, info: toSortInfo(child) });
 	}
-	return entries.sort((a, b) => compareSortInfo(toSortInfo(a), toSortInfo(b), mode, customIndex));
+	decorated.sort((a, b) => compareSortInfo(a.info, b.info, mode, customIndex));
+	return decorated.map((item) => item.entry);
 }
 
 function compareByName(a: string, b: string): number {
-	return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+	return NAME_COLLATOR.compare(a, b);
 }
 
 function truncateFileName(name: string, maxLength = MAX_NAME_LENGTH): string {
