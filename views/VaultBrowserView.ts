@@ -59,6 +59,12 @@ interface TileBinding {
 	controller: AbortController;
 }
 
+type PendingVaultEvent =
+	| { type: 'create'; file: TAbstractFile }
+	| { type: 'delete'; file: TAbstractFile }
+	| { type: 'rename'; file: TAbstractFile; oldPath: string }
+	| { type: 'modify'; file: TFile };
+
 type BrowserEntry = TFile | TFolder;
 type TileDragKind = 'file' | 'folder';
 type ReorderPlacement = 'before' | 'after';
@@ -260,6 +266,10 @@ export class VaultBrowserView extends ItemView {
 	private gridSyncScheduled = false;
 	private gridSyncToken = 0;
 	private initialRenderTimer: number | null = null;
+	/** Vault events relevant to this folder are coalesced into one refresh per task. */
+	private pendingVaultEvents: PendingVaultEvent[] = [];
+	private vaultEventFlushScheduled = false;
+	private pendingFullRender = false;
 
 	constructor(leaf: WorkspaceLeaf, private readonly plugin: VisualVaultBrowserPlugin) {
 		super(leaf);
@@ -335,6 +345,8 @@ export class VaultBrowserView extends ItemView {
 		this.activePath = null;
 		this.gridSyncToken++;
 		this.gridSyncScheduled = false;
+		this.pendingVaultEvents = [];
+		this.pendingFullRender = false;
 		for (const tile of this.tiles.values()) this.disposeTile(tile);
 		this.tiles.clear();
 		for (const tile of this.tilePool) this.disposeTile(tile);
@@ -491,6 +503,8 @@ export class VaultBrowserView extends ItemView {
 		this.activePath = null;
 		this.gridSyncToken++;
 		this.gridSyncScheduled = false;
+		this.pendingVaultEvents = [];
+		this.pendingFullRender = false;
 		for (const tile of this.tiles.values()) this.disposeTile(tile);
 		this.tiles.clear();
 		for (const tile of this.tilePool) this.disposeTile(tile);
@@ -1376,28 +1390,24 @@ export class VaultBrowserView extends ItemView {
 		if (!this.isOpen) return;
 
 		if (this.folderPath && file.path === this.folderPath) {
-			this.sortedEntriesCache = null;
-			this.render();
+			this.requestFullRender();
 			return;
 		}
 
 		if (getParentPath(file.path) !== this.folderPath) return;
-		this.sortedEntriesCache = null;
-		if (isBrowserEntry(file)) this.addEntry(file);
+		this.queueVaultEvent({ type: 'create', file });
 	}
 
 	private handleDelete(file: TAbstractFile): void {
 		if (!this.isOpen) return;
 
 		if (this.isCurrentFolderOrAncestor(file.path)) {
-			this.sortedEntriesCache = null;
-			this.render();
+			this.requestFullRender();
 			return;
 		}
 
 		if (getParentPath(file.path) !== this.folderPath) return;
-		this.sortedEntriesCache = null;
-		this.removeEntry(file.path);
+		this.queueVaultEvent({ type: 'delete', file });
 	}
 
 	private handleRename(file: TAbstractFile, oldPath: string): void {
@@ -1410,97 +1420,132 @@ export class VaultBrowserView extends ItemView {
 				const suffix = this.folderPath.slice(oldPath.length);
 				this.folderPath = normalizeFolderPath(`${file.path}${suffix}`);
 			}
-			this.render();
 			this.updateTabTitle();
+			this.requestFullRender();
 			return;
 		}
 
 		// A folder was moved/renamed to the path this view was waiting for.
 		if (this.folderPath && file.path === this.folderPath) {
-			this.render();
 			this.updateTabTitle();
+			this.requestFullRender();
 			return;
 		}
 
 		const wasVisible = getParentPath(oldPath) === this.folderPath;
 		const isVisible = getParentPath(file.path) === this.folderPath;
 		if (!wasVisible && !isVisible) return;
-		this.sortedEntriesCache = null;
-		const wasSelected = this.selectedPaths.has(oldPath);
-		const wasAnchor = this.selectionAnchor === oldPath;
-		const wasActive = this.activePath === oldPath;
-
-		// Obsidian mutates the TFile/TFolder path in place before/around the rename
-		// event, so the entry may already be found under file.path rather than oldPath.
-		if (wasVisible) this.removeEntry(oldPath, file);
-		if (isVisible && isBrowserEntry(file)) {
-			this.addEntry(file);
-			if (wasSelected) {
-				this.setTileSelected(file.path, true);
-				if (wasAnchor) this.selectionAnchor = file.path;
-				if (wasActive) this.activePath = file.path;
-			}
-		}
+		this.queueVaultEvent({ type: 'rename', file, oldPath });
 	}
 
 	private handleModify(file: TAbstractFile): void {
 		if (!this.isOpen || !(file instanceof TFile)) return;
 		if (getParentPath(file.path) !== this.folderPath) return;
-		this.sortedEntriesCache = null;
-
-		// Re-create the tile so the preview picks up the fresh resource path
-		// (vault.getResourcePath embeds the file mtime for cache busting).
-		const wasSelected = this.selectedPaths.has(file.path);
-		const wasAnchor = this.selectionAnchor === file.path;
-		const wasActive = this.activePath === file.path;
-		this.removeEntry(file.path);
-		this.addEntry(file);
-		if (wasSelected) {
-			this.setTileSelected(file.path, true);
-			if (wasAnchor) this.selectionAnchor = file.path;
-			if (wasActive) this.activePath = file.path;
-		}
+		this.queueVaultEvent({ type: 'modify', file });
 	}
 
-	private addEntry(entry: BrowserEntry): void {
-		if (!this.gridEl) {
+	private requestFullRender(): void {
+		this.pendingFullRender = true;
+		this.queueVaultEventFlush();
+	}
+
+	private queueVaultEvent(event: PendingVaultEvent): void {
+		this.pendingVaultEvents.push(event);
+		this.queueVaultEventFlush();
+	}
+
+	private queueVaultEventFlush(): void {
+		if (this.vaultEventFlushScheduled) return;
+		this.vaultEventFlushScheduled = true;
+		queueMicrotask(() => {
+			this.vaultEventFlushScheduled = false;
+			if (!this.isOpen) {
+				this.pendingVaultEvents = [];
+				this.pendingFullRender = false;
+				return;
+			}
+			this.flushVaultEvents();
+		});
+	}
+
+	/**
+	 * Applies all vault events collected in the current task with a single
+	 * folder rebuild and at most one grid sync. Bulk operations (batch rename,
+	 * mass import/delete) therefore cost O(n log n) instead of O(n^2), and only
+	 * events touching the viewed folder enter the queue at all.
+	 */
+	private flushVaultEvents(): void {
+		const events = this.pendingVaultEvents;
+		const needsFullRender = this.pendingFullRender;
+		this.pendingVaultEvents = [];
+		this.pendingFullRender = false;
+
+		if (needsFullRender) {
+			this.sortedEntriesCache = null;
+			this.render();
+			return;
+		}
+		if (events.length === 0) return;
+
+		this.sortedEntriesCache = null;
+		const modifiedPaths = new Set<string>();
+
+		for (const event of events) {
+			if (event.type === 'rename') {
+				const wasSelected = this.selectedPaths.has(event.oldPath);
+				const wasAnchor = this.selectionAnchor === event.oldPath;
+				const wasActive = this.activePath === event.oldPath;
+				const isVisible =
+					isBrowserEntry(event.file) &&
+					getParentPath(event.file.path) === this.folderPath;
+
+				if (wasSelected) this.selectedPaths.delete(event.oldPath);
+				if (wasAnchor) this.selectionAnchor = null;
+				if (wasActive) this.activePath = null;
+				if (isVisible && wasSelected) this.selectedPaths.add(event.file.path);
+				if (isVisible && wasAnchor) this.selectionAnchor = event.file.path;
+				if (isVisible && wasActive) this.activePath = event.file.path;
+			} else if (event.type === 'delete') {
+				this.selectedPaths.delete(event.file.path);
+				if (this.selectionAnchor === event.file.path) this.selectionAnchor = null;
+				if (this.activePath === event.file.path) this.activePath = null;
+				modifiedPaths.delete(event.file.path);
+			} else if (event.type === 'modify') {
+				modifiedPaths.add(event.file.path);
+			}
+		}
+
+		const folder = this.getFolder();
+		if (!folder) {
 			this.render();
 			return;
 		}
 
-		const wasSelected = this.selectedPaths.has(entry.path);
-		const wasAnchor = this.selectionAnchor === entry.path;
-		const wasActive = this.activePath === entry.path;
-		this.removeEntry(entry.path);
-		this.insertEntrySorted(entry);
-		this.requestGridSync();
-		if (wasSelected) this.setTileSelected(entry.path, true);
-		if (wasAnchor) this.selectionAnchor = entry.path;
-		if (wasActive) this.activePath = entry.path;
-		this.updateEmptyState();
-	}
-
-	private insertEntrySorted(entry: BrowserEntry): void {
-		const mode = this.sortMode;
-		const customIndex = this.getCurrentCustomIndex();
-		const info = toSortInfo(entry);
-		// Binary search: the array is already sorted, so one insert costs
-		// O(log n) comparisons instead of rebuilding or scanning all entries.
-		let low = 0;
-		let high = this.entries.length;
-		while (low < high) {
-			const middle = (low + high) >> 1;
-			const existing = this.entries[middle];
-			if (
-				existing &&
-				compareSortInfo(info, toSortInfo(existing), mode, customIndex) < 0
-			) {
-				high = middle;
-			} else {
-				low = middle + 1;
-			}
+		const nextEntries = this.getSortedEntriesForFolder(folder);
+		const validPaths = new Set(nextEntries.map((entry) => entry.path));
+		for (const path of Array.from(this.selectedPaths)) {
+			if (!validPaths.has(path)) this.selectedPaths.delete(path);
 		}
-		this.entries.splice(low, 0, entry);
+		if (this.selectionAnchor && !validPaths.has(this.selectionAnchor)) {
+			this.selectionAnchor = null;
+		}
+		if (this.activePath && !validPaths.has(this.activePath)) {
+			this.activePath = null;
+		}
+
+		this.entries = nextEntries.slice();
+
+		// Force remount of changed files so previews pick up the new mtime/size
+		// (vault.getResourcePath embeds mtime for cache busting).
+		for (const path of modifiedPaths) {
+			const tile = this.tiles.get(path);
+			if (!tile) continue;
+			this.tiles.delete(path);
+			this.releaseTile(tile);
+		}
+
+		this.syncGridWithEntries();
+		this.updateEmptyState();
 	}
 
 	/**
