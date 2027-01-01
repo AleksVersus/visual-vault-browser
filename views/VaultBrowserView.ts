@@ -270,6 +270,14 @@ export class VaultBrowserView extends ItemView {
 	private pendingVaultEvents: PendingVaultEvent[] = [];
 	private vaultEventFlushScheduled = false;
 	private pendingFullRender = false;
+	/** Hidden/inactive tabs release DOM, media and pending work until shown again. */
+	private suspended = false;
+	private visibilityObserver: IntersectionObserver | null = null;
+	private suspendSelection: {
+		selected: string[];
+		anchor: string | null;
+		active: string | null;
+	} | null = null;
 
 	constructor(leaf: WorkspaceLeaf, private readonly plugin: VisualVaultBrowserPlugin) {
 		super(leaf);
@@ -301,10 +309,12 @@ export class VaultBrowserView extends ItemView {
 		this.unsubscribeSettings = this.plugin.onSettingsChange(() => this.handleSettingsChange());
 		this.registerVaultEvents();
 		this.registerInteractionEvents();
+		this.registerVisibilityEvents();
 		// Obsidian calls `setState()` right after `onOpen()`. Rendering now would
 		// build the whole grid for the default root folder and immediately throw
 		// it away for the requested folder. Defer until the state has arrived.
-		this.scheduleInitialRender();
+		if (this.isContainerVisible()) this.scheduleInitialRender();
+		else this.suspendView();
 	}
 
 	private scheduleInitialRender(): void {
@@ -312,7 +322,7 @@ export class VaultBrowserView extends ItemView {
 		if (this.initialRenderTimer !== null) win.clearTimeout(this.initialRenderTimer);
 		this.initialRenderTimer = win.setTimeout(() => {
 			this.initialRenderTimer = null;
-			if (this.isOpen) this.render();
+			if (this.isOpen && !this.suspended) this.render();
 		}, 0);
 	}
 
@@ -333,16 +343,27 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	async onClose(): Promise<void> {
-		this.cancelInitialRender();
-		if (this.tileDrag) this.finishTileDrag();
-		this.teardownVirtualization();
-		this.clearMediaLoaders();
 		this.isOpen = false;
+		this.suspended = false;
+		this.suspendSelection = null;
+		this.visibilityObserver?.disconnect();
+		this.visibilityObserver = null;
+		this.releaseViewDom();
 		this.unsubscribeSettings?.();
 		this.unsubscribeSettings = null;
 		this.selectedPaths.clear();
 		this.selectionAnchor = null;
 		this.activePath = null;
+		this.tabHeaderEl?.removeClass('mfb-tab-drop-target');
+		this.tabHeaderEl = null;
+	}
+
+	/** Tears down DOM/media without dropping the view's folder or subscriptions. */
+	private releaseViewDom(): void {
+		this.cancelInitialRender();
+		if (this.tileDrag) this.finishTileDrag();
+		this.teardownVirtualization();
+		this.clearMediaLoaders();
 		this.gridSyncToken++;
 		this.gridSyncScheduled = false;
 		this.pendingVaultEvents = [];
@@ -359,8 +380,96 @@ export class VaultBrowserView extends ItemView {
 		this.contentEl.removeClass('is-drop-target');
 		this.contentEl.removeClass('is-reordering');
 		this.tabHeaderEl?.removeClass('mfb-tab-drop-target');
-		this.tabHeaderEl = null;
 		this.contentEl.empty();
+	}
+
+	private registerVisibilityEvents(): void {
+		this.registerEvent(
+			this.app.workspace.on('active-leaf-change', () => this.syncVisibility()),
+		);
+		this.registerEvent(
+			this.app.workspace.on('layout-change', () => this.syncVisibility()),
+		);
+		const doc = this.containerEl.ownerDocument;
+		this.registerDomEvent(doc, 'visibilitychange', () => this.syncVisibility());
+		const win = doc.defaultView;
+		if (win && typeof win.IntersectionObserver === 'function') {
+			this.visibilityObserver = new win.IntersectionObserver(
+				() => this.syncVisibility(),
+				{ threshold: 0 },
+			);
+			this.visibilityObserver.observe(this.containerEl);
+		}
+	}
+
+	private isContainerVisible(): boolean {
+		if (!this.isOpen) return false;
+		const el = this.containerEl;
+		if (!el.isConnected) return false;
+		const doc = el.ownerDocument;
+		if (doc.visibilityState === 'hidden') return false;
+		const check = (
+			el as HTMLElement & {
+				checkVisibility?: (options?: {
+					checkVisibilityCSS?: boolean;
+					visibilityProperty?: boolean;
+				}) => boolean;
+			}
+		).checkVisibility;
+		if (typeof check === 'function') {
+			try {
+				if (!check.call(el, { checkVisibilityCSS: true, visibilityProperty: true })) {
+					return false;
+				}
+			} catch {
+				if (!check.call(el)) return false;
+			}
+		}
+		const rects = el.getClientRects();
+		if (rects.length === 0) return false;
+		for (let index = 0; index < rects.length; index++) {
+			const rect = rects[index];
+			if (rect && rect.width > 0 && rect.height > 0) return true;
+		}
+		return false;
+	}
+
+	private syncVisibility(): void {
+		if (!this.isOpen) return;
+		const visible = this.isContainerVisible();
+		if (!visible && !this.suspended) this.suspendView();
+		else if (visible && this.suspended) this.resumeView();
+	}
+
+	/** Releases resources while this leaf is an inactive/hidden tab. */
+	private suspendView(): void {
+		if (this.suspended) return;
+		this.suspended = true;
+		this.suspendSelection = {
+			selected: Array.from(this.selectedPaths),
+			anchor: this.selectionAnchor,
+			active: this.activePath,
+		};
+		this.releaseViewDom();
+	}
+
+	private resumeView(): void {
+		if (!this.suspended) return;
+		this.suspended = false;
+		const snapshot = this.suspendSelection;
+		this.suspendSelection = null;
+		this.render();
+		if (!snapshot) return;
+		const validPaths = new Set(this.entries.map((entry) => entry.path));
+		for (const path of snapshot.selected) {
+			if (validPaths.has(path)) this.setTileSelected(path, true);
+		}
+		if (snapshot.anchor && validPaths.has(snapshot.anchor)) {
+			this.selectionAnchor = snapshot.anchor;
+		}
+		if (snapshot.active && validPaths.has(snapshot.active)) {
+			this.activePath = snapshot.active;
+		}
 	}
 
 	/**
@@ -470,13 +579,13 @@ export class VaultBrowserView extends ItemView {
 			if (isTileSize(state.tileSize)) this.tileSize = state.tileSize;
 		}
 		await super.setState(state, result);
-		if (this.isOpen) this.render();
+		if (this.isOpen && !this.suspended) this.render();
 		this.updateTabTitle();
 	}
 
 	private setFolder(path: string): void {
 		this.folderPath = normalizeFolderPath(path);
-		this.render();
+		if (!this.suspended) this.render();
 		this.updateTabTitle();
 	}
 
@@ -662,12 +771,12 @@ export class VaultBrowserView extends ItemView {
 	private settingsChangeScheduled = false;
 
 	private handleSettingsChange(): void {
-		if (!this.isOpen || this.sortMode !== 'custom') return;
+		if (!this.isOpen || this.suspended || this.sortMode !== 'custom') return;
 		if (this.settingsChangeScheduled) return;
 		this.settingsChangeScheduled = true;
 		queueMicrotask(() => {
 			this.settingsChangeScheduled = false;
-			if (!this.isOpen || this.sortMode !== 'custom') return;
+			if (!this.isOpen || this.suspended || this.sortMode !== 'custom') return;
 			this.applySortToGrid();
 		});
 	}
@@ -1395,7 +1504,7 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	private handleCreate(file: TAbstractFile): void {
-		if (!this.isOpen) return;
+		if (!this.isOpen || this.suspended) return;
 
 		if (this.folderPath && file.path === this.folderPath) {
 			this.requestFullRender();
@@ -1407,7 +1516,7 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	private handleDelete(file: TAbstractFile): void {
-		if (!this.isOpen) return;
+		if (!this.isOpen || this.suspended) return;
 
 		if (this.isCurrentFolderOrAncestor(file.path)) {
 			this.requestFullRender();
@@ -1429,17 +1538,18 @@ export class VaultBrowserView extends ItemView {
 				this.folderPath = normalizeFolderPath(`${file.path}${suffix}`);
 			}
 			this.updateTabTitle();
-			this.requestFullRender();
+			if (!this.suspended) this.requestFullRender();
 			return;
 		}
 
 		// A folder was moved/renamed to the path this view was waiting for.
 		if (this.folderPath && file.path === this.folderPath) {
 			this.updateTabTitle();
-			this.requestFullRender();
+			if (!this.suspended) this.requestFullRender();
 			return;
 		}
 
+		if (this.suspended) return;
 		const wasVisible = getParentPath(oldPath) === this.folderPath;
 		const isVisible = getParentPath(file.path) === this.folderPath;
 		if (!wasVisible && !isVisible) return;
@@ -1447,7 +1557,7 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	private handleModify(file: TAbstractFile): void {
-		if (!this.isOpen || !(file instanceof TFile)) return;
+		if (!this.isOpen || this.suspended || !(file instanceof TFile)) return;
 		if (getParentPath(file.path) !== this.folderPath) return;
 		this.queueVaultEvent({ type: 'modify', file });
 	}
