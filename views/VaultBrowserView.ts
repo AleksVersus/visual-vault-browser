@@ -373,6 +373,9 @@ export class VaultBrowserView extends ItemView {
 		for (const tile of this.tilePool) this.disposeTile(tile);
 		this.tilePool.length = 0;
 		this.entries = [];
+		// Vault events are ignored while suspended/closed; drop the memoized
+		// folder listing so the next render reflects anything that changed.
+		this.sortedEntriesCache = null;
 		this.parentFolder = null;
 		this.parentTile = null;
 		this.gridEl = null;
