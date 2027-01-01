@@ -1,0 +1,654 @@
+{
+  "meta": {
+    "startedAt": "2026-12-30T12:16:03.230Z",
+    "mode": "archive-cbr",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "pluginVersion": "1.1.3",
+    "quietBefore": {
+      "rendererCPU": 0.004345000000000709,
+      "task": 0.0020729999999999915,
+      "total": 0.019432000000001365
+    }
+  },
+  "scenarios": [
+    {
+      "group": "archive-cbr",
+      "folder": "archive-cbr-200",
+      "repeat": 1,
+      "phase": "open",
+      "page": {
+        "openMs": 211.8999999994412,
+        "twoRafMs": 239.29999999981374,
+        "dom": {
+          "tiles": 35,
+          "nodes": 559,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 23,
+          "fallbacks": 12,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 20.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 11.300000000745058,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 114135.40000000037,
+            "duration": 212
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.3720700000000001,
+        "ScriptDuration": 0.029045999999999995,
+        "LayoutDuration": 0.06209099999999999,
+        "RecalcStyleDuration": 0.17205600000000001,
+        "LayoutCount": 42,
+        "RecalcStyleCount": 45,
+        "Nodes": -78,
+        "JSHeapUsedSize": 418108,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:6644": 0.4478290000000005,
+        "renderer:9752": 4.272796,
+        "GPU:8584": 0.39502999999999844,
+        "network.mojom.NetworkService:10216": 0.00031799999999998496
+      },
+      "totalCpuSeconds": 5.1159729999999985,
+      "rendererCPU": 4.272796,
+      "longTasks": [
+        {
+          "start": 114135.40000000037,
+          "duration": 212
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 23,
+        "resolvedNull": 0,
+        "loadCalls": 25,
+        "loadZipCalls": 0,
+        "loadRarCalls": 25,
+        "loadPaths": [
+          "_bench/archive-cbr-200/comic_00000.cbr",
+          "_bench/archive-cbr-200/comic_00001.cbr",
+          "_bench/archive-cbr-200/comic_00002.cbr",
+          "_bench/archive-cbr-200/comic_00003.cbr",
+          "_bench/archive-cbr-200/comic_00004.cbr",
+          "_bench/archive-cbr-200/comic_00005.cbr",
+          "_bench/archive-cbr-200/comic_00006.cbr",
+          "_bench/archive-cbr-200/comic_00007.cbr",
+          "_bench/archive-cbr-200/comic_00008.cbr",
+          "_bench/archive-cbr-200/comic_00009.cbr",
+          "_bench/archive-cbr-200/comic_00010.cbr",
+          "_bench/archive-cbr-200/comic_00011.cbr",
+          "_bench/archive-cbr-200/comic_00012.cbr",
+          "_bench/archive-cbr-200/comic_00013.cbr",
+          "_bench/archive-cbr-200/comic_00014.cbr",
+          "_bench/archive-cbr-200/comic_00015.cbr",
+          "_bench/archive-cbr-200/comic_00016.cbr",
+          "_bench/archive-cbr-200/comic_00017.cbr",
+          "_bench/archive-cbr-200/comic_00018.cbr",
+          "_bench/archive-cbr-200/comic_00019.cbr",
+          "_bench/archive-cbr-200/comic_00020.cbr",
+          "_bench/archive-cbr-200/comic_00021.cbr",
+          "_bench/archive-cbr-200/comic_00022.cbr",
+          "_bench/archive-cbr-200/comic_00023.cbr",
+          "_bench/archive-cbr-200/comic_00024.cbr"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 25,
+        "state": {
+          "queue": 4,
+          "active": 2,
+          "pending": 6,
+          "cache": 23
+        }
+      },
+      "extraLog": "imgs=23 marks=23 load=25 zip=0 rar=25 ok=23 q=4 act=2"
+    },
+    {
+      "group": "archive-cbr",
+      "folder": "archive-cbr-200",
+      "repeat": 1,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.17346300000000014,
+        "ScriptDuration": 0.0060140000000000055,
+        "LayoutDuration": 0.02728700000000002,
+        "RecalcStyleDuration": 0.05071700000000001,
+        "LayoutCount": 13,
+        "RecalcStyleCount": 15,
+        "Nodes": 75,
+        "JSHeapUsedSize": -187256,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.5074040000000011,
+      "idlePerf": {
+        "TaskDuration": 0.00773400000000013,
+        "ScriptDuration": 0.0007949999999999971,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 41412,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.01708699999999652,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 23,
+        "resolvedNull": 0,
+        "loadCalls": 25,
+        "loadZipCalls": 0,
+        "loadRarCalls": 25,
+        "loadPaths": [
+          "_bench/archive-cbr-200/comic_00000.cbr",
+          "_bench/archive-cbr-200/comic_00001.cbr",
+          "_bench/archive-cbr-200/comic_00002.cbr",
+          "_bench/archive-cbr-200/comic_00003.cbr",
+          "_bench/archive-cbr-200/comic_00004.cbr",
+          "_bench/archive-cbr-200/comic_00005.cbr",
+          "_bench/archive-cbr-200/comic_00006.cbr",
+          "_bench/archive-cbr-200/comic_00007.cbr",
+          "_bench/archive-cbr-200/comic_00008.cbr",
+          "_bench/archive-cbr-200/comic_00009.cbr",
+          "_bench/archive-cbr-200/comic_00010.cbr",
+          "_bench/archive-cbr-200/comic_00011.cbr",
+          "_bench/archive-cbr-200/comic_00012.cbr",
+          "_bench/archive-cbr-200/comic_00013.cbr",
+          "_bench/archive-cbr-200/comic_00014.cbr",
+          "_bench/archive-cbr-200/comic_00015.cbr",
+          "_bench/archive-cbr-200/comic_00016.cbr",
+          "_bench/archive-cbr-200/comic_00017.cbr",
+          "_bench/archive-cbr-200/comic_00018.cbr",
+          "_bench/archive-cbr-200/comic_00019.cbr",
+          "_bench/archive-cbr-200/comic_00020.cbr",
+          "_bench/archive-cbr-200/comic_00021.cbr",
+          "_bench/archive-cbr-200/comic_00022.cbr",
+          "_bench/archive-cbr-200/comic_00023.cbr",
+          "_bench/archive-cbr-200/comic_00024.cbr"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 25,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 23
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=0 q=0 act=0 pend=0 idleTask=0.01s idleCPU=0.02s"
+    },
+    {
+      "group": "archive-cbr",
+      "folder": "archive-cbr-200",
+      "repeat": 2,
+      "phase": "open",
+      "page": {
+        "openMs": 177.59999999962747,
+        "twoRafMs": 207.09999999962747,
+        "dom": {
+          "tiles": 35,
+          "nodes": 529,
+          "thumbs": 35,
+          "imgs": 29,
+          "imgSrc": 29,
+          "loadedImgs": 29,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 29,
+          "fallbacks": 6,
+          "totalImgsDom": 30,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 19.799999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 10.900000000372529,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 121189.79999999981,
+            "duration": 178
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.240878,
+        "ScriptDuration": 0.028909999999999998,
+        "LayoutDuration": 0.08528999999999998,
+        "RecalcStyleDuration": 0.14963299999999996,
+        "LayoutCount": 48,
+        "RecalcStyleCount": 51,
+        "Nodes": -56,
+        "JSHeapUsedSize": -139600,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:6644": 0.2945089999999997,
+        "renderer:9752": 4.357002999999992,
+        "GPU:8584": 0.45485100000000145,
+        "network.mojom.NetworkService:10216": 0.0008149999999999824
+      },
+      "totalCpuSeconds": 5.107177999999993,
+      "rendererCPU": 4.357002999999992,
+      "longTasks": [
+        {
+          "start": 121189.79999999981,
+          "duration": 178
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 29,
+        "resolvedNull": 0,
+        "loadCalls": 29,
+        "loadZipCalls": 0,
+        "loadRarCalls": 29,
+        "loadPaths": [
+          "_bench/archive-cbr-200/comic_00000.cbr",
+          "_bench/archive-cbr-200/comic_00001.cbr",
+          "_bench/archive-cbr-200/comic_00002.cbr",
+          "_bench/archive-cbr-200/comic_00003.cbr",
+          "_bench/archive-cbr-200/comic_00004.cbr",
+          "_bench/archive-cbr-200/comic_00005.cbr",
+          "_bench/archive-cbr-200/comic_00006.cbr",
+          "_bench/archive-cbr-200/comic_00007.cbr",
+          "_bench/archive-cbr-200/comic_00008.cbr",
+          "_bench/archive-cbr-200/comic_00009.cbr",
+          "_bench/archive-cbr-200/comic_00010.cbr",
+          "_bench/archive-cbr-200/comic_00011.cbr",
+          "_bench/archive-cbr-200/comic_00012.cbr",
+          "_bench/archive-cbr-200/comic_00013.cbr",
+          "_bench/archive-cbr-200/comic_00014.cbr",
+          "_bench/archive-cbr-200/comic_00015.cbr",
+          "_bench/archive-cbr-200/comic_00016.cbr",
+          "_bench/archive-cbr-200/comic_00017.cbr",
+          "_bench/archive-cbr-200/comic_00018.cbr",
+          "_bench/archive-cbr-200/comic_00019.cbr",
+          "_bench/archive-cbr-200/comic_00020.cbr",
+          "_bench/archive-cbr-200/comic_00021.cbr",
+          "_bench/archive-cbr-200/comic_00022.cbr",
+          "_bench/archive-cbr-200/comic_00023.cbr",
+          "_bench/archive-cbr-200/comic_00024.cbr",
+          "_bench/archive-cbr-200/comic_00025.cbr",
+          "_bench/archive-cbr-200/comic_00026.cbr",
+          "_bench/archive-cbr-200/comic_00027.cbr",
+          "_bench/archive-cbr-200/comic_00028.cbr"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 29,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 29
+        }
+      },
+      "extraLog": "imgs=29 marks=29 load=29 zip=0 rar=29 ok=29 q=0 act=0"
+    },
+    {
+      "group": "archive-cbr",
+      "folder": "archive-cbr-200",
+      "repeat": 2,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.09043299999999999,
+        "ScriptDuration": 0.0051230000000000026,
+        "LayoutDuration": 0.019790000000000002,
+        "RecalcStyleDuration": 0.029505000000000003,
+        "LayoutCount": 18,
+        "RecalcStyleCount": 20,
+        "Nodes": 169,
+        "JSHeapUsedSize": 75368,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.11587299999999345,
+      "idlePerf": {
+        "TaskDuration": 0.009215999999999891,
+        "ScriptDuration": 0.0012199999999999989,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 40612,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.015643999999994662,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 29,
+        "resolvedNull": 0,
+        "loadCalls": 29,
+        "loadZipCalls": 0,
+        "loadRarCalls": 29,
+        "loadPaths": [
+          "_bench/archive-cbr-200/comic_00000.cbr",
+          "_bench/archive-cbr-200/comic_00001.cbr",
+          "_bench/archive-cbr-200/comic_00002.cbr",
+          "_bench/archive-cbr-200/comic_00003.cbr",
+          "_bench/archive-cbr-200/comic_00004.cbr",
+          "_bench/archive-cbr-200/comic_00005.cbr",
+          "_bench/archive-cbr-200/comic_00006.cbr",
+          "_bench/archive-cbr-200/comic_00007.cbr",
+          "_bench/archive-cbr-200/comic_00008.cbr",
+          "_bench/archive-cbr-200/comic_00009.cbr",
+          "_bench/archive-cbr-200/comic_00010.cbr",
+          "_bench/archive-cbr-200/comic_00011.cbr",
+          "_bench/archive-cbr-200/comic_00012.cbr",
+          "_bench/archive-cbr-200/comic_00013.cbr",
+          "_bench/archive-cbr-200/comic_00014.cbr",
+          "_bench/archive-cbr-200/comic_00015.cbr",
+          "_bench/archive-cbr-200/comic_00016.cbr",
+          "_bench/archive-cbr-200/comic_00017.cbr",
+          "_bench/archive-cbr-200/comic_00018.cbr",
+          "_bench/archive-cbr-200/comic_00019.cbr",
+          "_bench/archive-cbr-200/comic_00020.cbr",
+          "_bench/archive-cbr-200/comic_00021.cbr",
+          "_bench/archive-cbr-200/comic_00022.cbr",
+          "_bench/archive-cbr-200/comic_00023.cbr",
+          "_bench/archive-cbr-200/comic_00024.cbr",
+          "_bench/archive-cbr-200/comic_00025.cbr",
+          "_bench/archive-cbr-200/comic_00026.cbr",
+          "_bench/archive-cbr-200/comic_00027.cbr",
+          "_bench/archive-cbr-200/comic_00028.cbr"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 29,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 29
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=0 q=0 act=0 pend=0 idleTask=0.01s idleCPU=0.02s"
+    },
+    {
+      "group": "archive-cbr",
+      "folder": "archive-cbr-200",
+      "repeat": 3,
+      "phase": "open",
+      "page": {
+        "openMs": 220,
+        "twoRafMs": 242.5,
+        "dom": {
+          "tiles": 35,
+          "nodes": 529,
+          "thumbs": 35,
+          "imgs": 29,
+          "imgSrc": 29,
+          "loadedImgs": 29,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 29,
+          "fallbacks": 6,
+          "totalImgsDom": 30,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 19.700000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 10.299999999813735,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 128166.40000000037,
+            "duration": 220
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.3218590000000003,
+        "ScriptDuration": 0.03742100000000001,
+        "LayoutDuration": 0.07926400000000003,
+        "RecalcStyleDuration": 0.176659,
+        "LayoutCount": 49,
+        "RecalcStyleCount": 52,
+        "Nodes": -16,
+        "JSHeapUsedSize": -45148,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:6644": 0.2960200000000004,
+        "renderer:9752": 4.345343999999997,
+        "GPU:8584": 0.4804560000000002,
+        "network.mojom.NetworkService:10216": 0.00023200000000000998
+      },
+      "totalCpuSeconds": 5.122051999999998,
+      "rendererCPU": 4.345343999999997,
+      "longTasks": [
+        {
+          "start": 128166.40000000037,
+          "duration": 220
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 29,
+        "resolvedNull": 0,
+        "loadCalls": 29,
+        "loadZipCalls": 0,
+        "loadRarCalls": 29,
+        "loadPaths": [
+          "_bench/archive-cbr-200/comic_00000.cbr",
+          "_bench/archive-cbr-200/comic_00001.cbr",
+          "_bench/archive-cbr-200/comic_00002.cbr",
+          "_bench/archive-cbr-200/comic_00003.cbr",
+          "_bench/archive-cbr-200/comic_00004.cbr",
+          "_bench/archive-cbr-200/comic_00005.cbr",
+          "_bench/archive-cbr-200/comic_00006.cbr",
+          "_bench/archive-cbr-200/comic_00007.cbr",
+          "_bench/archive-cbr-200/comic_00008.cbr",
+          "_bench/archive-cbr-200/comic_00009.cbr",
+          "_bench/archive-cbr-200/comic_00010.cbr",
+          "_bench/archive-cbr-200/comic_00011.cbr",
+          "_bench/archive-cbr-200/comic_00012.cbr",
+          "_bench/archive-cbr-200/comic_00013.cbr",
+          "_bench/archive-cbr-200/comic_00014.cbr",
+          "_bench/archive-cbr-200/comic_00015.cbr",
+          "_bench/archive-cbr-200/comic_00016.cbr",
+          "_bench/archive-cbr-200/comic_00017.cbr",
+          "_bench/archive-cbr-200/comic_00018.cbr",
+          "_bench/archive-cbr-200/comic_00019.cbr",
+          "_bench/archive-cbr-200/comic_00020.cbr",
+          "_bench/archive-cbr-200/comic_00021.cbr",
+          "_bench/archive-cbr-200/comic_00022.cbr",
+          "_bench/archive-cbr-200/comic_00023.cbr",
+          "_bench/archive-cbr-200/comic_00024.cbr",
+          "_bench/archive-cbr-200/comic_00025.cbr",
+          "_bench/archive-cbr-200/comic_00026.cbr",
+          "_bench/archive-cbr-200/comic_00027.cbr",
+          "_bench/archive-cbr-200/comic_00028.cbr"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 29,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 29
+        }
+      },
+      "extraLog": "imgs=29 marks=29 load=29 zip=0 rar=29 ok=29 q=0 act=0"
+    },
+    {
+      "group": "archive-cbr",
+      "folder": "archive-cbr-200",
+      "repeat": 3,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.117089,
+        "ScriptDuration": 0.004678999999999989,
+        "LayoutDuration": 0.02975899999999998,
+        "RecalcStyleDuration": 0.030846999999999958,
+        "LayoutCount": 32,
+        "RecalcStyleCount": 36,
+        "Nodes": 169,
+        "JSHeapUsedSize": 73796,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.14688999999999908,
+      "idlePerf": {
+        "TaskDuration": 0.011178999999999384,
+        "ScriptDuration": 0.0013239999999999919,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 40576,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.018342000000004077,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 29,
+        "resolvedNull": 0,
+        "loadCalls": 29,
+        "loadZipCalls": 0,
+        "loadRarCalls": 29,
+        "loadPaths": [
+          "_bench/archive-cbr-200/comic_00000.cbr",
+          "_bench/archive-cbr-200/comic_00001.cbr",
+          "_bench/archive-cbr-200/comic_00002.cbr",
+          "_bench/archive-cbr-200/comic_00003.cbr",
+          "_bench/archive-cbr-200/comic_00004.cbr",
+          "_bench/archive-cbr-200/comic_00005.cbr",
+          "_bench/archive-cbr-200/comic_00006.cbr",
+          "_bench/archive-cbr-200/comic_00007.cbr",
+          "_bench/archive-cbr-200/comic_00008.cbr",
+          "_bench/archive-cbr-200/comic_00009.cbr",
+          "_bench/archive-cbr-200/comic_00010.cbr",
+          "_bench/archive-cbr-200/comic_00011.cbr",
+          "_bench/archive-cbr-200/comic_00012.cbr",
+          "_bench/archive-cbr-200/comic_00013.cbr",
+          "_bench/archive-cbr-200/comic_00014.cbr",
+          "_bench/archive-cbr-200/comic_00015.cbr",
+          "_bench/archive-cbr-200/comic_00016.cbr",
+          "_bench/archive-cbr-200/comic_00017.cbr",
+          "_bench/archive-cbr-200/comic_00018.cbr",
+          "_bench/archive-cbr-200/comic_00019.cbr",
+          "_bench/archive-cbr-200/comic_00020.cbr",
+          "_bench/archive-cbr-200/comic_00021.cbr",
+          "_bench/archive-cbr-200/comic_00022.cbr",
+          "_bench/archive-cbr-200/comic_00023.cbr",
+          "_bench/archive-cbr-200/comic_00024.cbr",
+          "_bench/archive-cbr-200/comic_00025.cbr",
+          "_bench/archive-cbr-200/comic_00026.cbr",
+          "_bench/archive-cbr-200/comic_00027.cbr",
+          "_bench/archive-cbr-200/comic_00028.cbr"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 29,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 29
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=0 q=0 act=0 pend=0 idleTask=0.01s idleCPU=0.02s"
+    }
+  ]
+}

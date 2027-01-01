@@ -1,0 +1,57 @@
+{
+  "initial": {
+    "videos": 0,
+    "playing": 0
+  },
+  "pts": [
+    {
+      "x": 489,
+      "y": 227,
+      "path": "_bench/video-small-150/clip_00000.mp4"
+    },
+    {
+      "x": 607,
+      "y": 227,
+      "path": "_bench/video-small-150/clip_00001.mp4"
+    },
+    {
+      "x": 725,
+      "y": 227,
+      "path": "_bench/video-small-150/clip_00002.mp4"
+    }
+  ],
+  "hover1": {
+    "videos": 1,
+    "playing": 1,
+    "stops": 1,
+    "playingPaths": [
+      "_bench/video-small-150/clip_00000.mp4"
+    ]
+  },
+  "hover2": {
+    "videos": 1,
+    "playing": 1,
+    "stops": 1,
+    "playingPaths": [
+      "_bench/video-small-150/clip_00001.mp4"
+    ]
+  },
+  "leave": {
+    "videos": 0,
+    "playing": 0,
+    "stops": 0,
+    "playingPaths": []
+  },
+  "hoverBeforeClose": {
+    "videos": 1,
+    "playing": 1,
+    "stops": 1,
+    "playingPaths": [
+      "_bench/video-small-150/clip_00000.mp4"
+    ]
+  },
+  "afterClose": {
+    "videos": 0,
+    "playing": 0
+  }
+}
