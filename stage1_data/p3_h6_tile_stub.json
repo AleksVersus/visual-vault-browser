@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "startedAt": "2027-01-01T19:30:44.528Z"
+  },
+  "scenarios": [
+    {
+      "label": "big-50k",
+      "port": 9224,
+      "folder": "h6-200",
+      "unrelated": "part-000",
+      "count": 15,
+      "setup": {
+        "suspended": false,
+        "entries": 200,
+        "tiles": 34,
+        "nodes": 740,
+        "leafId": "f0b3f3e39f6d2c6e"
+      },
+      "page": {
+        "createMs": 3234.39999999851,
+        "deleteMs": 2883.1999999955297,
+        "stub": {
+          "flushCalls": 30,
+          "flushMs": 23.799999989569187,
+          "renderWindowCalls": 30,
+          "renderCalls": 0,
+          "sortedMs": 19.99999998509884,
+          "sortedCalls": null
+        }
+      },
+      "perf": {
+        "TaskDuration": 6.2038519999999995,
+        "ScriptDuration": 4.203456,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 82,
+        "JSHeapUsedSize": 5294016,
+        "Documents": 0
+      },
+      "rendererCPU": 7.431578000000002,
+      "totalCpuSeconds": 8.131554000000001,
+      "cpuSecondsByProcess": {
+        "browser:14552": 0.6922129999999997,
+        "renderer:9348": 7.431578000000002,
+        "GPU:12064": 0.007361999999999647,
+        "network.mojom.NetworkService:9832": 0.00040100000000001246
+      }
+    },
+    {
+      "label": "small-1k",
+      "port": 9223,
+      "folder": "h6-200",
+      "unrelated": "far-000",
+      "count": 15,
+      "setup": {
+        "suspended": false,
+        "entries": 200,
+        "tiles": 34,
+        "nodes": 740,
+        "leafId": "e933e1378628953e"
+      },
+      "page": {
+        "createMs": 433.90000000596046,
+        "deleteMs": 182.20000000298023,
+        "stub": {
+          "flushCalls": 30,
+          "flushMs": 19.100000016391277,
+          "renderWindowCalls": 30,
+          "renderCalls": 0,
+          "sortedMs": 15.800000004470348,
+          "sortedCalls": null
+        }
+      },
+      "perf": {
+        "TaskDuration": 0.473628,
+        "ScriptDuration": 0.086126,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 90,
+        "JSHeapUsedSize": 961832,
+        "Documents": 0
+      },
+      "rendererCPU": 0.7845680000000002,
+      "totalCpuSeconds": 1.0287819999999996,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.24148899999999962,
+        "renderer:14036": 0.7845680000000002,
+        "GPU:13136": 0.002190999999999832,
+        "network.mojom.NetworkService:14780": 0.0005340000000000067
+      }
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "startedAt": "2027-01-01T19:24:15.231Z",
+    "label": "small-1k",
+    "port": 9223,
+    "folder": "h6-200",
+    "repeats": 2,
+    "vault": {
+      "ready": true,
+      "vault": "small-1k",
+      "files": 1000,
+      "plugin": true
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "pluginVersion": "1.1.3",
+    "quietBefore": {
+      "rendererCPU": 0.0008770000000000167,
+      "task": 0.00021099999999996122,
+      "total": 0.002771000000000079
+    }
+  },
+  "scenarios": [
+    {
+      "group": "idle-no-tabs",
+      "perf": {
+        "TaskDuration": 0.0007470000000000532,
+        "ScriptDuration": 0.000008000000000001062,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 1108,
+        "Documents": 0
+      },
+      "rendererCPU": 0.001738999999999713,
+      "totalCpuSeconds": 0.007751999999999537,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.004293000000000102,
+        "renderer:14036": 0.001738999999999713,
+        "GPU:13136": 0.0017199999999997218
+      }
+    },
+    {
+      "group": "open#1",
+      "folder": "h6-200",
+      "page": {
+        "openMs": 280.1000000014901,
+        "twoRafMs": 317.6000000014901,
+        "snap": {
+          "leaves": [
+            {
+              "leafId": "b5eab5f42d736eac",
+              "active": true,
+              "isOpen": true,
+              "suspended": false,
+              "rendered": true,
+              "folderPath": "h6-200",
+              "entries": 200,
+              "tiles": 34,
+              "virtualSlots": 50,
+              "nodes": 740,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": true,
+              "status": ""
+            }
+          ],
+          "activeLeaves": 1,
+          "documentNodes": 1231,
+          "totalImgsDom": 0,
+          "totalVideosDom": 0
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 28.30000000447035,
+          "tileCreateCalls": 0,
+          "renderWindowCalls": 2
+        },
+        "longTasks": [
+          {
+            "start": 37641.79999999702,
+            "duration": 280
+          }
+        ],
+        "view": {
+          "leafId": "b5eab5f42d736eac",
+          "active": true,
+          "isOpen": true,
+          "suspended": false,
+          "rendered": true,
+          "folderPath": "h6-200",
+          "entries": 200,
+          "tiles": 34,
+          "virtualSlots": 50,
+          "nodes": 740,
+          "imgs": 0,
+          "videos": 0,
+          "mediaCallbacks": -1,
+          "tileCleanups": 0,
+          "hasGrid": true,
+          "status": ""
+        }
+      },
+      "perf": {
+        "TaskDuration": 0.3669119999999999,
+        "ScriptDuration": 0.010188000000000003,
+        "LayoutDuration": 0.022305000000000002,
+        "RecalcStyleDuration": 0.256193,
+        "LayoutCount": 12,
+        "RecalcStyleCount": 22,
+        "Nodes": 586,
+        "JSHeapUsedSize": -194188,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.02195299999999989,
+        "renderer:14036": 0.4494740000000004,
+        "GPU:13136": 0.10455000000000059
+      },
+      "totalCpuSeconds": 0.5759770000000008,
+      "rendererCPU": 0.4494740000000004,
+      "longTasks": [
+        {
+          "start": 37641.79999999702,
+          "duration": 280
+        }
+      ]
+    },
+    {
+      "group": "open-idle#1",
+      "folder": "h6-200",
+      "perf": {
+        "TaskDuration": 0.0010859999999999204,
+        "ScriptDuration": 0.000016000000000002124,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 580,
+        "Documents": 0
+      },
+      "rendererCPU": 0.0025340000000007024,
+      "totalCpuSeconds": 0.010532000000000874,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.007868999999999904,
+        "renderer:14036": 0.0025340000000007024,
+        "GPU:13136": 0.0001290000000002678
+      }
+    },
+    {
+      "group": "open#2",
+      "folder": "h6-200",
+      "page": {
+        "openMs": 210.60000000149012,
+        "twoRafMs": 232.29999999701977,
+        "snap": {
+          "leaves": [
+            {
+              "leafId": "51f2ea545e61caa3",
+              "active": true,
+              "isOpen": true,
+              "suspended": false,
+              "rendered": true,
+              "folderPath": "h6-200",
+              "entries": 200,
+              "tiles": 34,
+              "virtualSlots": 50,
+              "nodes": 740,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": true,
+              "status": ""
+            }
+          ],
+          "activeLeaves": 1,
+          "documentNodes": 1231,
+          "totalImgsDom": 0,
+          "totalVideosDom": 0
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 29.400000005960464,
+          "tileCreateCalls": 0,
+          "renderWindowCalls": 2
+        },
+        "longTasks": [
+          {
+            "start": 43660.19999999553,
+            "duration": 211
+          }
+        ],
+        "view": {
+          "leafId": "51f2ea545e61caa3",
+          "active": true,
+          "isOpen": true,
+          "suspended": false,
+          "rendered": true,
+          "folderPath": "h6-200",
+          "entries": 200,
+          "tiles": 34,
+          "virtualSlots": 50,
+          "nodes": 740,
+          "imgs": 0,
+          "videos": 0,
+          "mediaCallbacks": -1,
+          "tileCleanups": 0,
+          "hasGrid": true,
+          "status": ""
+        }
+      },
+      "perf": {
+        "TaskDuration": 0.27083999999999997,
+        "ScriptDuration": 0.015462000000000004,
+        "LayoutDuration": 0.015894000000000005,
+        "RecalcStyleDuration": 0.16372799999999998,
+        "LayoutCount": 12,
+        "RecalcStyleCount": 16,
+        "Nodes": 756,
+        "JSHeapUsedSize": -112724,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.01985400000000004,
+        "renderer:14036": 0.3909590000000005,
+        "GPU:13136": 0.04669400000000046
+      },
+      "totalCpuSeconds": 0.457507000000001,
+      "rendererCPU": 0.3909590000000005,
+      "longTasks": [
+        {
+          "start": 43660.19999999553,
+          "duration": 211
+        }
+      ]
+    },
+    {
+      "group": "open-idle#2",
+      "folder": "h6-200",
+      "perf": {
+        "TaskDuration": 0.0009609999999999896,
+        "ScriptDuration": 0.000015000000000001124,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 580,
+        "Documents": 0
+      },
+      "rendererCPU": 0.0028889999999996974,
+      "totalCpuSeconds": 0.01118999999999959,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.006873000000000129,
+        "renderer:14036": 0.0028889999999996974,
+        "GPU:13136": 0.0014279999999997628
+      }
+    },
+    {
+      "group": "multi-tab-open",
+      "folder": "h6-200",
+      "page": {
+        "openMs": 231,
+        "snap": {
+          "leaves": [
+            {
+              "leafId": "1452396c0b6b9531",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "9d9efee8a5a2d9a4",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "dca2b27420ce02dd",
+              "active": true,
+              "isOpen": true,
+              "suspended": false,
+              "rendered": true,
+              "folderPath": "h6-200",
+              "entries": 200,
+              "tiles": 34,
+              "virtualSlots": 50,
+              "nodes": 740,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": true,
+              "status": ""
+            }
+          ],
+          "activeLeaves": 1,
+          "documentNodes": 1307,
+          "totalImgsDom": 0,
+          "totalVideosDom": 0
+        },
+        "counters": {
+          "renderCalls": 3,
+          "renderMs": 77,
+          "tileCreateCalls": 0,
+          "renderWindowCalls": 6
+        },
+        "longTasks": [
+          {
+            "start": 49601.29999999702,
+            "duration": 194
+          },
+          {
+            "start": 50297,
+            "duration": 215
+          },
+          {
+            "start": 51012.60000000149,
+            "duration": 231
+          }
+        ],
+        "activeView": {
+          "leafId": "dca2b27420ce02dd",
+          "active": true,
+          "isOpen": true,
+          "suspended": false,
+          "rendered": true,
+          "folderPath": "h6-200",
+          "entries": 200,
+          "tiles": 34,
+          "virtualSlots": 50,
+          "nodes": 740,
+          "imgs": 0,
+          "videos": 0,
+          "mediaCallbacks": -1,
+          "tileCleanups": 0,
+          "hasGrid": true,
+          "status": ""
+        }
+      },
+      "perf": {
+        "TaskDuration": 0.8527909999999999,
+        "ScriptDuration": 0.024741,
+        "LayoutDuration": 0.085344,
+        "RecalcStyleDuration": 0.47898300000000005,
+        "LayoutCount": 54,
+        "RecalcStyleCount": 66,
+        "Nodes": 83,
+        "JSHeapUsedSize": -31004,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.03251899999999974,
+        "renderer:14036": 1.2169159999999994,
+        "GPU:13136": 0.1330770000000001
+      },
+      "totalCpuSeconds": 1.3825119999999993,
+      "rendererCPU": 1.2169159999999994,
+      "longTasks": [
+        {
+          "start": 49601.29999999702,
+          "duration": 194
+        },
+        {
+          "start": 50297,
+          "duration": 215
+        },
+        {
+          "start": 51012.60000000149,
+          "duration": 231
+        }
+      ]
+    },
+    {
+      "group": "multi-tab-idle",
+      "folder": "h6-200",
+      "perf": {
+        "TaskDuration": 0.001282999999999923,
+        "ScriptDuration": 0.000014999999999987246,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 580,
+        "Documents": 0
+      },
+      "rendererCPU": 0.0020050000000004786,
+      "totalCpuSeconds": 0.012906000000000528,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.009697999999999762,
+        "renderer:14036": 0.0020050000000004786,
+        "GPU:13136": 0.0012030000000002872
+      }
+    },
+    {
+      "group": "multi-tab-create100",
+      "folder": "h6-200",
+      "page": {
+        "events": 100,
+        "createMs": 2587.10000000149,
+        "deleteMs": 3306.2999999970198,
+        "afterCreate": {
+          "leaves": [
+            {
+              "leafId": "1452396c0b6b9531",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "9d9efee8a5a2d9a4",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "dca2b27420ce02dd",
+              "active": true,
+              "isOpen": true,
+              "suspended": false,
+              "rendered": true,
+              "folderPath": "h6-200",
+              "entries": 300,
+              "tiles": 34,
+              "virtualSlots": 50,
+              "nodes": 740,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": true,
+              "status": ""
+            }
+          ],
+          "activeLeaves": 1,
+          "documentNodes": 1307,
+          "totalImgsDom": 0,
+          "totalVideosDom": 0
+        },
+        "afterDelete": {
+          "leaves": [
+            {
+              "leafId": "1452396c0b6b9531",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "9d9efee8a5a2d9a4",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "dca2b27420ce02dd",
+              "active": true,
+              "isOpen": true,
+              "suspended": false,
+              "rendered": true,
+              "folderPath": "h6-200",
+              "entries": 200,
+              "tiles": 34,
+              "virtualSlots": 50,
+              "nodes": 740,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": true,
+              "status": ""
+            }
+          ],
+          "activeLeaves": 1,
+          "documentNodes": 1307,
+          "totalImgsDom": 0,
+          "totalVideosDom": 0
+        },
+        "countersCreate": {
+          "renderCalls": 0,
+          "renderMs": 0,
+          "tileCreateCalls": 0,
+          "renderWindowCalls": 100
+        },
+        "countersDelete": {
+          "renderCalls": 0,
+          "renderMs": 0,
+          "tileCreateCalls": 0,
+          "renderWindowCalls": 100
+        },
+        "longTasks": [
+          {
+            "start": 59986.60000000149,
+            "duration": 59
+          },
+          {
+            "start": 62049.19999999553,
+            "duration": 52
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 5.299439,
+        "ScriptDuration": 0.9475030000000001,
+        "LayoutDuration": 0.33825,
+        "RecalcStyleDuration": 1.2011070000000001,
+        "LayoutCount": 148,
+        "RecalcStyleCount": 148,
+        "Nodes": -734,
+        "JSHeapUsedSize": 1085912,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:13204": 2.26646,
+        "renderer:14036": 8.153737999999999,
+        "GPU:13136": 0.9625490000000001,
+        "network.mojom.NetworkService:14780": 0.0014969999999999983
+      },
+      "totalCpuSeconds": 11.384243999999999,
+      "rendererCPU": 8.153737999999999,
+      "longTasks": [
+        {
+          "start": 59986.60000000149,
+          "duration": 59
+        },
+        {
+          "start": 62049.19999999553,
+          "duration": 52
+        }
+      ]
+    },
+    {
+      "group": "multi-tab-switch-back",
+      "folder": "h6-200",
+      "page": {
+        "switchMs": 829.8999999985099,
+        "snap": {
+          "leaves": [
+            {
+              "leafId": "1452396c0b6b9531",
+              "active": true,
+              "isOpen": true,
+              "suspended": false,
+              "rendered": true,
+              "folderPath": "h6-200",
+              "entries": 200,
+              "tiles": 34,
+              "virtualSlots": 50,
+              "nodes": 740,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": true,
+              "status": ""
+            },
+            {
+              "leafId": "9d9efee8a5a2d9a4",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            },
+            {
+              "leafId": "dca2b27420ce02dd",
+              "active": false,
+              "isOpen": true,
+              "suspended": true,
+              "rendered": false,
+              "folderPath": "h6-200",
+              "entries": 0,
+              "tiles": 0,
+              "virtualSlots": 0,
+              "nodes": 0,
+              "imgs": 0,
+              "videos": 0,
+              "mediaCallbacks": -1,
+              "tileCleanups": 0,
+              "hasGrid": false,
+              "status": ""
+            }
+          ],
+          "activeLeaves": 1,
+          "documentNodes": 1307,
+          "totalImgsDom": 0,
+          "totalVideosDom": 0
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 23,
+          "tileCreateCalls": 0,
+          "renderWindowCalls": 2
+        },
+        "activeView": {
+          "leafId": "1452396c0b6b9531",
+          "active": true,
+          "isOpen": true,
+          "suspended": false,
+          "rendered": true,
+          "folderPath": "h6-200",
+          "entries": 200,
+          "tiles": 34,
+          "virtualSlots": 50,
+          "nodes": 740,
+          "imgs": 0,
+          "videos": 0,
+          "mediaCallbacks": -1,
+          "tileCleanups": 0,
+          "hasGrid": true,
+          "status": ""
+        },
+        "longTasks": [
+          {
+            "start": 63710,
+            "duration": 168
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.25093299999999985,
+        "ScriptDuration": 0.03295899999999996,
+        "LayoutDuration": 0.022229000000000054,
+        "RecalcStyleDuration": 0.14158399999999993,
+        "LayoutCount": 10,
+        "RecalcStyleCount": 13,
+        "Nodes": 723,
+        "JSHeapUsedSize": -868720,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.009244000000000696,
+        "renderer:14036": 0.3659290000000013,
+        "GPU:13136": 0.05814499999999967,
+        "network.mojom.NetworkService:14780": 0.0006400000000000017
+      },
+      "totalCpuSeconds": 0.4339580000000016,
+      "rendererCPU": 0.3659290000000013,
+      "longTasks": [
+        {
+          "start": 63710,
+          "duration": 168
+        }
+      ]
+    },
+    {
+      "group": "idle-plugin-disabled",
+      "perf": {
+        "TaskDuration": 0.004101999999999606,
+        "ScriptDuration": 0.000014999999999876223,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 1108,
+        "Documents": 0
+      },
+      "rendererCPU": 0.27666599999999875,
+      "totalCpuSeconds": 0.29032299999999855,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.00849999999999973,
+        "renderer:14036": 0.27666599999999875,
+        "GPU:13136": 0.004633000000000109,
+        "network.mojom.NetworkService:14780": 0.0005239999999999967
+      }
+    }
+  ]
+}

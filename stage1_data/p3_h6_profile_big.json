@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "startedAt": "2027-01-01T19:31:44.063Z",
+    "os": "win32"
+  },
+  "runs": [
+    {
+      "label": "no-tabs",
+      "page": {
+        "createMs": 1042.6999999955297,
+        "deleteMs": 1067.8999999985099
+      },
+      "totalProfileMs": 2839,
+      "pluginFramesMs": 0,
+      "top": [
+        {
+          "stack": "getSortedFolderItems:381 <- sort:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 667.1
+        },
+        {
+          "stack": "(program):-1 <- (root):-1",
+          "ms": 500.4
+        },
+        {
+          "stack": "getSortedFolderItems:381 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 298.1
+        },
+        {
+          "stack": "sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 248.2
+        },
+        {
+          "stack": "(idle):-1 <- (root):-1",
+          "ms": 247.6
+        },
+        {
+          "stack": "onCreate:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- reconcileFileCreation:11 <- reconcileFileInternal:11 <- (root):-1",
+          "ms": 162.1
+        },
+        {
+          "stack": "deletePath:323 <- onDelete:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- removeFile:11 <- reconcileDeletion:11 <- reconcileFile:11",
+          "ms": 160.3
+        },
+        {
+          "stack": "getCachedFiles:323 <- updateRelatedLinks:323 <- deletePath:323 <- onDelete:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- removeFile:11",
+          "ms": 106.6
+        },
+        {
+          "stack": "getCachedFiles:323 <- updateRelatedLinks:323 <- onCreate:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- reconcileFileCreation:11 <- reconcileFileInternal:11",
+          "ms": 104
+        },
+        {
+          "stack": "Element.hasClass:0 <- i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 99.6
+        },
+        {
+          "stack": "i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 57.1
+        },
+        {
+          "stack": "contains:-1 <- Element.hasClass:0 <- i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 39.5
+        },
+        {
+          "stack": "(garbage collector):-1 <- (root):-1",
+          "ms": 28.9
+        },
+        {
+          "stack": "setChildren:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 16.2
+        },
+        {
+          "stack": "s:11 <- l:11 <- (root):-1",
+          "ms": 11
+        },
+        {
+          "stack": "addChild:376 <- setChildren:376 <- sort:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 10.2
+        },
+        {
+          "stack": "i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 5.6
+        },
+        {
+          "stack": "Node.setChildrenInPlace:0 <- update:376 <- update:376 <- updateVirtualDisplay:376 <- compute:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 5.3
+        },
+        {
+          "stack": "update:376 <- updateVirtualDisplay:376 <- compute:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 4.5
+        },
+        {
+          "stack": "setProperty:-1 <- update:376 <- update:376 <- updateVirtualDisplay:376 <- compute:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 3.5
+        },
+        {
+          "stack": "update:376 <- update:376 <- updateVirtualDisplay:376 <- compute:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 3.4
+        },
+        {
+          "stack": "contains:-1 <- i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 3.3
+        },
+        {
+          "stack": "addChild:376 <- setChildren:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 3.3
+        },
+        {
+          "stack": "reconcileFile:11 <- (root):-1",
+          "ms": 2.8
+        },
+        {
+          "stack": "(anon):11 <- emit:465 <- FSWatcher._handle.onchange:195 <- (root):-1",
+          "ms": 2.7
+        }
+      ]
+    },
+    {
+      "label": "active-tab",
+      "page": {
+        "createMs": 2022.5,
+        "deleteMs": 2532.2000000029802
+      },
+      "totalProfileMs": 5256.6,
+      "pluginFramesMs": 35.3,
+      "top": [
+        {
+          "stack": "alphabetical:376 <- (anon):381 <- getSortedFolderItems:381 <- sort:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 1621.2
+        },
+        {
+          "stack": "(program):-1 <- (root):-1",
+          "ms": 1179.7
+        },
+        {
+          "stack": "sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 649.8
+        },
+        {
+          "stack": "Element.hasClass:0 <- i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 228.5
+        },
+        {
+          "stack": "(anon):381 <- getSortedFolderItems:381 <- sort:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 216.1
+        },
+        {
+          "stack": "(idle):-1 <- (root):-1",
+          "ms": 190.3
+        },
+        {
+          "stack": "getCachedFiles:323 <- updateRelatedLinks:323 <- deletePath:323 <- onDelete:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- removeFile:11",
+          "ms": 127.1
+        },
+        {
+          "stack": "updateRelatedLinks:323 <- deletePath:323 <- onDelete:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- removeFile:11 <- reconcileDeletion:11",
+          "ms": 121
+        },
+        {
+          "stack": "getCachedFiles:323 <- updateRelatedLinks:323 <- onCreate:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- reconcileFileCreation:11 <- reconcileFileInternal:11",
+          "ms": 117.3
+        },
+        {
+          "stack": "updateRelatedLinks:323 <- onCreate:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- reconcileFileCreation:11 <- reconcileFileInternal:11 <- (root):-1",
+          "ms": 110.1
+        },
+        {
+          "stack": "getSortedFolderItems:381 <- sort:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 100.8
+        },
+        {
+          "stack": "i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 84.2
+        },
+        {
+          "stack": "(garbage collector):-1 <- (root):-1",
+          "ms": 79.4
+        },
+        {
+          "stack": "contains:-1 <- Element.hasClass:0 <- i:376 <- i:376 <- applySearchFilter:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 72.4
+        },
+        {
+          "stack": "(anon):0 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 46
+        },
+        {
+          "stack": "onCreate:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- reconcileFileCreation:11 <- reconcileFileInternal:11 <- (root):-1",
+          "ms": 43.6
+        },
+        {
+          "stack": "deletePath:323 <- onDelete:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- removeFile:11 <- reconcileDeletion:11 <- reconcileFile:11",
+          "ms": 38.5
+        },
+        {
+          "stack": "s:11 <- l:11 <- (root):-1",
+          "ms": 29.5
+        },
+        {
+          "stack": "addChild:376 <- setChildren:376 <- sort:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 17.4
+        },
+        {
+          "stack": "update:376 <- update:376 <- updateVirtualDisplay:376 <- compute:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 12.4
+        },
+        {
+          "stack": "sae:322 <- updateRelatedLinks:323 <- deletePath:323 <- onDelete:323 <- tryTrigger:299 <- trigger:299 <- trigger:299 <- onChange:299 <- trigger:11 <- removeFile:11",
+          "ms": 11.2
+        },
+        {
+          "stack": "get nextSibling:-1 <- Node.setChildrenInPlace:0 <- update:376 <- update:376 <- updateVirtualDisplay:376 <- compute:376 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 10.2
+        },
+        {
+          "stack": "(anon):11 <- reconcileFile:11 <- (root):-1",
+          "ms": 6.9
+        },
+        {
+          "stack": "compareByName:3724 <- compareDefault:3686 <- compareSortInfo:3691 <- (anon):3721 <- getSortedEntries:3715 <- getSortedEntriesForFolder:1084 <- flushVaultEvents:1875 <- (anon):1859 <- (root):-1",
+          "ms": 6.9
+        },
+        {
+          "stack": "(anon):381 <- getSortedFolderItems:381 <- sort:381 <- s:11 <- l:11 <- (root):-1",
+          "ms": 6.6
+        }
+      ]
+    }
+  ]
+}

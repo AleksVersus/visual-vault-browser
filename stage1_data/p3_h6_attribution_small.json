@@ -1,0 +1,479 @@
+{
+  "meta": {
+    "startedAt": "2027-01-01T19:29:08.267Z",
+    "label": "small-1k",
+    "port": 9223,
+    "folder": "h6-200",
+    "unrelated": "far-000",
+    "count": 15,
+    "vault": "small-1k",
+    "files": 1000,
+    "plugin": true,
+    "version": "1.1.3",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "quietBefore": {
+      "rendererCPU": 0.0012830000000008113,
+      "task": 0.0005339999999999998,
+      "total": 0.0037420000000008002
+    }
+  },
+  "idle": {
+    "pluginLoadedNoTabs": [
+      {
+        "perf": {
+          "TaskDuration": 0.004305,
+          "ScriptDuration": 0.000016000000000000064,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 0,
+          "Nodes": 0,
+          "JSHeapUsedSize": 4064,
+          "Documents": 0
+        },
+        "rendererCPU": 0.006059000000000481,
+        "totalCpuSeconds": 0.01764600000000016,
+        "cpuSecondsByProcess": {
+          "browser:13204": 0.010081999999999702,
+          "renderer:14036": 0.006059000000000481,
+          "GPU:13136": 0.0009719999999999729,
+          "network.mojom.NetworkService:14780": 0.0005330000000000057
+        }
+      },
+      {
+        "perf": {
+          "TaskDuration": 0.0025640000000000038,
+          "ScriptDuration": 0.000317,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 0,
+          "Nodes": 0,
+          "JSHeapUsedSize": 3760,
+          "Documents": 0
+        },
+        "rendererCPU": 0.004743000000001274,
+        "totalCpuSeconds": 0.014282000000000322,
+        "cpuSecondsByProcess": {
+          "browser:13204": 0.00879899999999978,
+          "renderer:14036": 0.004743000000001274,
+          "GPU:13136": 0.0002489999999992776,
+          "network.mojom.NetworkService:14780": 0.0004909999999999914
+        }
+      },
+      {
+        "perf": {
+          "TaskDuration": 0.002125999999999996,
+          "ScriptDuration": 0.000015999999999999955,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 0,
+          "Nodes": 0,
+          "JSHeapUsedSize": 580,
+          "Documents": 0
+        },
+        "rendererCPU": 0.0035580000000017264,
+        "totalCpuSeconds": 0.012077000000002197,
+        "cpuSecondsByProcess": {
+          "browser:13204": 0.007238000000000078,
+          "renderer:14036": 0.0035580000000017264,
+          "GPU:13136": 0.0008670000000003952,
+          "network.mojom.NetworkService:14780": 0.0004139999999999977
+        }
+      }
+    ],
+    "pluginDisabledNoTabs": [
+      {
+        "perf": {
+          "TaskDuration": 0.001687999999999995,
+          "ScriptDuration": 0.000014000000000000123,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 0,
+          "Nodes": 0,
+          "JSHeapUsedSize": 580,
+          "Documents": 0
+        },
+        "rendererCPU": 0.0027439999999998577,
+        "totalCpuSeconds": 0.011461999999999861,
+        "cpuSecondsByProcess": {
+          "browser:13204": 0.006433000000000355,
+          "renderer:14036": 0.0027439999999998577,
+          "GPU:13136": 0.0022849999999996484
+        }
+      },
+      {
+        "perf": {
+          "TaskDuration": 0.0022250000000000048,
+          "ScriptDuration": 0.00003500000000000031,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 0,
+          "Nodes": 0,
+          "JSHeapUsedSize": 580,
+          "Documents": 0
+        },
+        "rendererCPU": 0.003895999999997457,
+        "totalCpuSeconds": 0.013885999999997345,
+        "cpuSecondsByProcess": {
+          "browser:13204": 0.008265999999999885,
+          "renderer:14036": 0.003895999999997457,
+          "GPU:13136": 0.0013279999999999959,
+          "network.mojom.NetworkService:14780": 0.00039600000000000746
+        }
+      },
+      {
+        "perf": {
+          "TaskDuration": 0.0018310000000000062,
+          "ScriptDuration": 0.00001899999999999992,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 0,
+          "Nodes": 0,
+          "JSHeapUsedSize": 580,
+          "Documents": 0
+        },
+        "rendererCPU": 0.003243000000001217,
+        "totalCpuSeconds": 0.011712000000001582,
+        "cpuSecondsByProcess": {
+          "browser:13204": 0.007405000000000328,
+          "renderer:14036": 0.003243000000001217,
+          "GPU:13136": 0.0006420000000000314,
+          "network.mojom.NetworkService:14780": 0.0004220000000000057
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "plugin-disabled/no-tabs",
+      "pluginEnabled": false,
+      "tabs": 0,
+      "setup": {
+        "leafIds": [],
+        "activeId": null,
+        "hiddenIds": [],
+        "suspended": []
+      },
+      "installedViews": [],
+      "page": {
+        "counts": {
+          "total": {
+            "create": 30,
+            "delete": 30,
+            "rename": 0,
+            "modify": 0
+          },
+          "target": {
+            "create": 15,
+            "delete": 15
+          },
+          "unrelated": {
+            "create": 15,
+            "delete": 15
+          }
+        },
+        "createMs": 567.8000000044703,
+        "deleteMs": 150.39999999850988,
+        "ev": null,
+        "leavesSnap": []
+      },
+      "perf": {
+        "TaskDuration": 0.5020479999999999,
+        "ScriptDuration": 0.082589,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 90,
+        "JSHeapUsedSize": -607220,
+        "Documents": 0
+      },
+      "rendererCPU": 0.7905690000000014,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.5741709999999998,
+        "renderer:14036": 0.7905690000000014,
+        "GPU:13136": 0.0017430000000002721,
+        "network.mojom.NetworkService:14780": 0.00018799999999999373
+      },
+      "totalCpuSeconds": 1.3666710000000015
+    },
+    {
+      "name": "plugin-enabled/no-tabs",
+      "pluginEnabled": true,
+      "tabs": 0,
+      "setup": {
+        "leafIds": [],
+        "activeId": null,
+        "hiddenIds": [],
+        "suspended": []
+      },
+      "installedViews": [],
+      "page": {
+        "counts": {
+          "total": {
+            "create": 30,
+            "delete": 30,
+            "rename": 0,
+            "modify": 0
+          },
+          "target": {
+            "create": 15,
+            "delete": 15
+          },
+          "unrelated": {
+            "create": 15,
+            "delete": 15
+          }
+        },
+        "createMs": 432.70000000298023,
+        "deleteMs": 162,
+        "ev": null,
+        "leavesSnap": []
+      },
+      "perf": {
+        "TaskDuration": 0.45214199999999993,
+        "ScriptDuration": 0.06835100000000001,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 90,
+        "JSHeapUsedSize": 53280,
+        "Documents": 0
+      },
+      "rendererCPU": 0.7236790000000006,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.5402709999999997,
+        "renderer:14036": 0.7236790000000006,
+        "GPU:13136": 0.0011950000000000571,
+        "network.mojom.NetworkService:14780": 0.00014400000000000523
+      },
+      "totalCpuSeconds": 1.2652890000000003
+    },
+    {
+      "name": "active-tab/1-tab",
+      "pluginEnabled": true,
+      "tabs": 1,
+      "setup": {
+        "leafIds": [
+          "31a6ee7a99ba4760"
+        ],
+        "activeId": "31a6ee7a99ba4760",
+        "hiddenIds": [],
+        "suspended": [
+          false
+        ]
+      },
+      "installedViews": [
+        {
+          "leafId": "31a6ee7a99ba4760",
+          "role": "active",
+          "folderPath": "h6-200",
+          "suspended": false
+        }
+      ],
+      "page": {
+        "counts": {
+          "total": {
+            "create": 30,
+            "delete": 30,
+            "rename": 0,
+            "modify": 0
+          },
+          "target": {
+            "create": 15,
+            "delete": 15
+          },
+          "unrelated": {
+            "create": 15,
+            "delete": 15
+          }
+        },
+        "createMs": 845.5,
+        "deleteMs": 613.8999999985099,
+        "ev": {
+          "views": [
+            {
+              "leafId": "31a6ee7a99ba4760",
+              "role": "active",
+              "folderPath": "h6-200",
+              "suspended": false
+            }
+          ],
+          "handlerCalls": 60,
+          "handlerRelevant": 30,
+          "flushCalls": 30,
+          "flushMs": 107.19999998807907,
+          "sortedCalls": 30,
+          "sortedMs": 17.00000000745058,
+          "windowCalls": 30,
+          "windowMs": 42.19999999552965,
+          "renderCalls": 0,
+          "renderMs": 0,
+          "hiddenHandlerCalls": 0,
+          "hiddenHandlerRelevant": 0,
+          "hiddenFlushCalls": 0,
+          "hiddenRenderCalls": 0
+        },
+        "leavesSnap": [
+          {
+            "leafId": "31a6ee7a99ba4760",
+            "active": true,
+            "suspended": false,
+            "entries": 200,
+            "tiles": 34,
+            "nodes": 740
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.310044,
+        "ScriptDuration": 0.219748,
+        "LayoutDuration": 0.070087,
+        "RecalcStyleDuration": 0.285291,
+        "LayoutCount": 30,
+        "RecalcStyleCount": 30,
+        "Nodes": -624,
+        "JSHeapUsedSize": 816736,
+        "Documents": 0
+      },
+      "rendererCPU": 1.9786029999999997,
+      "cpuSecondsByProcess": {
+        "browser:13204": 0.6461060000000005,
+        "renderer:14036": 1.9786029999999997,
+        "GPU:13136": 0.24722300000000086
+      },
+      "totalCpuSeconds": 2.871932000000001
+    },
+    {
+      "name": "active-tab/2-tabs-hidden",
+      "pluginEnabled": true,
+      "tabs": 2,
+      "setup": {
+        "leafIds": [
+          "e9239026ae2f5c39",
+          "2e72f71dbd8f3574"
+        ],
+        "activeId": "2e72f71dbd8f3574",
+        "hiddenIds": [
+          "e9239026ae2f5c39"
+        ],
+        "suspended": [
+          true,
+          false
+        ]
+      },
+      "installedViews": [
+        {
+          "leafId": "e9239026ae2f5c39",
+          "role": "hidden",
+          "folderPath": "h6-200",
+          "suspended": true
+        },
+        {
+          "leafId": "2e72f71dbd8f3574",
+          "role": "active",
+          "folderPath": "h6-200",
+          "suspended": false
+        }
+      ],
+      "page": {
+        "counts": {
+          "total": {
+            "create": 30,
+            "delete": 30,
+            "rename": 0,
+            "modify": 0
+          },
+          "target": {
+            "create": 15,
+            "delete": 15
+          },
+          "unrelated": {
+            "create": 15,
+            "delete": 15
+          }
+        },
+        "createMs": 908.9000000059605,
+        "deleteMs": 761.7000000029802,
+        "ev": {
+          "views": [
+            {
+              "leafId": "e9239026ae2f5c39",
+              "role": "hidden",
+              "folderPath": "h6-200",
+              "suspended": true
+            },
+            {
+              "leafId": "2e72f71dbd8f3574",
+              "role": "active",
+              "folderPath": "h6-200",
+              "suspended": false
+            }
+          ],
+          "handlerCalls": 60,
+          "handlerRelevant": 30,
+          "flushCalls": 30,
+          "flushMs": 122.90000002086163,
+          "sortedCalls": 30,
+          "sortedMs": 18.900000043213367,
+          "windowCalls": 30,
+          "windowMs": 49.6000000089407,
+          "renderCalls": 0,
+          "renderMs": 0,
+          "hiddenHandlerCalls": 60,
+          "hiddenHandlerRelevant": 30,
+          "hiddenFlushCalls": 0,
+          "hiddenRenderCalls": 0
+        },
+        "leavesSnap": [
+          {
+            "leafId": "e9239026ae2f5c39",
+            "active": false,
+            "suspended": true,
+            "entries": 0,
+            "tiles": 0,
+            "nodes": 0
+          },
+          {
+            "leafId": "2e72f71dbd8f3574",
+            "active": true,
+            "suspended": false,
+            "entries": 200,
+            "tiles": 34,
+            "nodes": 740
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.515307,
+        "ScriptDuration": 0.258959,
+        "LayoutDuration": 0.08617799999999998,
+        "RecalcStyleDuration": 0.2987200000000001,
+        "LayoutCount": 30,
+        "RecalcStyleCount": 30,
+        "Nodes": -665,
+        "JSHeapUsedSize": 970936,
+        "Documents": 0
+      },
+      "rendererCPU": 2.190345999999998,
+      "cpuSecondsByProcess": {
+        "browser:13204": 1.2322059999999997,
+        "renderer:14036": 2.190345999999998,
+        "GPU:13136": 0.280551,
+        "network.mojom.NetworkService:14780": 0.00021499999999999297
+      },
+      "totalCpuSeconds": 3.7033179999999977
+    }
+  ]
+}
