@@ -1,0 +1,497 @@
+{
+  "meta": {
+    "startedAt": "2026-12-30T12:17:02.287Z",
+    "mode": "archive-cbz",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "pluginVersion": "1.1.3",
+    "quietBefore": {
+      "rendererCPU": 0.0054149999999992815,
+      "task": 0.0020800000000000263,
+      "total": 0.01518700000000095
+    }
+  },
+  "scenarios": [
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 1,
+      "phase": "open",
+      "page": {
+        "openMs": 222.5,
+        "twoRafMs": 256.79999999981374,
+        "dom": {
+          "tiles": 35,
+          "nodes": 674,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 36.799999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 19.59999999962747,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 173214.7999999998,
+            "duration": 223
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.307427,
+        "ScriptDuration": 0.018896999999999997,
+        "LayoutDuration": 0.042783,
+        "RecalcStyleDuration": 0.150022,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 22,
+        "Nodes": 50,
+        "JSHeapUsedSize": 42808,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:6644": 0.015096999999999028,
+        "renderer:9752": 0.6155899999999974,
+        "GPU:8584": 0.04901999999999873
+      },
+      "totalCpuSeconds": 0.6797069999999952,
+      "rendererCPU": 0.6155899999999974,
+      "longTasks": [
+        {
+          "start": 173214.7999999998,
+          "duration": 223
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 0,
+        "resolvedNull": 0,
+        "loadCalls": 2,
+        "loadZipCalls": 2,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 2,
+        "state": {
+          "queue": 27,
+          "active": 2,
+          "pending": 29,
+          "cache": 0
+        }
+      },
+      "extraLog": "imgs=0 marks=0 load=2 zip=2 rar=0 ok=0 q=27 act=2"
+    },
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 1,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.088113,
+        "ScriptDuration": 0.005367000000000004,
+        "LayoutDuration": 0.016398999999999997,
+        "RecalcStyleDuration": 0.023131000000000013,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 21,
+        "Nodes": 24,
+        "JSHeapUsedSize": 97308,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.16227999999999554,
+      "idlePerf": {
+        "TaskDuration": 0.008848999999999996,
+        "ScriptDuration": 0.001021000000000001,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 36628,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.01717299999999966,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 0,
+        "resolvedNull": 0,
+        "loadCalls": 2,
+        "loadZipCalls": 2,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 2,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 0
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=0 q=0 act=0 pend=0 idleTask=0.01s idleCPU=0.02s"
+    },
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 2,
+      "phase": "open",
+      "page": {
+        "openMs": 241.19999999925494,
+        "twoRafMs": 266.69999999925494,
+        "dom": {
+          "tiles": 35,
+          "nodes": 674,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 45,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 23.200000000186265,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 177277.59999999963,
+            "duration": 241
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.354491,
+        "ScriptDuration": 0.014488000000000001,
+        "LayoutDuration": 0.02897200000000001,
+        "RecalcStyleDuration": 0.16453199999999996,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 22,
+        "Nodes": 91,
+        "JSHeapUsedSize": -198300,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:6644": 0.01686600000000027,
+        "renderer:9752": 0.6436750000000018,
+        "GPU:8584": 0.05792599999999837
+      },
+      "totalCpuSeconds": 0.7184670000000004,
+      "rendererCPU": 0.6436750000000018,
+      "longTasks": [
+        {
+          "start": 177277.59999999963,
+          "duration": 241
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 0,
+        "resolvedNull": 0,
+        "loadCalls": 2,
+        "loadZipCalls": 2,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 2,
+        "state": {
+          "queue": 27,
+          "active": 2,
+          "pending": 29,
+          "cache": 0
+        }
+      },
+      "extraLog": "imgs=0 marks=0 load=2 zip=2 rar=0 ok=0 q=27 act=2"
+    },
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 2,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.09440099999999996,
+        "ScriptDuration": 0.005972000000000005,
+        "LayoutDuration": 0.018282999999999994,
+        "RecalcStyleDuration": 0.026295999999999986,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 21,
+        "Nodes": 24,
+        "JSHeapUsedSize": 93788,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.1737499999999983,
+      "idlePerf": {
+        "TaskDuration": 0.0062670000000000226,
+        "ScriptDuration": 0.0008190000000000003,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 41256,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.017133000000001175,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 0,
+        "resolvedNull": 0,
+        "loadCalls": 2,
+        "loadZipCalls": 2,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 2,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 0
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=0 q=0 act=0 pend=0 idleTask=0.01s idleCPU=0.02s"
+    },
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 3,
+      "phase": "open",
+      "page": {
+        "openMs": 221,
+        "twoRafMs": 243.20000000018626,
+        "dom": {
+          "tiles": 35,
+          "nodes": 674,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 28.59999999962747,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 15.200000000186265,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 181338.09999999963,
+            "duration": 221
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.3016460000000001,
+        "ScriptDuration": 0.006214999999999998,
+        "LayoutDuration": 0.032837000000000005,
+        "RecalcStyleDuration": 0.15668800000000005,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 22,
+        "Nodes": 33,
+        "JSHeapUsedSize": -279368,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:6644": 0.015112999999999488,
+        "renderer:9752": 0.5973189999999988,
+        "GPU:8584": 0.04903499999999994
+      },
+      "totalCpuSeconds": 0.6614669999999983,
+      "rendererCPU": 0.5973189999999988,
+      "longTasks": [
+        {
+          "start": 181338.09999999963,
+          "duration": 221
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 0,
+        "resolvedNull": 0,
+        "loadCalls": 2,
+        "loadZipCalls": 2,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 2,
+        "state": {
+          "queue": 27,
+          "active": 2,
+          "pending": 29,
+          "cache": 0
+        }
+      },
+      "extraLog": "imgs=0 marks=0 load=2 zip=2 rar=0 ok=0 q=27 act=2"
+    },
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 3,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.08656900000000012,
+        "ScriptDuration": 0.005415000000000003,
+        "LayoutDuration": 0.016703999999999997,
+        "RecalcStyleDuration": 0.024629000000000012,
+        "LayoutCount": 18,
+        "RecalcStyleCount": 20,
+        "Nodes": 24,
+        "JSHeapUsedSize": 98124,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.11996800000000007,
+      "idlePerf": {
+        "TaskDuration": 0.008571000000000106,
+        "ScriptDuration": 0.0011259999999999881,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 36500,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.015320000000002665,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 0,
+        "resolvedNull": 0,
+        "loadCalls": 2,
+        "loadZipCalls": 2,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz"
+        ],
+        "queueMax": 27,
+        "activeMax": 2,
+        "uniqueLoads": 2,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 0
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=0 q=0 act=0 pend=0 idleTask=0.01s idleCPU=0.02s"
+    }
+  ]
+}

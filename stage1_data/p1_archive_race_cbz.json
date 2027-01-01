@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "startedAt": "2026-12-29T14:58:48.428Z",
+    "mode": "archive-cbz",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "pluginVersion": "1.1.3",
+    "quietBefore": {
+      "rendererCPU": 0.003480999999998957,
+      "task": 0.0016539999999999333,
+      "total": 0.023086999999999053
+    }
+  },
+  "scenarios": [
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 1,
+      "phase": "open",
+      "page": {
+        "openMs": 121,
+        "twoRafMs": 144.30000000447035,
+        "dom": {
+          "tiles": 35,
+          "nodes": 613,
+          "thumbs": 35,
+          "imgs": 9,
+          "imgSrc": 9,
+          "loadedImgs": 9,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 9,
+          "fallbacks": 26,
+          "totalImgsDom": 10,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6080,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "counters": {
+          "renderCalls": 1,
+          "renderMs": 27.100000001490116,
+          "tileCreateCalls": 34,
+          "tileCreateMs": 8.099999994039536,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 9.200000002980232,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 10294.69999999553,
+            "duration": 121
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.5406079999999999,
+        "ScriptDuration": 0.010698,
+        "LayoutDuration": 0.04251099999999999,
+        "RecalcStyleDuration": 0.07715799999999995,
+        "LayoutCount": 35,
+        "RecalcStyleCount": 40,
+        "Nodes": 920,
+        "JSHeapUsedSize": 1221804,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:4340": 0.05357199999999995,
+        "renderer:3276": 0.859299,
+        "GPU:9588": 0.3374649999999999,
+        "network.mojom.NetworkService:4816": 0.005288000000000015
+      },
+      "totalCpuSeconds": 1.2556239999999999,
+      "rendererCPU": 0.859299,
+      "longTasks": [
+        {
+          "start": 10294.69999999553,
+          "duration": 121
+        }
+      ],
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 9,
+        "resolvedNull": 0,
+        "loadCalls": 11,
+        "loadZipCalls": 11,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz",
+          "_bench/archive-cbz-200/comic_00002.cbz",
+          "_bench/archive-cbz-200/comic_00003.cbz",
+          "_bench/archive-cbz-200/comic_00004.cbz",
+          "_bench/archive-cbz-200/comic_00005.cbz",
+          "_bench/archive-cbz-200/comic_00006.cbz",
+          "_bench/archive-cbz-200/comic_00007.cbz",
+          "_bench/archive-cbz-200/comic_00008.cbz",
+          "_bench/archive-cbz-200/comic_00009.cbz",
+          "_bench/archive-cbz-200/comic_00010.cbz"
+        ],
+        "queueMax": 26,
+        "activeMax": 2,
+        "uniqueLoads": 11,
+        "state": {
+          "queue": 18,
+          "active": 2,
+          "pending": 20,
+          "cache": 9
+        }
+      },
+      "extraLog": "imgs=9 marks=9 load=11 zip=11 rar=0 ok=9 q=18 act=2"
+    },
+    {
+      "group": "archive-cbz",
+      "folder": "archive-cbz-200",
+      "repeat": 1,
+      "phase": "after-close-idle-2s",
+      "closePerf": {
+        "TaskDuration": 0.253101,
+        "ScriptDuration": 0.003957000000000002,
+        "LayoutDuration": 0.02530199999999999,
+        "RecalcStyleDuration": 0.022289000000000003,
+        "LayoutCount": 29,
+        "RecalcStyleCount": 32,
+        "Nodes": 30,
+        "JSHeapUsedSize": 359220,
+        "Documents": 0
+      },
+      "closeRendererCPU": 0.6149419999999992,
+      "idlePerf": {
+        "TaskDuration": 0.08863699999999985,
+        "ScriptDuration": 0.000011000000000004062,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 201340,
+        "Documents": 0
+      },
+      "idleRendererCPU": 0.3650169999999999,
+      "archive": {
+        "getCalls": 29,
+        "cacheHits": 0,
+        "dedupHits": 0,
+        "newJobs": 29,
+        "resolvedOk": 29,
+        "resolvedNull": 0,
+        "loadCalls": 29,
+        "loadZipCalls": 29,
+        "loadRarCalls": 0,
+        "loadPaths": [
+          "_bench/archive-cbz-200/comic_00000.cbz",
+          "_bench/archive-cbz-200/comic_00001.cbz",
+          "_bench/archive-cbz-200/comic_00002.cbz",
+          "_bench/archive-cbz-200/comic_00003.cbz",
+          "_bench/archive-cbz-200/comic_00004.cbz",
+          "_bench/archive-cbz-200/comic_00005.cbz",
+          "_bench/archive-cbz-200/comic_00006.cbz",
+          "_bench/archive-cbz-200/comic_00007.cbz",
+          "_bench/archive-cbz-200/comic_00008.cbz",
+          "_bench/archive-cbz-200/comic_00009.cbz",
+          "_bench/archive-cbz-200/comic_00010.cbz",
+          "_bench/archive-cbz-200/comic_00011.cbz",
+          "_bench/archive-cbz-200/comic_00012.cbz",
+          "_bench/archive-cbz-200/comic_00013.cbz",
+          "_bench/archive-cbz-200/comic_00014.cbz",
+          "_bench/archive-cbz-200/comic_00015.cbz",
+          "_bench/archive-cbz-200/comic_00016.cbz",
+          "_bench/archive-cbz-200/comic_00017.cbz",
+          "_bench/archive-cbz-200/comic_00018.cbz",
+          "_bench/archive-cbz-200/comic_00019.cbz",
+          "_bench/archive-cbz-200/comic_00020.cbz",
+          "_bench/archive-cbz-200/comic_00021.cbz",
+          "_bench/archive-cbz-200/comic_00022.cbz",
+          "_bench/archive-cbz-200/comic_00023.cbz",
+          "_bench/archive-cbz-200/comic_00024.cbz",
+          "_bench/archive-cbz-200/comic_00025.cbz",
+          "_bench/archive-cbz-200/comic_00026.cbz",
+          "_bench/archive-cbz-200/comic_00027.cbz",
+          "_bench/archive-cbz-200/comic_00028.cbz"
+        ],
+        "queueMax": 26,
+        "activeMax": 2,
+        "uniqueLoads": 29,
+        "state": {
+          "queue": 0,
+          "active": 0,
+          "pending": 0,
+          "cache": 29
+        }
+      },
+      "domAfterClose": {
+        "roots": 0,
+        "tiles": 0,
+        "imgs": 0,
+        "videos": 0
+      },
+      "extraLog": "loadDelta=18 q=0 act=0 pend=0 idleTask=0.09s idleCPU=0.37s"
+    }
+  ]
+}
