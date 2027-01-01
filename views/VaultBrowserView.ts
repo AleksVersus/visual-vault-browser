@@ -659,9 +659,17 @@ export class VaultBrowserView extends ItemView {
 		if (this.virtualActive) this.recomputeVirtualLayout();
 	}
 
+	private settingsChangeScheduled = false;
+
 	private handleSettingsChange(): void {
-		if (!this.isOpen) return;
-		if (this.sortMode === 'custom') this.applySortToGrid();
+		if (!this.isOpen || this.sortMode !== 'custom') return;
+		if (this.settingsChangeScheduled) return;
+		this.settingsChangeScheduled = true;
+		queueMicrotask(() => {
+			this.settingsChangeScheduled = false;
+			if (!this.isOpen || this.sortMode !== 'custom') return;
+			this.applySortToGrid();
+		});
 	}
 
 	private applySortToGrid(): void {

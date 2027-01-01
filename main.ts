@@ -44,6 +44,7 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 	private lastViewerLeaf: WorkspaceLeaf | null = null;
 	private nativeExtensionsCache: Set<string> | null = null;
 	private saveTimer: number | null = null;
+	private settingsNotifyScheduled = false;
 	private readonly settingsListeners = new Set<() => void>();
 
 	async onload(): Promise<void> {
@@ -357,8 +358,14 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 		}
 	}
 
+	/** Coalesces bursts of custom-order updates (batch rename/delete) into one notification. */
 	private notifySettingsChanged(): void {
-		for (const listener of Array.from(this.settingsListeners)) listener();
+		if (this.settingsNotifyScheduled) return;
+		this.settingsNotifyScheduled = true;
+		queueMicrotask(() => {
+			this.settingsNotifyScheduled = false;
+			for (const listener of Array.from(this.settingsListeners)) listener();
+		});
 	}
 
 	/** Remembers the last used sort mode as the default for new tabs (does not affect open tabs). */
@@ -438,35 +445,43 @@ export default class VisualVaultBrowserPlugin extends Plugin {
 
 	removeCustomOrderFolder(folderPath: string): void {
 		if (!folderPath) return;
+		const order = this.settings.customOrder;
 		const prefix = `${folderPath}/`;
-		const keys = Object.keys(this.settings.customOrder).filter(
-			(key) => key === folderPath || key.startsWith(prefix),
-		);
+		const keys: string[] = [];
+		for (const key of Object.keys(order)) {
+			if (key === folderPath || key.startsWith(prefix)) keys.push(key);
+		}
 		if (keys.length === 0) return;
 
-		for (const key of keys) delete this.settings.customOrder[key];
+		for (const key of keys) delete order[key];
 		this.notifySettingsChanged();
 		this.requestSaveSettings();
 	}
 
 	renameCustomOrderFolder(oldPath: string, newPath: string): void {
 		if (!oldPath || oldPath === newPath) return;
+		const order = this.settings.customOrder;
 		const prefix = `${oldPath}/`;
-		const next: Record<string, string[]> = {};
+		const keys = Object.keys(order);
 		let changed = false;
+		for (const key of keys) {
+			if (key === oldPath || key.startsWith(prefix)) {
+				changed = true;
+				break;
+			}
+		}
+		if (!changed) return;
 
-		for (const [key, order] of Object.entries(this.settings.customOrder)) {
+		const next: Record<string, string[]> = {};
+		for (const [key, names] of Object.entries(order)) {
 			let nextKey = key;
 			if (key === oldPath) {
 				nextKey = newPath;
 			} else if (key.startsWith(prefix)) {
 				nextKey = `${newPath}${key.slice(oldPath.length)}`;
 			}
-			if (nextKey !== key) changed = true;
-			next[nextKey] = order;
+			next[nextKey] = names;
 		}
-		if (!changed) return;
-
 		this.settings.customOrder = next;
 		this.notifySettingsChanged();
 		this.requestSaveSettings();
