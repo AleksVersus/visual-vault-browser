@@ -1,0 +1,1673 @@
+{
+  "meta": {
+    "startedAt": "2027-01-02T12:32:15.711Z",
+    "vault": "my_browse_image",
+    "files": 19684,
+    "plugin": true,
+    "pluginVersion": "1.1.3",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "visibility": "visible",
+    "renameFolder": "_bench/h5-rename-200",
+    "renameCount": 200,
+    "renameFixtureSeen": 200
+  },
+  "open": [
+    {
+      "folder": "md-200",
+      "repeat": 1,
+      "openMs": 313.1000000014901,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 69.5
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 43.400000002235174
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 63.69999999925494
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 2.7000000029802322,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 2.7000000029802322
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-200",
+      "repeat": 2,
+      "openMs": 296.69999999925494,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 40.19999999925494
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 24.299999997019768
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 38.19999999925494
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 0.5999999977648258,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 0.5999999977648258
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-200",
+      "repeat": 3,
+      "openMs": 292.69999999925494,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 49.30000000074506
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 27.400000002235174
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 44.400000002235174
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 2.2999999970197678,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 2.2999999970197678
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-1000",
+      "repeat": 1,
+      "openMs": 251.30000000074506,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 47.400000002235174
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 23.19999999552965
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 36
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 6.199999999254942,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 6.199999999254942
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-1000",
+      "repeat": 2,
+      "openMs": 346.6000000014901,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 87.19999999925494
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 49.599999997764826
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 71.89999999850988
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 11.699999999254942,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 11.699999999254942
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-1000",
+      "repeat": 3,
+      "openMs": 253.29999999701977,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 42.69999999925494
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 18.899999998509884
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 32.400000002235174
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 8.100000001490116,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 8.100000001490116
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-5000",
+      "repeat": 1,
+      "openMs": 292.30000000074506,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 79.40000000223517
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 26
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 42.100000001490116
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 33.5,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 33.5
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-5000",
+      "repeat": 2,
+      "openMs": 300.6000000014901,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 69.40000000223517
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 24.600000001490116
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 36.19999999925494
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 31.5,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 31.5
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    {
+      "folder": "md-5000",
+      "repeat": 3,
+      "openMs": 302.80000000074506,
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "counters": {
+        "render": {
+          "calls": 1,
+          "ms": 93.10000000149012
+        },
+        "renderVirtualWindow": {
+          "calls": 2,
+          "ms": 20.600000001490116
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 35.400000002235174
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 50.5,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 50.5
+        },
+        "flushVaultEvents": {
+          "calls": 0,
+          "ms": 0,
+          "events": 0
+        },
+        "queueVaultEvent": {
+          "calls": 0,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    }
+  ],
+  "modify": [
+    {
+      "folder": "md-200",
+      "repeat": 1,
+      "filePath": "_bench/md-200/note_00000.md",
+      "beforeEntries": 200,
+      "afterEntries": 200,
+      "modifyResolvedMs": 17.699999999254942,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.5
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 6.600000001490116
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 7.800000000745058,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-200",
+      "repeat": 2,
+      "filePath": "_bench/md-200/note_00000.md",
+      "beforeEntries": 200,
+      "afterEntries": 200,
+      "modifyResolvedMs": 14.699999999254942,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.199999999254942
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 5.5
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 6.399999998509884,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-200",
+      "repeat": 3,
+      "filePath": "_bench/md-200/note_00000.md",
+      "beforeEntries": 200,
+      "afterEntries": 200,
+      "modifyResolvedMs": 11.600000001490116,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.800000000745058
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 5.699999999254942
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 6.199999999254942,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0.09999999776482582
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0.09999999776482582
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0.19999999925494194
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-1000",
+      "repeat": 1,
+      "filePath": "_bench/md-1000/note_00000.md",
+      "beforeEntries": 1000,
+      "afterEntries": 1000,
+      "modifyResolvedMs": 18.699999999254942,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.199999999254942
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 5.699999999254942
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 6.600000001490116,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0.10000000149011612
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-1000",
+      "repeat": 2,
+      "filePath": "_bench/md-1000/note_00000.md",
+      "beforeEntries": 1000,
+      "afterEntries": 1000,
+      "modifyResolvedMs": 11.5,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 5.199999999254942
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 5.599999997764826,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-1000",
+      "repeat": 3,
+      "filePath": "_bench/md-1000/note_00000.md",
+      "beforeEntries": 1000,
+      "afterEntries": 1000,
+      "modifyResolvedMs": 19.699999999254942,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.0999999977648258
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 5.600000001490116
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 6.699999999254942,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0.09999999776482582
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0.19999999925494194
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-5000",
+      "repeat": 1,
+      "filePath": "_bench/md-5000/note_00000.md",
+      "beforeEntries": 5000,
+      "afterEntries": 5000,
+      "modifyResolvedMs": 35.400000002235174,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.7999999970197678
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 7.899999998509884
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 8.600000001490116,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0.10000000149011612
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0.19999999925494194
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-5000",
+      "repeat": 2,
+      "filePath": "_bench/md-5000/note_00000.md",
+      "beforeEntries": 5000,
+      "afterEntries": 5000,
+      "modifyResolvedMs": 41.80000000074506,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.199999999254942
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 7.199999999254942
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 9.100000001490116,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0.10000000149011612
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0.10000000149011612
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0.5
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    },
+    {
+      "folder": "md-5000",
+      "repeat": 3,
+      "filePath": "_bench/md-5000/note_00000.md",
+      "beforeEntries": 5000,
+      "afterEntries": 5000,
+      "modifyResolvedMs": 39,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 2.5
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 10.399999998509884
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 11.199999999254942,
+          "events": 1
+        },
+        "queueVaultEvent": {
+          "calls": 1,
+          "ms": 0.09999999776482582
+        },
+        "queueVaultEventFlush": {
+          "calls": 1,
+          "ms": 0.09999999776482582
+        },
+        "handleModify": {
+          "calls": 1,
+          "ms": 0.09999999776482582
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "entriesOrderStable": false
+    }
+  ],
+  "burstModify": [
+    {
+      "folder": "md-200",
+      "burst": 50,
+      "filePath": "_bench/md-200/note_00000.md",
+      "enqueueMs": 1.800000000745058,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.4000000022351742
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 7.300000000745058
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 8.900000002235174,
+          "events": 50
+        },
+        "queueVaultEvent": {
+          "calls": 50,
+          "ms": 1.3000000044703484
+        },
+        "queueVaultEventFlush": {
+          "calls": 50,
+          "ms": 0.6999999992549419
+        },
+        "handleModify": {
+          "calls": 50,
+          "ms": 1.699999999254942
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      }
+    },
+    {
+      "folder": "md-1000",
+      "burst": 50,
+      "filePath": "_bench/md-1000/note_00000.md",
+      "enqueueMs": 6.800000000745058,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 2.599999997764826
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 16.099999997764826
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 17,
+          "events": 50
+        },
+        "queueVaultEvent": {
+          "calls": 50,
+          "ms": 1.5999999903142452
+        },
+        "queueVaultEventFlush": {
+          "calls": 50,
+          "ms": 0.5999999940395355
+        },
+        "handleModify": {
+          "calls": 50,
+          "ms": 3.900000002235174
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-1000",
+        "entries": 1000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      }
+    },
+    {
+      "folder": "md-5000",
+      "burst": 50,
+      "filePath": "_bench/md-5000/note_00000.md",
+      "enqueueMs": 1.699999999254942,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 1.199999999254942
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 5.100000001490116
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 0,
+          "ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "missMs": 0
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 5.800000000745058,
+          "events": 50
+        },
+        "queueVaultEvent": {
+          "calls": 50,
+          "ms": 0.7000000029802322
+        },
+        "queueVaultEventFlush": {
+          "calls": 50,
+          "ms": 0.19999999925494194
+        },
+        "handleModify": {
+          "calls": 50,
+          "ms": 1.5
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 0,
+          "ms": 0
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/md-5000",
+        "entries": 5000,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      }
+    }
+  ],
+  "batchRename": [
+    {
+      "repeat": 1,
+      "template": "renamed_{C3-1}",
+      "fileCount": 200,
+      "result": {
+        "ok": true,
+        "total": 200,
+        "renamed": 200,
+        "failures": []
+      },
+      "renameMs": 21637,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 20.600000001490116
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 20.600000001490116
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 0.19999999925494194,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 0.19999999925494194
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 21.200000002980232,
+          "events": 200
+        },
+        "queueVaultEvent": {
+          "calls": 200,
+          "ms": 1.6000000014901161
+        },
+        "queueVaultEventFlush": {
+          "calls": 201,
+          "ms": 0.5000000037252903
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 200,
+          "ms": 6.50000000372529
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/h5-rename-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "diskCount": 200,
+      "diskFirst": "renamed_001.md",
+      "diskLast": "renamed_200.md",
+      "viewCount": 200,
+      "viewFirst": "renamed_001.md",
+      "viewLast": "renamed_200.md",
+      "selectedBefore": [
+        "batch_00000.md",
+        "batch_00001.md"
+      ],
+      "viewHasTmpFiles": false,
+      "viewHasOldNames": false,
+      "sortedCorrectly": true
+    },
+    {
+      "repeat": 2,
+      "template": "batch_{C5-0}",
+      "fileCount": 200,
+      "result": {
+        "ok": true,
+        "total": 200,
+        "renamed": 200,
+        "failures": []
+      },
+      "renameMs": 20139.699999999255,
+      "counters": {
+        "render": {
+          "calls": 0,
+          "ms": 0
+        },
+        "renderVirtualWindow": {
+          "calls": 1,
+          "ms": 16.699999999254942
+        },
+        "createTile": {
+          "calls": 0,
+          "ms": 0
+        },
+        "syncGridWithEntries": {
+          "calls": 1,
+          "ms": 16.699999999254942
+        },
+        "getSortedEntriesForFolder": {
+          "calls": 1,
+          "ms": 0.10000000149011612,
+          "hits": 0,
+          "misses": 1,
+          "missMs": 0.10000000149011612
+        },
+        "flushVaultEvents": {
+          "calls": 1,
+          "ms": 17.199999999254942,
+          "events": 200
+        },
+        "queueVaultEvent": {
+          "calls": 200,
+          "ms": 2.199999999254942
+        },
+        "queueVaultEventFlush": {
+          "calls": 201,
+          "ms": 0.6999999992549419
+        },
+        "handleModify": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleCreate": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleDelete": {
+          "calls": 0,
+          "ms": 0
+        },
+        "handleRename": {
+          "calls": 200,
+          "ms": 7.69999997317791
+        }
+      },
+      "snap": {
+        "leaves": 1,
+        "folderPath": "_bench/h5-rename-200",
+        "entries": 200,
+        "tiles": 34,
+        "virtualActive": true,
+        "nodes": 742,
+        "hasGrid": true
+      },
+      "diskCount": 200,
+      "diskFirst": "batch_00000.md",
+      "diskLast": "batch_00199.md",
+      "viewCount": 200,
+      "viewFirst": "batch_00000.md",
+      "viewLast": "batch_00199.md",
+      "selectedBefore": [
+        "renamed_001.md",
+        "renamed_002.md"
+      ],
+      "viewHasTmpFiles": false,
+      "viewHasOldNames": false,
+      "sortedCorrectly": true
+    }
+  ],
+  "cleanup": {
+    "removed": true
+  }
+}

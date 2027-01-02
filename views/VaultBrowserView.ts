@@ -270,6 +270,8 @@ export class VaultBrowserView extends ItemView {
 	private pendingVaultEvents: PendingVaultEvent[] = [];
 	private vaultEventFlushScheduled = false;
 	private pendingFullRender = false;
+	/** Defer vault refreshes while a batch rename is running and flush once at the end. */
+	private batchRenameInProgress = false;
 	/** Hidden/inactive tabs release DOM, media and pending work until shown again. */
 	private suspended = false;
 	private visibilityObserver: IntersectionObserver | null = null;
@@ -775,11 +777,13 @@ export class VaultBrowserView extends ItemView {
 
 	private handleSettingsChange(): void {
 		if (!this.isOpen || this.suspended || this.sortMode !== 'custom') return;
+		if (this.batchRenameInProgress) return;
 		if (this.settingsChangeScheduled) return;
 		this.settingsChangeScheduled = true;
 		queueMicrotask(() => {
 			this.settingsChangeScheduled = false;
 			if (!this.isOpen || this.suspended || this.sortMode !== 'custom') return;
+			if (this.batchRenameInProgress) return;
 			this.applySortToGrid();
 		});
 	}
@@ -1576,7 +1580,7 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	private queueVaultEventFlush(): void {
-		if (this.vaultEventFlushScheduled) return;
+		if (this.vaultEventFlushScheduled || this.batchRenameInProgress) return;
 		this.vaultEventFlushScheduled = true;
 		queueMicrotask(() => {
 			this.vaultEventFlushScheduled = false;
@@ -1608,11 +1612,12 @@ export class VaultBrowserView extends ItemView {
 		}
 		if (events.length === 0) return;
 
-		this.sortedEntriesCache = null;
 		const modifiedPaths = new Set<string>();
+		let hasStructuralChange = false;
 
 		for (const event of events) {
 			if (event.type === 'rename') {
+				hasStructuralChange = true;
 				const wasSelected = this.selectedPaths.has(event.oldPath);
 				const wasAnchor = this.selectionAnchor === event.oldPath;
 				const wasActive = this.activePath === event.oldPath;
@@ -1627,10 +1632,13 @@ export class VaultBrowserView extends ItemView {
 				if (isVisible && wasAnchor) this.selectionAnchor = event.file.path;
 				if (isVisible && wasActive) this.activePath = event.file.path;
 			} else if (event.type === 'delete') {
+				hasStructuralChange = true;
 				this.selectedPaths.delete(event.file.path);
 				if (this.selectionAnchor === event.file.path) this.selectionAnchor = null;
 				if (this.activePath === event.file.path) this.activePath = null;
 				modifiedPaths.delete(event.file.path);
+			} else if (event.type === 'create') {
+				hasStructuralChange = true;
 			} else if (event.type === 'modify') {
 				modifiedPaths.add(event.file.path);
 			}
@@ -1642,19 +1650,27 @@ export class VaultBrowserView extends ItemView {
 			return;
 		}
 
-		const nextEntries = this.getSortedEntriesForFolder(folder);
-		const validPaths = new Set(nextEntries.map((entry) => entry.path));
-		for (const path of Array.from(this.selectedPaths)) {
-			if (!validPaths.has(path)) this.selectedPaths.delete(path);
-		}
-		if (this.selectionAnchor && !validPaths.has(this.selectionAnchor)) {
-			this.selectionAnchor = null;
-		}
-		if (this.activePath && !validPaths.has(this.activePath)) {
-			this.activePath = null;
-		}
+		// A modify-only refresh cannot change the order in name/custom modes,
+		// because names and custom indices are unaffected by mtime/size. Keep
+		// the sorted-list cache and update just the affected tile(s).
+		const orderAffected =
+			hasStructuralChange || this.sortMode === 'date' || this.sortMode === 'size';
+		if (orderAffected) {
+			this.sortedEntriesCache = null;
+			const nextEntries = this.getSortedEntriesForFolder(folder);
+			const validPaths = new Set(nextEntries.map((entry) => entry.path));
+			for (const path of Array.from(this.selectedPaths)) {
+				if (!validPaths.has(path)) this.selectedPaths.delete(path);
+			}
+			if (this.selectionAnchor && !validPaths.has(this.selectionAnchor)) {
+				this.selectionAnchor = null;
+			}
+			if (this.activePath && !validPaths.has(this.activePath)) {
+				this.activePath = null;
+			}
 
-		this.entries = nextEntries.slice();
+			this.entries = nextEntries.slice();
+		}
 
 		// Force remount of changed files so previews pick up the new mtime/size
 		// (vault.getResourcePath embeds mtime for cache busting).
@@ -1922,7 +1938,18 @@ export class VaultBrowserView extends ItemView {
 			});
 		}
 
-		const renamed = await this.runBatchRenameJobs(jobs, failures);
+		this.batchRenameInProgress = true;
+		let renamed = 0;
+		try {
+			renamed = await this.runBatchRenameJobs(jobs, failures);
+		} finally {
+			this.batchRenameInProgress = false;
+			if (this.pendingVaultEvents.length > 0 || this.pendingFullRender) {
+				this.queueVaultEventFlush();
+			} else if (this.sortMode === 'custom') {
+				this.handleSettingsChange();
+			}
+		}
 		return { ok: failures.length === 0, total, renamed, failures };
 	}
 
