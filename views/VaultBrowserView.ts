@@ -989,7 +989,8 @@ export class VaultBrowserView extends ItemView {
 
 		if (this.parentTile && this.parentTile.parentElement !== grid) {
 			this.parentTile.removeAttribute('style');
-			this.parentTile.style.display = 'none';
+			this.parentTile.removeClass('mfb-tile');
+			this.parentTile.addClass('mfb-virtual-spare');
 			grid.appendChild(this.parentTile);
 		}
 
@@ -1116,14 +1117,9 @@ export class VaultBrowserView extends ItemView {
 			tile.removeClass('is-drag-over');
 			tile.removeClass('mfb-virtual-spare');
 			tile.addClass('mfb-tile');
-			if (tile.style.display === 'none') tile.style.display = '';
-			if (tile.style.order !== '0') tile.style.order = '0';
 		} else {
-			if (tile.hasClass('mfb-tile')) {
-				tile.removeClass('mfb-tile');
-				tile.addClass('mfb-virtual-spare');
-			}
-			if (tile.style.display !== 'none') tile.style.display = 'none';
+			tile.removeClass('mfb-tile');
+			tile.addClass('mfb-virtual-spare');
 		}
 	}
 
@@ -3017,7 +3013,6 @@ export class VaultBrowserView extends ItemView {
 		tile.empty();
 		tile.className = 'mfb-virtual-spare';
 		tile.removeAttribute('style');
-		tile.style.display = 'none';
 		if (!this.virtualSpareTiles.includes(tile)) this.virtualSpareTiles.push(tile);
 	}
 
@@ -3364,14 +3359,12 @@ export class VaultBrowserView extends ItemView {
 				video.removeAttribute('src');
 				video.load();
 				video.remove();
-				fallback.style.display = '';
 			};
 
 			const start = (): void => {
 				if (disposed || activeVideo) return;
 				// Only one video decoder may be active at a time across the view.
 				this.stopOtherTileVideos(tile);
-				fallback.style.display = 'none';
 				const video = thumb.createEl('video', {
 					attr: {
 						src: this.app.vault.getResourcePath(file),

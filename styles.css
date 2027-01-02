@@ -513,6 +513,10 @@
 	color: var(--text-muted);
 }
 
+.mfb-tile.is-video-playing .mfb-video-fallback {
+	display: none;
+}
+
 .mfb-file-icon {
 	display: flex;
 }
