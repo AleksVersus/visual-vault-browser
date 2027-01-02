@@ -1,0 +1,103 @@
+{
+  "preAborted": {
+    "result": null,
+    "loadCalls": 0
+  },
+  "fallbackUnavailable": {
+    "urlOk": true,
+    "ms": 277,
+    "type": "image/jpeg",
+    "bytes": 58976,
+    "dims": [
+      384,
+      288
+    ]
+  },
+  "fallbackConstructorThrow": {
+    "urlOk": true,
+    "type": "image/jpeg",
+    "bytes": 58976,
+    "dims": [
+      384,
+      288
+    ]
+  },
+  "fallbackDecodeReject": {
+    "urlOk": true,
+    "type": "image/jpeg",
+    "bytes": 58976,
+    "dims": [
+      384,
+      288
+    ]
+  },
+  "corrupt": {
+    "firstResult": null,
+    "secondResult": null,
+    "loadCallsFirst": 1,
+    "loadCallsSecond": 1,
+    "failures": 1
+  },
+  "cancel": {
+    "activeAtAbort": 2,
+    "nonAborted": [
+      "url",
+      "url",
+      "url"
+    ],
+    "abortedSubscribers": [
+      "pending",
+      "pending",
+      "pending"
+    ],
+    "loaded": 4,
+    "loadedPaths": [
+      "_bench/img-large-200/large_010.jpg",
+      "_bench/img-large-200/large_011.jpg",
+      "_bench/img-large-200/large_012.jpg",
+      "_bench/img-large-200/large_015.jpg"
+    ],
+    "pendingAfter": 0,
+    "activeAfter": 0,
+    "queueAfter": 0,
+    "cacheSize": 4
+  },
+  "warmCache": {
+    "coldLoads": 1,
+    "coldOk": true,
+    "warmOk": true,
+    "loadsAfterWarm": 1
+  },
+  "big.png": {
+    "src": 11857,
+    "type": "image/webp",
+    "bytes": 850,
+    "dims": [
+      384,
+      288
+    ]
+  },
+  "small.png": {
+    "src": 804,
+    "type": "image/png",
+    "bytes": 804,
+    "dims": [
+      200,
+      100
+    ]
+  },
+  "big.webp": {
+    "src": 1112,
+    "type": "image/webp",
+    "bytes": 766,
+    "dims": [
+      384,
+      288
+    ]
+  },
+  "smallPngExact": {
+    "sameBytes": true,
+    "type": "image/png",
+    "bytes": 804
+  }
+}

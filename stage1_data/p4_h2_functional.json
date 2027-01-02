@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "path": "_bench/img-large-200/large_000.jpg",
+      "ms": 132.6,
+      "type": "image/jpeg",
+      "bytes": 13622,
+      "dims": [
+        384,
+        288
+      ],
+      "srcSize": 7811902
+    },
+    {
+      "path": "_bench/img-large-200/large_001.jpg",
+      "ms": 123,
+      "type": "image/jpeg",
+      "bytes": 13519,
+      "dims": [
+        384,
+        288
+      ],
+      "srcSize": 7812444
+    },
+    {
+      "path": "_bench/img-small-200/small_00000.jpg",
+      "ms": 70.9,
+      "type": "image/jpeg",
+      "bytes": 5684,
+      "dims": [
+        230,
+        143
+      ],
+      "srcSize": 5684
+    },
+    {
+      "path": "_bench/img-1000/image_00030.jpg",
+      "ms": 167.1,
+      "type": "image/jpeg",
+      "bytes": 7266,
+      "dims": [
+        384,
+        256
+      ],
+      "srcSize": 31365
+    },
+    {
+      "path": "_bench/img-1000/image_00341.jpg",
+      "ms": 27.1,
+      "type": "image/jpeg",
+      "bytes": 28982,
+      "dims": [
+        384,
+        240
+      ],
+      "srcSize": 307043
+    }
+  ],
+  "decoderCalls": 4,
+  "decoderErrors": 0,
+  "ui": {
+    "openMs": 287,
+    "tiles": 56,
+    "imgs": 13,
+    "loaded": 13,
+    "fallbacks": 1,
+    "decoderCalls": 14,
+    "decoderErrors": 0
+  },
+  "corrupt": {
+    "result": null,
+    "failuresAfter": 1
+  },
+  "exif": {
+    "dims": [
+      100,
+      200
+    ],
+    "type": "image/jpeg",
+    "bytes": 1201
+  }
+}

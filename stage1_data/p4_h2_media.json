@@ -1,0 +1,2838 @@
+{
+  "meta": {
+    "startedAt": "2027-01-02T08:15:13.594Z",
+    "mode": "media",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "pluginVersion": "1.1.3",
+    "quietBefore": {
+      "rendererCPU": 0.003331000000001083,
+      "task": 0.0023449999999999305,
+      "total": 0.023750000000001242
+    }
+  },
+  "scenarios": [
+    {
+      "group": "media",
+      "folder": "img-small-200",
+      "repeat": 1,
+      "page": {
+        "openMs": 125.90000000037253,
+        "twoRafMs": 144.79999999981374,
+        "initial": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 433,
+          "thumbs": 32,
+          "imgs": 27,
+          "imgSrc": 27,
+          "loadedImgs": 27,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 28,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 23.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 11.699999999254942,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 23.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 37.399999998509884,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 23.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 77.29999999795109,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 12834.699999999255,
+            "duration": 126
+          },
+          {
+            "start": 14498.699999999255,
+            "duration": 68
+          },
+          {
+            "start": 16026.399999999441,
+            "duration": 95
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 2.4831689999999997,
+        "ScriptDuration": 0.08213599999999999,
+        "LayoutDuration": 0.130965,
+        "RecalcStyleDuration": 0.19319400000000003,
+        "LayoutCount": 77,
+        "RecalcStyleCount": 69,
+        "Nodes": 1675,
+        "JSHeapUsedSize": 1744712,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.6064769999999999,
+        "renderer:7916": 1.3982600000000005,
+        "GPU:12156": 2.140752
+      },
+      "totalCpuSeconds": 4.145489,
+      "rendererCPU": 1.3982600000000005,
+      "longTasks": [
+        {
+          "start": 12834.699999999255,
+          "duration": 126
+        },
+        {
+          "start": 14498.699999999255,
+          "duration": 68
+        },
+        {
+          "start": 16026.399999999441,
+          "duration": 95
+        }
+      ],
+      "extraLog": "initImgs=23/23 videos=0/0 scrollImgs=27 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-small-200",
+      "repeat": 2,
+      "page": {
+        "openMs": 124.09999999962747,
+        "twoRafMs": 145.90000000037253,
+        "initial": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 433,
+          "thumbs": 32,
+          "imgs": 27,
+          "imgSrc": 27,
+          "loadedImgs": 27,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 28,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 23.299999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 10.5,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 23.299999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 43.39999999944121,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 23.299999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 76.20000000018626,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 19165.199999999255,
+            "duration": 124
+          },
+          {
+            "start": 20826.39999999944,
+            "duration": 51
+          },
+          {
+            "start": 20878.5,
+            "duration": 83
+          },
+          {
+            "start": 22335.699999999255,
+            "duration": 84
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.8244039999999995,
+        "ScriptDuration": 0.07848600000000001,
+        "LayoutDuration": 0.13169799999999998,
+        "RecalcStyleDuration": 0.231553,
+        "LayoutCount": 78,
+        "RecalcStyleCount": 68,
+        "Nodes": -2408,
+        "JSHeapUsedSize": -3201168,
+        "Documents": -1
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.5707139999999997,
+        "renderer:7916": 2.2859929999999995,
+        "GPU:12156": 0.8950829999999996
+      },
+      "totalCpuSeconds": 3.751789999999999,
+      "rendererCPU": 2.2859929999999995,
+      "longTasks": [
+        {
+          "start": 19165.199999999255,
+          "duration": 124
+        },
+        {
+          "start": 20826.39999999944,
+          "duration": 51
+        },
+        {
+          "start": 20878.5,
+          "duration": 83
+        },
+        {
+          "start": 22335.699999999255,
+          "duration": 84
+        }
+      ],
+      "extraLog": "initImgs=23/23 videos=0/0 scrollImgs=27 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-small-200",
+      "repeat": 3,
+      "page": {
+        "openMs": 114.5,
+        "twoRafMs": 136.29999999981374,
+        "initial": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 433,
+          "thumbs": 32,
+          "imgs": 27,
+          "imgSrc": 27,
+          "loadedImgs": 27,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 28,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 19.299999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 8.700000000186265,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 19.299999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 27.299999999813735,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 19.299999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 61.09999999962747,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 25449.099999999627,
+            "duration": 114
+          },
+          {
+            "start": 27091.699999999255,
+            "duration": 61
+          },
+          {
+            "start": 28606.699999999255,
+            "duration": 92
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.6548929999999995,
+        "ScriptDuration": 0.06381800000000001,
+        "LayoutDuration": 0.11202400000000001,
+        "RecalcStyleDuration": 0.19513000000000003,
+        "LayoutCount": 74,
+        "RecalcStyleCount": 69,
+        "Nodes": -42,
+        "JSHeapUsedSize": -2232348,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.6103609999999997,
+        "renderer:7916": 2.061842999999998,
+        "GPU:12156": 0.7816209999999995
+      },
+      "totalCpuSeconds": 3.453824999999997,
+      "rendererCPU": 2.061842999999998,
+      "longTasks": [
+        {
+          "start": 25449.099999999627,
+          "duration": 114
+        },
+        {
+          "start": 27091.699999999255,
+          "duration": 61
+        },
+        {
+          "start": 28606.699999999255,
+          "duration": 92
+        }
+      ],
+      "extraLog": "initImgs=23/23 videos=0/0 scrollImgs=27 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-large-200",
+      "repeat": 1,
+      "page": {
+        "openMs": 121,
+        "twoRafMs": 142.5,
+        "initial": {
+          "tiles": 35,
+          "nodes": 448,
+          "thumbs": 35,
+          "imgs": 12,
+          "imgSrc": 12,
+          "loadedImgs": 12,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 13,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 417,
+          "thumbs": 32,
+          "imgs": 11,
+          "imgSrc": 11,
+          "loadedImgs": 11,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 12,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 20.5,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 9.200000000186265,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 20.5,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 28.799999999813735,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 20.5,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 43.200000000186265,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 31711.599999999627,
+            "duration": 121
+          },
+          {
+            "start": 33356.89999999944,
+            "duration": 71
+          },
+          {
+            "start": 34867.199999999255,
+            "duration": 73
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 2.874671,
+        "ScriptDuration": 0.045957000000000026,
+        "LayoutDuration": 0.157559,
+        "RecalcStyleDuration": 0.23947299999999994,
+        "LayoutCount": 76,
+        "RecalcStyleCount": 62,
+        "Nodes": -545,
+        "JSHeapUsedSize": -524520,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.3681189999999992,
+        "renderer:7916": 10.027718999999998,
+        "GPU:12156": 0.67807,
+        "network.mojom.NetworkService:6996": 0.00022700000000000498
+      },
+      "totalCpuSeconds": 11.074134999999998,
+      "rendererCPU": 10.027718999999998,
+      "longTasks": [
+        {
+          "start": 31711.599999999627,
+          "duration": 121
+        },
+        {
+          "start": 33356.89999999944,
+          "duration": 71
+        },
+        {
+          "start": 34867.199999999255,
+          "duration": 73
+        }
+      ],
+      "extraLog": "initImgs=12/12 videos=0/0 scrollImgs=11 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-large-200",
+      "repeat": 2,
+      "page": {
+        "openMs": 122.5,
+        "twoRafMs": 142.5,
+        "initial": {
+          "tiles": 35,
+          "nodes": 447,
+          "thumbs": 35,
+          "imgs": 11,
+          "imgSrc": 11,
+          "loadedImgs": 11,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 12,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 416,
+          "thumbs": 32,
+          "imgs": 10,
+          "imgSrc": 10,
+          "loadedImgs": 10,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 11,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 22.799999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 9.499999999068677,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 22.799999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 35.29999999888241,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 22.799999999813735,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 59.59999999869615,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 37955.09999999963,
+            "duration": 123
+          },
+          {
+            "start": 39608.799999999814,
+            "duration": 98
+          },
+          {
+            "start": 41101.699999999255,
+            "duration": 117
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 3.1034360000000003,
+        "ScriptDuration": 0.06397400000000003,
+        "LayoutDuration": 0.16647099999999992,
+        "RecalcStyleDuration": 0.3054089999999998,
+        "LayoutCount": 81,
+        "RecalcStyleCount": 61,
+        "Nodes": 602,
+        "JSHeapUsedSize": -17220,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.43798899999999996,
+        "renderer:7916": 10.98189,
+        "GPU:12156": 0.6747649999999998
+      },
+      "totalCpuSeconds": 12.094643999999999,
+      "rendererCPU": 10.98189,
+      "longTasks": [
+        {
+          "start": 37955.09999999963,
+          "duration": 123
+        },
+        {
+          "start": 39608.799999999814,
+          "duration": 98
+        },
+        {
+          "start": 41101.699999999255,
+          "duration": 117
+        }
+      ],
+      "extraLog": "initImgs=11/11 videos=0/0 scrollImgs=10 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-large-200",
+      "repeat": 3,
+      "page": {
+        "openMs": 116.80000000074506,
+        "twoRafMs": 137.1000000005588,
+        "initial": {
+          "tiles": 35,
+          "nodes": 448,
+          "thumbs": 35,
+          "imgs": 12,
+          "imgSrc": 12,
+          "loadedImgs": 12,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 13,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 417,
+          "thumbs": 32,
+          "imgs": 11,
+          "imgSrc": 11,
+          "loadedImgs": 11,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 12,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 20.800000000745058,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 9.400000000372529,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 20.800000000745058,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 30.100000000558794,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 20.800000000745058,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 48.40000000037253,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 44188.39999999944,
+            "duration": 117
+          },
+          {
+            "start": 45836.299999999814,
+            "duration": 60
+          },
+          {
+            "start": 47342.09999999963,
+            "duration": 145
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 3.0372449999999986,
+        "ScriptDuration": 0.054949000000000026,
+        "LayoutDuration": 0.1552469999999999,
+        "RecalcStyleDuration": 0.267598,
+        "LayoutCount": 79,
+        "RecalcStyleCount": 62,
+        "Nodes": -42,
+        "JSHeapUsedSize": -111808,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.4083629999999996,
+        "renderer:7916": 10.784234999999995,
+        "GPU:12156": 0.6760279999999987
+      },
+      "totalCpuSeconds": 11.868625999999994,
+      "rendererCPU": 10.784234999999995,
+      "longTasks": [
+        {
+          "start": 44188.39999999944,
+          "duration": 117
+        },
+        {
+          "start": 45836.299999999814,
+          "duration": 60
+        },
+        {
+          "start": 47342.09999999963,
+          "duration": 145
+        }
+      ],
+      "extraLog": "initImgs=12/12 videos=0/0 scrollImgs=11 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-1000",
+      "repeat": 1,
+      "page": {
+        "openMs": 123.70000000018626,
+        "twoRafMs": 143.1000000005588,
+        "initial": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 30054,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 433,
+          "thumbs": 32,
+          "imgs": 27,
+          "imgSrc": 27,
+          "loadedImgs": 27,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 28,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 29111,
+          "scrollHeight": 29766,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 30054,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 23.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 9.999999999068677,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 23.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 36.39999999944121,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 23.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 60,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 50420.799999999814,
+            "duration": 124
+          },
+          {
+            "start": 52075,
+            "duration": 58
+          },
+          {
+            "start": 53578,
+            "duration": 81
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.8810579999999995,
+        "ScriptDuration": 0.06354299999999996,
+        "LayoutDuration": 0.12315999999999994,
+        "RecalcStyleDuration": 0.1817310000000001,
+        "LayoutCount": 78,
+        "RecalcStyleCount": 71,
+        "Nodes": 461,
+        "JSHeapUsedSize": 93164,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.547688,
+        "renderer:7916": 2.593229000000001,
+        "GPU:12156": 0.8756230000000009
+      },
+      "totalCpuSeconds": 4.016540000000002,
+      "rendererCPU": 2.593229000000001,
+      "longTasks": [
+        {
+          "start": 50420.799999999814,
+          "duration": 124
+        },
+        {
+          "start": 52075,
+          "duration": 58
+        },
+        {
+          "start": 53578,
+          "duration": 81
+        }
+      ],
+      "extraLog": "initImgs=23/23 videos=0/0 scrollImgs=27 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-1000",
+      "repeat": 2,
+      "page": {
+        "openMs": 118.6000000005588,
+        "twoRafMs": 137.29999999981374,
+        "initial": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 30054,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 433,
+          "thumbs": 32,
+          "imgs": 27,
+          "imgSrc": 27,
+          "loadedImgs": 27,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 28,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 29111,
+          "scrollHeight": 29766,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 30054,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 21.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 8.900000000372529,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 21.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 28.499999999068677,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 21.600000000558794,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 61.49999999906868,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 56692.699999999255,
+            "duration": 118
+          },
+          {
+            "start": 58337.59999999963,
+            "duration": 53
+          },
+          {
+            "start": 59862.299999999814,
+            "duration": 87
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.9267709999999987,
+        "ScriptDuration": 0.06420700000000001,
+        "LayoutDuration": 0.13414899999999985,
+        "RecalcStyleDuration": 0.19401400000000013,
+        "LayoutCount": 81,
+        "RecalcStyleCount": 68,
+        "Nodes": -545,
+        "JSHeapUsedSize": -357764,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.61496,
+        "renderer:7916": 2.6274140000000017,
+        "GPU:12156": 0.8174279999999996,
+        "network.mojom.NetworkService:6996": 0.0017609999999999848
+      },
+      "totalCpuSeconds": 4.061563000000001,
+      "rendererCPU": 2.6274140000000017,
+      "longTasks": [
+        {
+          "start": 56692.699999999255,
+          "duration": 118
+        },
+        {
+          "start": 58337.59999999963,
+          "duration": 53
+        },
+        {
+          "start": 59862.299999999814,
+          "duration": 87
+        }
+      ],
+      "extraLog": "initImgs=23/23 videos=0/0 scrollImgs=27 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "img-1000",
+      "repeat": 3,
+      "page": {
+        "openMs": 116.79999999981374,
+        "twoRafMs": 135.79999999981374,
+        "initial": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 30054,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 433,
+          "thumbs": 32,
+          "imgs": 27,
+          "imgSrc": 27,
+          "loadedImgs": 27,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 28,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 29111,
+          "scrollHeight": 29766,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 459,
+          "thumbs": 35,
+          "imgs": 23,
+          "imgSrc": 23,
+          "loadedImgs": 23,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 1,
+          "totalImgsDom": 24,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 30054,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 1000,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 22,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 9.000000000931323,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 22,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 23.30000000167638,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 22,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 34.60000000242144,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 63018.199999999255,
+            "duration": 117
+          },
+          {
+            "start": 66164.29999999981,
+            "duration": 61
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 1.7705300000000008,
+        "ScriptDuration": 0.046516,
+        "LayoutDuration": 0.11624699999999999,
+        "RecalcStyleDuration": 0.17993000000000015,
+        "LayoutCount": 75,
+        "RecalcStyleCount": 67,
+        "Nodes": 461,
+        "JSHeapUsedSize": 71236,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.6572779999999998,
+        "renderer:7916": 2.5180660000000046,
+        "GPU:12156": 0.8107970000000009,
+        "network.mojom.NetworkService:6996": 0.0006490000000000107
+      },
+      "totalCpuSeconds": 3.9867900000000054,
+      "rendererCPU": 2.5180660000000046,
+      "longTasks": [
+        {
+          "start": 63018.199999999255,
+          "duration": 117
+        },
+        {
+          "start": 66164.29999999981,
+          "duration": 61
+        }
+      ],
+      "extraLog": "initImgs=23/23 videos=0/0 scrollImgs=27 retImgs=23/23"
+    },
+    {
+      "group": "media",
+      "folder": "video-small-150",
+      "repeat": 1,
+      "page": {
+        "openMs": 162.70000000018626,
+        "twoRafMs": 184.30000000074506,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 4912,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 3970,
+          "scrollHeight": 4625,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 4912,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 32.59999999962747,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 22.5,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 32.59999999962747,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 63.59999999962747,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 32.59999999962747,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 101.99999999906868,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 69239.39999999944,
+            "duration": 163
+          },
+          {
+            "start": 70928.89999999944,
+            "duration": 109
+          },
+          {
+            "start": 71041.69999999925,
+            "duration": 81
+          },
+          {
+            "start": 72438,
+            "duration": 128
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.6152359999999994,
+        "ScriptDuration": 0.08934200000000003,
+        "LayoutDuration": 0.05541200000000002,
+        "RecalcStyleDuration": 0.287134,
+        "LayoutCount": 25,
+        "RecalcStyleCount": 29,
+        "Nodes": 1171,
+        "JSHeapUsedSize": -294180,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.02893100000000004,
+        "renderer:7916": 0.9308949999999996,
+        "GPU:12156": 0.1461389999999998,
+        "network.mojom.NetworkService:6996": 0.0003120000000000067
+      },
+      "totalCpuSeconds": 1.1062769999999995,
+      "rendererCPU": 0.9308949999999996,
+      "longTasks": [
+        {
+          "start": 69239.39999999944,
+          "duration": 163
+        },
+        {
+          "start": 70928.89999999944,
+          "duration": 109
+        },
+        {
+          "start": 71041.69999999925,
+          "duration": 81
+        },
+        {
+          "start": 72438,
+          "duration": 128
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-small-150",
+      "repeat": 2,
+      "page": {
+        "openMs": 179.70000000018626,
+        "twoRafMs": 201.79999999981374,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 4912,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 3970,
+          "scrollHeight": 4625,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 4912,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 21.90000000037253,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 12.700000000186265,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 21.90000000037253,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 42.700000000186265,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 21.90000000037253,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 73.29999999981374,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 75522.79999999981,
+            "duration": 179
+          },
+          {
+            "start": 77245.5,
+            "duration": 89
+          },
+          {
+            "start": 78776.39999999944,
+            "duration": 142
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.5214229999999986,
+        "ScriptDuration": 0.07039200000000001,
+        "LayoutDuration": 0.04135599999999995,
+        "RecalcStyleDuration": 0.3075730000000001,
+        "LayoutCount": 25,
+        "RecalcStyleCount": 29,
+        "Nodes": 2639,
+        "JSHeapUsedSize": 647204,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.02909600000000001,
+        "renderer:7916": 0.5560949999999991,
+        "GPU:12156": 0.16218699999999941,
+        "network.mojom.NetworkService:6996": 0.0006289999999999907
+      },
+      "totalCpuSeconds": 0.7480069999999985,
+      "rendererCPU": 0.5560949999999991,
+      "longTasks": [
+        {
+          "start": 75522.79999999981,
+          "duration": 179
+        },
+        {
+          "start": 77245.5,
+          "duration": 89
+        },
+        {
+          "start": 78776.39999999944,
+          "duration": 142
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-small-150",
+      "repeat": 3,
+      "page": {
+        "openMs": 173.79999999981374,
+        "twoRafMs": 195.29999999981374,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 4912,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 3970,
+          "scrollHeight": 4625,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 4912,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 150,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 23,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 12.700000000186265,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 23,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 48.799999999813735,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 23,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 70.59999999962747,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 81874.29999999981,
+            "duration": 173
+          },
+          {
+            "start": 83594.09999999963,
+            "duration": 98
+          },
+          {
+            "start": 85114.79999999981,
+            "duration": 112
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.4809529999999995,
+        "ScriptDuration": 0.06671499999999997,
+        "LayoutDuration": 0.04212199999999999,
+        "RecalcStyleDuration": 0.27562200000000026,
+        "LayoutCount": 25,
+        "RecalcStyleCount": 29,
+        "Nodes": 2639,
+        "JSHeapUsedSize": 604344,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.027629000000000126,
+        "renderer:7916": 0.5069250000000025,
+        "GPU:12156": 0.13510999999999918,
+        "network.mojom.NetworkService:6996": 0.00022199999999999998
+      },
+      "totalCpuSeconds": 0.6698860000000018,
+      "rendererCPU": 0.5069250000000025,
+      "longTasks": [
+        {
+          "start": 81874.29999999981,
+          "duration": 173
+        },
+        {
+          "start": 83594.09999999963,
+          "duration": 98
+        },
+        {
+          "start": 85114.79999999981,
+          "duration": 112
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-small-300",
+      "repeat": 1,
+      "page": {
+        "openMs": 287.90000000037253,
+        "twoRafMs": 320,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 9349,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 8406,
+          "scrollHeight": 9061,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 9349,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 23.5,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 13.399999999441206,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 23.5,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 43.799999999813735,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 23.5,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 65.79999999981374,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 88195.79999999981,
+            "duration": 288
+          },
+          {
+            "start": 90025.5,
+            "duration": 89
+          },
+          {
+            "start": 91547.59999999963,
+            "duration": 116
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.7757959999999997,
+        "ScriptDuration": 0.08179700000000001,
+        "LayoutDuration": 0.04049400000000003,
+        "RecalcStyleDuration": 0.36804099999999984,
+        "LayoutCount": 23,
+        "RecalcStyleCount": 28,
+        "Nodes": -3018,
+        "JSHeapUsedSize": -107224,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.03075899999999976,
+        "renderer:7916": 1.146481999999999,
+        "GPU:12156": 0.12571200000000005,
+        "network.mojom.NetworkService:6996": 0.0010470000000000201
+      },
+      "totalCpuSeconds": 1.3039999999999987,
+      "rendererCPU": 1.146481999999999,
+      "longTasks": [
+        {
+          "start": 88195.79999999981,
+          "duration": 288
+        },
+        {
+          "start": 90025.5,
+          "duration": 89
+        },
+        {
+          "start": 91547.59999999963,
+          "duration": 116
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-small-300",
+      "repeat": 2,
+      "page": {
+        "openMs": 154.29999999981374,
+        "twoRafMs": 176.3999999994412,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 9349,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 8406,
+          "scrollHeight": 9061,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 9349,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 22.700000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 12.999999999068677,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 22.700000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 39.5,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 22.700000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 74.5,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 94626.29999999981,
+            "duration": 154
+          },
+          {
+            "start": 96331.29999999981,
+            "duration": 86
+          },
+          {
+            "start": 96419.29999999981,
+            "duration": 50
+          },
+          {
+            "start": 97845.5,
+            "duration": 123
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.4905919999999995,
+        "ScriptDuration": 0.07067999999999985,
+        "LayoutDuration": 0.042686,
+        "RecalcStyleDuration": 0.25636199999999976,
+        "LayoutCount": 26,
+        "RecalcStyleCount": 30,
+        "Nodes": 2639,
+        "JSHeapUsedSize": -71296,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.02876600000000007,
+        "renderer:7916": 0.5155990000000017,
+        "GPU:12156": 0.18337799999999937,
+        "network.mojom.NetworkService:6996": 0.00026799999999999047
+      },
+      "totalCpuSeconds": 0.7280110000000011,
+      "rendererCPU": 0.5155990000000017,
+      "longTasks": [
+        {
+          "start": 94626.29999999981,
+          "duration": 154
+        },
+        {
+          "start": 96331.29999999981,
+          "duration": 86
+        },
+        {
+          "start": 96419.29999999981,
+          "duration": 50
+        },
+        {
+          "start": 97845.5,
+          "duration": 123
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-small-300",
+      "repeat": 3,
+      "page": {
+        "openMs": 154.30000000074506,
+        "twoRafMs": 179.30000000074506,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 9349,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 8406,
+          "scrollHeight": 9061,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 9349,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 300,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 22.90000000037253,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 11.899999999441206,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 22.90000000037253,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 50.399999998509884,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 22.90000000037253,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 71.79999999888241,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 100920.5,
+            "duration": 154
+          },
+          {
+            "start": 102613.79999999981,
+            "duration": 100
+          },
+          {
+            "start": 104137.89999999944,
+            "duration": 110
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.47396699999999825,
+        "ScriptDuration": 0.07102399999999998,
+        "LayoutDuration": 0.040213000000000054,
+        "RecalcStyleDuration": 0.2549910000000004,
+        "LayoutCount": 25,
+        "RecalcStyleCount": 29,
+        "Nodes": 2639,
+        "JSHeapUsedSize": 70768,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.027890000000000192,
+        "renderer:7916": 0.49939399999999523,
+        "GPU:12156": 0.13643000000000072,
+        "network.mojom.NetworkService:6996": 0.00017100000000000448
+      },
+      "totalCpuSeconds": 0.6638849999999962,
+      "rendererCPU": 0.49939399999999523,
+      "longTasks": [
+        {
+          "start": 100920.5,
+          "duration": 154
+        },
+        {
+          "start": 102613.79999999981,
+          "duration": 100
+        },
+        {
+          "start": 104137.89999999944,
+          "duration": 110
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-large-200",
+      "repeat": 1,
+      "page": {
+        "openMs": 157.6000000005588,
+        "twoRafMs": 183.20000000018626,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 25.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 13.599999999627471,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 25.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 36.59999999869615,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 25.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 66.79999999888241,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 107244.29999999981,
+            "duration": 158
+          },
+          {
+            "start": 108943.59999999963,
+            "duration": 81
+          },
+          {
+            "start": 110468.5,
+            "duration": 129
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.48031500000000094,
+        "ScriptDuration": 0.063083,
+        "LayoutDuration": 0.044988999999999946,
+        "RecalcStyleDuration": 0.26344100000000026,
+        "LayoutCount": 26,
+        "RecalcStyleCount": 30,
+        "Nodes": 2639,
+        "JSHeapUsedSize": 16088,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.02784099999999956,
+        "renderer:7916": 0.5092250000000007,
+        "GPU:12156": 0.14709900000000076,
+        "network.mojom.NetworkService:6996": 0.00020200000000000773
+      },
+      "totalCpuSeconds": 0.6843670000000011,
+      "rendererCPU": 0.5092250000000007,
+      "longTasks": [
+        {
+          "start": 107244.29999999981,
+          "duration": 158
+        },
+        {
+          "start": 108943.59999999963,
+          "duration": 81
+        },
+        {
+          "start": 110468.5,
+          "duration": 129
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-large-200",
+      "repeat": 2,
+      "page": {
+        "openMs": 287.70000000018626,
+        "twoRafMs": 321.59999999962747,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 20.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 11.900000000372529,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 20.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 52.200000000186265,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 20.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 81.30000000074506,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 113531,
+            "duration": 287
+          },
+          {
+            "start": 115364.5,
+            "duration": 99
+          },
+          {
+            "start": 116875.5,
+            "duration": 121
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.9034119999999994,
+        "ScriptDuration": 0.09459499999999998,
+        "LayoutDuration": 0.04381900000000005,
+        "RecalcStyleDuration": 0.37123099999999987,
+        "LayoutCount": 23,
+        "RecalcStyleCount": 28,
+        "Nodes": -9275,
+        "JSHeapUsedSize": -437716,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.028693999999999775,
+        "renderer:7916": 1.2269760000000076,
+        "GPU:12156": 0.1326439999999991,
+        "network.mojom.NetworkService:6996": 0.00033099999999999796
+      },
+      "totalCpuSeconds": 1.3886450000000066,
+      "rendererCPU": 1.2269760000000076,
+      "longTasks": [
+        {
+          "start": 113531,
+          "duration": 287
+        },
+        {
+          "start": 115364.5,
+          "duration": 99
+        },
+        {
+          "start": 116875.5,
+          "duration": 121
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    },
+    {
+      "group": "media",
+      "folder": "video-large-200",
+      "repeat": 3,
+      "page": {
+        "openMs": 202.3999999994412,
+        "twoRafMs": 240.09999999962747,
+        "initial": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "scrolled": {
+          "tiles": 31,
+          "nodes": 778,
+          "thumbs": 32,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 32,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 5449,
+          "scrollHeight": 6104,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 31,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 31
+        },
+        "returned": {
+          "tiles": 35,
+          "nodes": 844,
+          "thumbs": 35,
+          "imgs": 0,
+          "imgSrc": 0,
+          "loadedImgs": 0,
+          "videos": 0,
+          "videoWithSrc": 0,
+          "videoReady": 0,
+          "videoError": 0,
+          "archiveMarks": 0,
+          "fallbacks": 35,
+          "totalImgsDom": 1,
+          "totalVideosDom": 0,
+          "bodyScrollTop": 0,
+          "scrollHeight": 6391,
+          "clientHeight": 655,
+          "virtualActive": true,
+          "viewTiles": 34,
+          "entryCount": 200,
+          "mediaCallbacks": null,
+          "tileCleanups": 34
+        },
+        "countersInitial": {
+          "renderCalls": 1,
+          "renderMs": 33.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 2,
+          "renderWindowMs": 20.5,
+          "disposeTileCalls": 0
+        },
+        "countersScrolled": {
+          "renderCalls": 1,
+          "renderMs": 33.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 4,
+          "renderWindowMs": 56.09999999962747,
+          "disposeTileCalls": 0
+        },
+        "countersReturned": {
+          "renderCalls": 1,
+          "renderMs": 33.200000000186265,
+          "tileCreateCalls": 0,
+          "tileCreateMs": 0,
+          "renderWindowCalls": 5,
+          "renderWindowMs": 90.59999999962747,
+          "disposeTileCalls": 0
+        },
+        "longTasks": [
+          {
+            "start": 119974.5,
+            "duration": 202
+          },
+          {
+            "start": 121722.5,
+            "duration": 100
+          },
+          {
+            "start": 123227,
+            "duration": 129
+          }
+        ]
+      },
+      "perf": {
+        "TaskDuration": 0.5491360000000007,
+        "ScriptDuration": 0.08189599999999997,
+        "LayoutDuration": 0.04606599999999972,
+        "RecalcStyleDuration": 0.30102599999999935,
+        "LayoutCount": 23,
+        "RecalcStyleCount": 28,
+        "Nodes": 2639,
+        "JSHeapUsedSize": -81528,
+        "Documents": 0
+      },
+      "cpuSecondsByProcess": {
+        "browser:2648": 0.04161200000000065,
+        "renderer:7916": 0.561963999999989,
+        "GPU:12156": 0.13583399999999912,
+        "network.mojom.NetworkService:6996": 0.0018390000000000073
+      },
+      "totalCpuSeconds": 0.7412489999999888,
+      "rendererCPU": 0.561963999999989,
+      "longTasks": [
+        {
+          "start": 119974.5,
+          "duration": 202
+        },
+        {
+          "start": 121722.5,
+          "duration": 100
+        },
+        {
+          "start": 123227,
+          "duration": 129
+        }
+      ],
+      "extraLog": "initImgs=0/0 videos=0/0 scrollImgs=0 retImgs=0/0"
+    }
+  ]
+}

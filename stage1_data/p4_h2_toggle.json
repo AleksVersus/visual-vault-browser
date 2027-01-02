@@ -1,0 +1,695 @@
+{
+  "meta": {
+    "startedAt": "2027-01-02T08:08:23.318Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.7.7 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36",
+    "inner": {
+      "w": 1024,
+      "h": 800,
+      "dpr": 1
+    },
+    "pluginVersion": "1.1.3",
+    "folder": "_bench/img-large-200"
+  },
+  "serviceBatches": [
+    {
+      "mode": "old",
+      "repeat": 1,
+      "n": 20,
+      "wallMs": 4606,
+      "loadMs": 3737,
+      "idleMs": 4006,
+      "ok": 20,
+      "total": 20,
+      "loads": 20,
+      "dims": [
+        384,
+        288
+      ],
+      "type": "image/jpeg",
+      "bytes": 58976,
+      "longTasks": [],
+      "perf": {
+        "TaskDuration": 1.8029169999999999,
+        "ScriptDuration": 0.0013040000000000005,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": -70032,
+        "Documents": 0
+      },
+      "rendererCPU": 8.357764000000003,
+      "totalCpuSeconds": 9.232931000000004,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.8170999999999999,
+        "renderer:10160": 8.357764000000003,
+        "GPU:8124": 0.0573630000000005,
+        "network.mojom.NetworkService:8424": 0.0007039999999999824
+      }
+    },
+    {
+      "mode": "new",
+      "repeat": 1,
+      "n": 20,
+      "wallMs": 2757,
+      "loadMs": 1844,
+      "idleMs": 2110,
+      "ok": 20,
+      "total": 20,
+      "loads": 20,
+      "dims": [
+        384,
+        288
+      ],
+      "type": "image/jpeg",
+      "bytes": 13622,
+      "longTasks": [],
+      "perf": {
+        "TaskDuration": 1.097613,
+        "ScriptDuration": 0.0019689999999999994,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 11680,
+        "Documents": 0
+      },
+      "rendererCPU": 4.712062000000003,
+      "totalCpuSeconds": 5.044961000000001,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.2383109999999995,
+        "renderer:10160": 4.712062000000003,
+        "GPU:8124": 0.09458799999999812
+      }
+    },
+    {
+      "mode": "old",
+      "repeat": 2,
+      "n": 20,
+      "wallMs": 4555,
+      "loadMs": 3661,
+      "idleMs": 3943,
+      "ok": 20,
+      "total": 20,
+      "loads": 20,
+      "dims": [
+        384,
+        288
+      ],
+      "type": "image/jpeg",
+      "bytes": 58976,
+      "longTasks": [],
+      "perf": {
+        "TaskDuration": 1.727065,
+        "ScriptDuration": 0.0022520000000000005,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 14900,
+        "Documents": 0
+      },
+      "rendererCPU": 8.157629000000014,
+      "totalCpuSeconds": 8.984263000000016,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.7655770000000004,
+        "renderer:10160": 8.157629000000014,
+        "GPU:8124": 0.059388000000001995,
+        "network.mojom.NetworkService:8424": 0.0016690000000000316
+      }
+    },
+    {
+      "mode": "new",
+      "repeat": 2,
+      "n": 20,
+      "wallMs": 2855,
+      "loadMs": 1955,
+      "idleMs": 2218,
+      "ok": 20,
+      "total": 20,
+      "loads": 20,
+      "dims": [
+        384,
+        288
+      ],
+      "type": "image/jpeg",
+      "bytes": 13622,
+      "longTasks": [],
+      "perf": {
+        "TaskDuration": 1.1848070000000002,
+        "ScriptDuration": 0.0013839999999999998,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "Nodes": 0,
+        "JSHeapUsedSize": 3392,
+        "Documents": 0
+      },
+      "rendererCPU": 5.050892000000005,
+      "totalCpuSeconds": 5.3769240000000025,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.22512000000000043,
+        "renderer:10160": 5.050892000000005,
+        "GPU:8124": 0.10091199999999745
+      }
+    }
+  ],
+  "uiScenarios": [
+    {
+      "mode": "old",
+      "repeat": 1,
+      "folder": "img-large-200",
+      "wallMs": 13948,
+      "openMs": 234,
+      "initialMs": 5610,
+      "scrolledMs": 6796,
+      "returnedMs": 615,
+      "initial": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "scrolled": {
+        "tiles": 31,
+        "nodes": 433,
+        "imgs": 27,
+        "loaded": 27,
+        "fallbacks": 1,
+        "scrollTop": 5449,
+        "scrollHeight": 6104,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "returned": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "initialLoads": 23,
+      "scrolledLoads": 27,
+      "totalLoads": 50,
+      "longTasks": [
+        {
+          "start": 473323.5,
+          "duration": 234
+        },
+        {
+          "start": 478936.0999999996,
+          "duration": 98
+        },
+        {
+          "start": 479039.2999999998,
+          "duration": 62
+        },
+        {
+          "start": 485734.2999999998,
+          "duration": 144
+        },
+        {
+          "start": 486345.7000000002,
+          "duration": 58
+        }
+      ],
+      "perf": {
+        "TaskDuration": 6.004295,
+        "ScriptDuration": 0.126519,
+        "LayoutDuration": 0.23082,
+        "RecalcStyleDuration": 0.400705,
+        "LayoutCount": 128,
+        "RecalcStyleCount": 98,
+        "Nodes": 844,
+        "JSHeapUsedSize": 141320,
+        "Documents": 0
+      },
+      "rendererCPU": 24.305439000000007,
+      "totalCpuSeconds": 27.274073000000012,
+      "cpuSecondsByProcess": {
+        "browser:1760": 2.0413130000000006,
+        "renderer:10160": 24.305439000000007,
+        "GPU:8124": 0.9255270000000024,
+        "network.mojom.NetworkService:8424": 0.0017939999999999623
+      }
+    },
+    {
+      "mode": "new",
+      "repeat": 1,
+      "folder": "img-large-200",
+      "wallMs": 8748,
+      "openMs": 199,
+      "initialMs": 3444,
+      "scrolledMs": 3726,
+      "returnedMs": 636,
+      "initial": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "scrolled": {
+        "tiles": 31,
+        "nodes": 433,
+        "imgs": 27,
+        "loaded": 27,
+        "fallbacks": 1,
+        "scrollTop": 5449,
+        "scrollHeight": 6104,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "returned": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "initialLoads": 23,
+      "scrolledLoads": 27,
+      "totalLoads": 50,
+      "longTasks": [
+        {
+          "start": 487668,
+          "duration": 199
+        },
+        {
+          "start": 491115.89999999944,
+          "duration": 130
+        },
+        {
+          "start": 494841.2000000002,
+          "duration": 156
+        },
+        {
+          "start": 495474.5999999996,
+          "duration": 73
+        }
+      ],
+      "perf": {
+        "TaskDuration": 4.434141999999998,
+        "ScriptDuration": 0.14197400000000002,
+        "LayoutDuration": 0.227699,
+        "RecalcStyleDuration": 0.40627100000000005,
+        "LayoutCount": 121,
+        "RecalcStyleCount": 97,
+        "Nodes": 83,
+        "JSHeapUsedSize": 6192,
+        "Documents": 0
+      },
+      "rendererCPU": 15.484356999999989,
+      "totalCpuSeconds": 17.19883599999999,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.7558100000000003,
+        "renderer:10160": 15.484356999999989,
+        "GPU:8124": 0.958126,
+        "network.mojom.NetworkService:8424": 0.0005430000000000157
+      }
+    },
+    {
+      "mode": "new",
+      "repeat": 2,
+      "folder": "img-large-200",
+      "wallMs": 8559,
+      "openMs": 182,
+      "initialMs": 3382,
+      "scrolledMs": 3650,
+      "returnedMs": 586,
+      "initial": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "scrolled": {
+        "tiles": 31,
+        "nodes": 433,
+        "imgs": 27,
+        "loaded": 27,
+        "fallbacks": 1,
+        "scrollTop": 5449,
+        "scrollHeight": 6104,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "returned": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "initialLoads": 23,
+      "scrolledLoads": 27,
+      "totalLoads": 50,
+      "longTasks": [
+        {
+          "start": 496779.7000000002,
+          "duration": 183
+        },
+        {
+          "start": 500166.5999999996,
+          "duration": 69
+        },
+        {
+          "start": 500240.7000000002,
+          "duration": 63
+        },
+        {
+          "start": 503817.89999999944,
+          "duration": 122
+        },
+        {
+          "start": 504400.7000000002,
+          "duration": 68
+        }
+      ],
+      "perf": {
+        "TaskDuration": 4.550590000000003,
+        "ScriptDuration": 0.10339500000000001,
+        "LayoutDuration": 0.22665599999999997,
+        "RecalcStyleDuration": 0.38121700000000003,
+        "LayoutCount": 122,
+        "RecalcStyleCount": 97,
+        "Nodes": 97,
+        "JSHeapUsedSize": 26132,
+        "Documents": 0
+      },
+      "rendererCPU": 15.77247700000001,
+      "totalCpuSeconds": 17.52888800000001,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.7628330000000005,
+        "renderer:10160": 15.77247700000001,
+        "GPU:8124": 0.9931230000000006,
+        "network.mojom.NetworkService:8424": 0.0004549999999999832
+      }
+    },
+    {
+      "mode": "old",
+      "repeat": 2,
+      "folder": "img-large-200",
+      "wallMs": 13477,
+      "openMs": 274,
+      "initialMs": 5879,
+      "scrolledMs": 6026,
+      "returnedMs": 630,
+      "initial": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "scrolled": {
+        "tiles": 31,
+        "nodes": 433,
+        "imgs": 27,
+        "loaded": 27,
+        "fallbacks": 1,
+        "scrollTop": 5449,
+        "scrollHeight": 6104,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "returned": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "initialLoads": 23,
+      "scrolledLoads": 27,
+      "totalLoads": 50,
+      "longTasks": [
+        {
+          "start": 505706.39999999944,
+          "duration": 274
+        },
+        {
+          "start": 511587.39999999944,
+          "duration": 67
+        },
+        {
+          "start": 511657.0999999996,
+          "duration": 74
+        },
+        {
+          "start": 517615,
+          "duration": 151
+        },
+        {
+          "start": 518242.0999999996,
+          "duration": 64
+        }
+      ],
+      "perf": {
+        "TaskDuration": 6.4305660000000024,
+        "ScriptDuration": 0.14639499999999994,
+        "LayoutDuration": 0.267053,
+        "RecalcStyleDuration": 0.42480699999999993,
+        "LayoutCount": 131,
+        "RecalcStyleCount": 97,
+        "Nodes": 97,
+        "JSHeapUsedSize": 8528,
+        "Documents": 0
+      },
+      "rendererCPU": 25.02525700000001,
+      "totalCpuSeconds": 28.21290500000001,
+      "cpuSecondsByProcess": {
+        "browser:1760": 2.2450849999999996,
+        "renderer:10160": 25.02525700000001,
+        "GPU:8124": 0.9411109999999994,
+        "network.mojom.NetworkService:8424": 0.0014520000000000088
+      }
+    },
+    {
+      "mode": "old",
+      "repeat": 3,
+      "folder": "img-large-200",
+      "wallMs": 13149,
+      "openMs": 177,
+      "initialMs": 5779,
+      "scrolledMs": 5791,
+      "returnedMs": 636,
+      "initial": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "scrolled": {
+        "tiles": 31,
+        "nodes": 433,
+        "imgs": 27,
+        "loaded": 27,
+        "fallbacks": 1,
+        "scrollTop": 5449,
+        "scrollHeight": 6104,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "returned": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "initialLoads": 23,
+      "scrolledLoads": 27,
+      "totalLoads": 50,
+      "longTasks": [
+        {
+          "start": 519559.5999999996,
+          "duration": 177
+        },
+        {
+          "start": 525385.5999999996,
+          "duration": 76
+        },
+        {
+          "start": 531131.3999999994,
+          "duration": 143
+        },
+        {
+          "start": 531764.7999999998,
+          "duration": 70
+        }
+      ],
+      "perf": {
+        "TaskDuration": 6.056443000000002,
+        "ScriptDuration": 0.09436700000000009,
+        "LayoutDuration": 0.24847000000000008,
+        "RecalcStyleDuration": 0.382201,
+        "LayoutCount": 127,
+        "RecalcStyleCount": 97,
+        "Nodes": 111,
+        "JSHeapUsedSize": 18056,
+        "Documents": 0
+      },
+      "rendererCPU": 24.15393199999997,
+      "totalCpuSeconds": 27.310064999999966,
+      "cpuSecondsByProcess": {
+        "browser:1760": 2.2407900000000005,
+        "renderer:10160": 24.15393199999997,
+        "GPU:8124": 0.9146049999999981,
+        "network.mojom.NetworkService:8424": 0.0007380000000000164
+      }
+    },
+    {
+      "mode": "new",
+      "repeat": 3,
+      "folder": "img-large-200",
+      "wallMs": 8868,
+      "openMs": 173,
+      "initialMs": 3576,
+      "scrolledMs": 3736,
+      "returnedMs": 621,
+      "initial": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "scrolled": {
+        "tiles": 31,
+        "nodes": 433,
+        "imgs": 27,
+        "loaded": 27,
+        "fallbacks": 1,
+        "scrollTop": 5449,
+        "scrollHeight": 6104,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "returned": {
+        "tiles": 35,
+        "nodes": 459,
+        "imgs": 23,
+        "loaded": 23,
+        "fallbacks": 1,
+        "scrollTop": 0,
+        "scrollHeight": 6391,
+        "clientHeight": 655,
+        "entryCount": 200,
+        "virtualActive": true
+      },
+      "initialLoads": 23,
+      "scrolledLoads": 27,
+      "totalLoads": 50,
+      "longTasks": [
+        {
+          "start": 533081.0999999996,
+          "duration": 173
+        },
+        {
+          "start": 536659.5999999996,
+          "duration": 57
+        },
+        {
+          "start": 536718.8999999994,
+          "duration": 72
+        },
+        {
+          "start": 540395.7999999998,
+          "duration": 140
+        },
+        {
+          "start": 541013.7999999998,
+          "duration": 66
+        }
+      ],
+      "perf": {
+        "TaskDuration": 4.583810999999997,
+        "ScriptDuration": 0.10827599999999993,
+        "LayoutDuration": 0.2163139999999999,
+        "RecalcStyleDuration": 0.3681509999999999,
+        "LayoutCount": 119,
+        "RecalcStyleCount": 97,
+        "Nodes": 83,
+        "JSHeapUsedSize": 7204,
+        "Documents": 0
+      },
+      "rendererCPU": 16.330077000000017,
+      "totalCpuSeconds": 18.058978000000018,
+      "cpuSecondsByProcess": {
+        "browser:1760": 0.7624719999999989,
+        "renderer:10160": 16.330077000000017,
+        "GPU:8124": 0.9651720000000026,
+        "network.mojom.NetworkService:8424": 0.0012570000000000081
+      }
+    }
+  ]
+}
