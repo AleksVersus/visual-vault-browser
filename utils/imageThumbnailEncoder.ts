@@ -30,15 +30,57 @@ export async function createScaledThumbnailBlob(
 ): Promise<Blob | null> {
 	if (signal.aborted || bytes.byteLength === 0) return null;
 	const maxDimension = options.maxDimension;
-	const originalBlob = new Blob([toOwnedArrayBuffer(bytes)], { type: mime });
 	const known = readImageDimensions(bytes);
 	const originalFits =
 		known !== null && Math.max(known.width, known.height) <= maxDimension;
+	let sourceBlob: Blob | null = null;
+	const getSourceBlob = (): Blob => {
+		if (!sourceBlob) {
+			sourceBlob = new Blob([toOwnedArrayBuffer(bytes)], { type: mime });
+		}
+		return sourceBlob;
+	};
 
 	if (known && originalFits && options.keepSmallOriginal !== false) {
-		return signal.aborted ? null : originalBlob;
+		return signal.aborted ? null : getSourceBlob();
 	}
 
+	// Chromium's createImageBitmap decodes a JPEG at full resolution before
+	// resizing it. WebCodecs ImageDecoder can use JPEG DCT scaling instead, so
+	// large photos are decoded at a fraction of their pixel count. Fall through
+	// to createImageBitmap when WebCodecs is unavailable or rejects the image.
+	if (mime === 'image/jpeg' && known && !originalFits) {
+		const frame = await decodeScaledJpegFrame(
+			bytes,
+			known,
+			maxDimension,
+			signal,
+		);
+		if (frame) {
+			try {
+				if (signal.aborted) return null;
+				const scale = Math.min(
+					1,
+					maxDimension / Math.max(frame.displayWidth, frame.displayHeight),
+				);
+				const width = Math.max(1, Math.round(frame.displayWidth * scale));
+				const height = Math.max(1, Math.round(frame.displayHeight * scale));
+				return await encodeBitmap(
+					frame,
+					width,
+					height,
+					mime,
+					signal,
+					options.quality,
+				);
+			} finally {
+				frame.close();
+			}
+		}
+		if (signal.aborted) return null;
+	}
+
+	const originalBlob = getSourceBlob();
 	let bitmap: ImageBitmap | null = null;
 	let decodedAtOriginalSize = false;
 	try {
@@ -91,8 +133,77 @@ export async function createScaledThumbnailBlob(
 	}
 }
 
+/**
+ * Decodes a JPEG at a reduced DCT scale via WebCodecs ImageDecoder when
+ * available. The decoder may pick a scale below the requested dimensions and
+ * Chromium rejects requests below the 1/8 scale, so ask for up to 2x the target
+ * size (clamped to the source size and at least 1/8) to stay at or above it.
+ */
+async function decodeScaledJpegFrame(
+	bytes: Uint8Array,
+	known: ImageDimensions,
+	maxDimension: number,
+	signal: AbortSignal,
+): Promise<VideoFrame | null> {
+	if (typeof ImageDecoder !== 'function') return null;
+	const scale = Math.min(
+		1,
+		maxDimension / Math.max(known.width, known.height),
+	);
+	const targetWidth = Math.max(1, Math.round(known.width * scale));
+	const targetHeight = Math.max(1, Math.round(known.height * scale));
+	const desiredWidth = Math.min(
+		known.width,
+		Math.max(targetWidth * 2, Math.ceil(known.width / 8)),
+	);
+	const desiredHeight = Math.min(
+		known.height,
+		Math.max(targetHeight * 2, Math.ceil(known.height / 8)),
+	);
+
+	let decoder: ImageDecoder | null = null;
+	let frame: VideoFrame | null = null;
+	const onAbort = (): void => {
+		decoder?.reset();
+	};
+	try {
+		decoder = new ImageDecoder({
+			data: bytes,
+			type: 'image/jpeg',
+			desiredWidth,
+			desiredHeight,
+		});
+		signal.addEventListener('abort', onAbort, { once: true });
+		if (signal.aborted) {
+			decoder.reset();
+			return null;
+		}
+		const result = await decoder.decode();
+		frame = result.image;
+		if (
+			signal.aborted ||
+			frame.displayWidth <= 0 ||
+			frame.displayHeight <= 0
+		) {
+			frame.close();
+			frame = null;
+			return null;
+		}
+		const decoded = frame;
+		frame = null;
+		return decoded;
+	} catch {
+		frame?.close();
+		frame = null;
+		return null;
+	} finally {
+		signal.removeEventListener('abort', onAbort);
+		decoder?.close();
+	}
+}
+
 async function encodeBitmap(
-	bitmap: ImageBitmap,
+	bitmap: CanvasImageSource,
 	width: number,
 	height: number,
 	sourceMime: string,

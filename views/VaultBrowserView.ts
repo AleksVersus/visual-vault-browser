@@ -59,6 +59,12 @@ interface TileBinding {
 	controller: AbortController;
 }
 
+type PendingVaultEvent =
+	| { type: 'create'; file: TAbstractFile }
+	| { type: 'delete'; file: TAbstractFile }
+	| { type: 'rename'; file: TAbstractFile; oldPath: string }
+	| { type: 'modify'; file: TFile };
+
 type BrowserEntry = TFile | TFolder;
 type TileDragKind = 'file' | 'folder';
 type ReorderPlacement = 'before' | 'after';
@@ -260,6 +266,20 @@ export class VaultBrowserView extends ItemView {
 	private gridSyncScheduled = false;
 	private gridSyncToken = 0;
 	private initialRenderTimer: number | null = null;
+	/** Vault events relevant to this folder are coalesced into one refresh per task. */
+	private pendingVaultEvents: PendingVaultEvent[] = [];
+	private vaultEventFlushScheduled = false;
+	private pendingFullRender = false;
+	/** Defer vault refreshes while a batch rename is running and flush once at the end. */
+	private batchRenameInProgress = false;
+	/** Hidden/inactive tabs release DOM, media and pending work until shown again. */
+	private suspended = false;
+	private visibilityObserver: IntersectionObserver | null = null;
+	private suspendSelection: {
+		selected: string[];
+		anchor: string | null;
+		active: string | null;
+	} | null = null;
 
 	constructor(leaf: WorkspaceLeaf, private readonly plugin: VisualVaultBrowserPlugin) {
 		super(leaf);
@@ -291,10 +311,12 @@ export class VaultBrowserView extends ItemView {
 		this.unsubscribeSettings = this.plugin.onSettingsChange(() => this.handleSettingsChange());
 		this.registerVaultEvents();
 		this.registerInteractionEvents();
+		this.registerVisibilityEvents();
 		// Obsidian calls `setState()` right after `onOpen()`. Rendering now would
 		// build the whole grid for the default root folder and immediately throw
 		// it away for the requested folder. Defer until the state has arrived.
-		this.scheduleInitialRender();
+		if (this.isContainerVisible()) this.scheduleInitialRender();
+		else this.suspendView();
 	}
 
 	private scheduleInitialRender(): void {
@@ -302,7 +324,7 @@ export class VaultBrowserView extends ItemView {
 		if (this.initialRenderTimer !== null) win.clearTimeout(this.initialRenderTimer);
 		this.initialRenderTimer = win.setTimeout(() => {
 			this.initialRenderTimer = null;
-			if (this.isOpen) this.render();
+			if (this.isOpen && !this.suspended) this.render();
 		}, 0);
 	}
 
@@ -323,23 +345,39 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	async onClose(): Promise<void> {
-		this.cancelInitialRender();
-		if (this.tileDrag) this.finishTileDrag();
-		this.teardownVirtualization();
-		this.clearMediaLoaders();
 		this.isOpen = false;
+		this.suspended = false;
+		this.suspendSelection = null;
+		this.visibilityObserver?.disconnect();
+		this.visibilityObserver = null;
+		this.releaseViewDom();
 		this.unsubscribeSettings?.();
 		this.unsubscribeSettings = null;
 		this.selectedPaths.clear();
 		this.selectionAnchor = null;
 		this.activePath = null;
+		this.tabHeaderEl?.removeClass('mfb-tab-drop-target');
+		this.tabHeaderEl = null;
+	}
+
+	/** Tears down DOM/media without dropping the view's folder or subscriptions. */
+	private releaseViewDom(): void {
+		this.cancelInitialRender();
+		if (this.tileDrag) this.finishTileDrag();
+		this.teardownVirtualization();
+		this.clearMediaLoaders();
 		this.gridSyncToken++;
 		this.gridSyncScheduled = false;
+		this.pendingVaultEvents = [];
+		this.pendingFullRender = false;
 		for (const tile of this.tiles.values()) this.disposeTile(tile);
 		this.tiles.clear();
 		for (const tile of this.tilePool) this.disposeTile(tile);
 		this.tilePool.length = 0;
 		this.entries = [];
+		// Vault events are ignored while suspended/closed; drop the memoized
+		// folder listing so the next render reflects anything that changed.
+		this.sortedEntriesCache = null;
 		this.parentFolder = null;
 		this.parentTile = null;
 		this.gridEl = null;
@@ -347,8 +385,96 @@ export class VaultBrowserView extends ItemView {
 		this.contentEl.removeClass('is-drop-target');
 		this.contentEl.removeClass('is-reordering');
 		this.tabHeaderEl?.removeClass('mfb-tab-drop-target');
-		this.tabHeaderEl = null;
 		this.contentEl.empty();
+	}
+
+	private registerVisibilityEvents(): void {
+		this.registerEvent(
+			this.app.workspace.on('active-leaf-change', () => this.syncVisibility()),
+		);
+		this.registerEvent(
+			this.app.workspace.on('layout-change', () => this.syncVisibility()),
+		);
+		const doc = this.containerEl.ownerDocument;
+		this.registerDomEvent(doc, 'visibilitychange', () => this.syncVisibility());
+		const win = doc.defaultView;
+		if (win && typeof win.IntersectionObserver === 'function') {
+			this.visibilityObserver = new win.IntersectionObserver(
+				() => this.syncVisibility(),
+				{ threshold: 0 },
+			);
+			this.visibilityObserver.observe(this.containerEl);
+		}
+	}
+
+	private isContainerVisible(): boolean {
+		if (!this.isOpen) return false;
+		const el = this.containerEl;
+		if (!el.isConnected) return false;
+		const doc = el.ownerDocument;
+		if (doc.visibilityState === 'hidden') return false;
+		const check = (
+			el as HTMLElement & {
+				checkVisibility?: (options?: {
+					checkVisibilityCSS?: boolean;
+					visibilityProperty?: boolean;
+				}) => boolean;
+			}
+		).checkVisibility;
+		if (typeof check === 'function') {
+			try {
+				if (!check.call(el, { checkVisibilityCSS: true, visibilityProperty: true })) {
+					return false;
+				}
+			} catch {
+				if (!check.call(el)) return false;
+			}
+		}
+		const rects = el.getClientRects();
+		if (rects.length === 0) return false;
+		for (let index = 0; index < rects.length; index++) {
+			const rect = rects[index];
+			if (rect && rect.width > 0 && rect.height > 0) return true;
+		}
+		return false;
+	}
+
+	private syncVisibility(): void {
+		if (!this.isOpen) return;
+		const visible = this.isContainerVisible();
+		if (!visible && !this.suspended) this.suspendView();
+		else if (visible && this.suspended) this.resumeView();
+	}
+
+	/** Releases resources while this leaf is an inactive/hidden tab. */
+	private suspendView(): void {
+		if (this.suspended) return;
+		this.suspended = true;
+		this.suspendSelection = {
+			selected: Array.from(this.selectedPaths),
+			anchor: this.selectionAnchor,
+			active: this.activePath,
+		};
+		this.releaseViewDom();
+	}
+
+	private resumeView(): void {
+		if (!this.suspended) return;
+		this.suspended = false;
+		const snapshot = this.suspendSelection;
+		this.suspendSelection = null;
+		this.render();
+		if (!snapshot) return;
+		const validPaths = new Set(this.entries.map((entry) => entry.path));
+		for (const path of snapshot.selected) {
+			if (validPaths.has(path)) this.setTileSelected(path, true);
+		}
+		if (snapshot.anchor && validPaths.has(snapshot.anchor)) {
+			this.selectionAnchor = snapshot.anchor;
+		}
+		if (snapshot.active && validPaths.has(snapshot.active)) {
+			this.activePath = snapshot.active;
+		}
 	}
 
 	/**
@@ -458,13 +584,13 @@ export class VaultBrowserView extends ItemView {
 			if (isTileSize(state.tileSize)) this.tileSize = state.tileSize;
 		}
 		await super.setState(state, result);
-		if (this.isOpen) this.render();
+		if (this.isOpen && !this.suspended) this.render();
 		this.updateTabTitle();
 	}
 
 	private setFolder(path: string): void {
 		this.folderPath = normalizeFolderPath(path);
-		this.render();
+		if (!this.suspended) this.render();
 		this.updateTabTitle();
 	}
 
@@ -491,6 +617,8 @@ export class VaultBrowserView extends ItemView {
 		this.activePath = null;
 		this.gridSyncToken++;
 		this.gridSyncScheduled = false;
+		this.pendingVaultEvents = [];
+		this.pendingFullRender = false;
 		for (const tile of this.tiles.values()) this.disposeTile(tile);
 		this.tiles.clear();
 		for (const tile of this.tilePool) this.disposeTile(tile);
@@ -645,9 +773,19 @@ export class VaultBrowserView extends ItemView {
 		if (this.virtualActive) this.recomputeVirtualLayout();
 	}
 
+	private settingsChangeScheduled = false;
+
 	private handleSettingsChange(): void {
-		if (!this.isOpen) return;
-		if (this.sortMode === 'custom') this.applySortToGrid();
+		if (!this.isOpen || this.suspended || this.sortMode !== 'custom') return;
+		if (this.batchRenameInProgress) return;
+		if (this.settingsChangeScheduled) return;
+		this.settingsChangeScheduled = true;
+		queueMicrotask(() => {
+			this.settingsChangeScheduled = false;
+			if (!this.isOpen || this.suspended || this.sortMode !== 'custom') return;
+			if (this.batchRenameInProgress) return;
+			this.applySortToGrid();
+		});
 	}
 
 	private applySortToGrid(): void {
@@ -1373,31 +1511,27 @@ export class VaultBrowserView extends ItemView {
 	}
 
 	private handleCreate(file: TAbstractFile): void {
-		if (!this.isOpen) return;
+		if (!this.isOpen || this.suspended) return;
 
 		if (this.folderPath && file.path === this.folderPath) {
-			this.sortedEntriesCache = null;
-			this.render();
+			this.requestFullRender();
 			return;
 		}
 
 		if (getParentPath(file.path) !== this.folderPath) return;
-		this.sortedEntriesCache = null;
-		if (isBrowserEntry(file)) this.addEntry(file);
+		this.queueVaultEvent({ type: 'create', file });
 	}
 
 	private handleDelete(file: TAbstractFile): void {
-		if (!this.isOpen) return;
+		if (!this.isOpen || this.suspended) return;
 
 		if (this.isCurrentFolderOrAncestor(file.path)) {
-			this.sortedEntriesCache = null;
-			this.render();
+			this.requestFullRender();
 			return;
 		}
 
 		if (getParentPath(file.path) !== this.folderPath) return;
-		this.sortedEntriesCache = null;
-		this.removeEntry(file.path);
+		this.queueVaultEvent({ type: 'delete', file });
 	}
 
 	private handleRename(file: TAbstractFile, oldPath: string): void {
@@ -1410,97 +1544,145 @@ export class VaultBrowserView extends ItemView {
 				const suffix = this.folderPath.slice(oldPath.length);
 				this.folderPath = normalizeFolderPath(`${file.path}${suffix}`);
 			}
-			this.render();
 			this.updateTabTitle();
+			if (!this.suspended) this.requestFullRender();
 			return;
 		}
 
 		// A folder was moved/renamed to the path this view was waiting for.
 		if (this.folderPath && file.path === this.folderPath) {
-			this.render();
 			this.updateTabTitle();
+			if (!this.suspended) this.requestFullRender();
 			return;
 		}
 
+		if (this.suspended) return;
 		const wasVisible = getParentPath(oldPath) === this.folderPath;
 		const isVisible = getParentPath(file.path) === this.folderPath;
 		if (!wasVisible && !isVisible) return;
-		this.sortedEntriesCache = null;
-		const wasSelected = this.selectedPaths.has(oldPath);
-		const wasAnchor = this.selectionAnchor === oldPath;
-		const wasActive = this.activePath === oldPath;
-
-		// Obsidian mutates the TFile/TFolder path in place before/around the rename
-		// event, so the entry may already be found under file.path rather than oldPath.
-		if (wasVisible) this.removeEntry(oldPath, file);
-		if (isVisible && isBrowserEntry(file)) {
-			this.addEntry(file);
-			if (wasSelected) {
-				this.setTileSelected(file.path, true);
-				if (wasAnchor) this.selectionAnchor = file.path;
-				if (wasActive) this.activePath = file.path;
-			}
-		}
+		this.queueVaultEvent({ type: 'rename', file, oldPath });
 	}
 
 	private handleModify(file: TAbstractFile): void {
-		if (!this.isOpen || !(file instanceof TFile)) return;
+		if (!this.isOpen || this.suspended || !(file instanceof TFile)) return;
 		if (getParentPath(file.path) !== this.folderPath) return;
-		this.sortedEntriesCache = null;
-
-		// Re-create the tile so the preview picks up the fresh resource path
-		// (vault.getResourcePath embeds the file mtime for cache busting).
-		const wasSelected = this.selectedPaths.has(file.path);
-		const wasAnchor = this.selectionAnchor === file.path;
-		const wasActive = this.activePath === file.path;
-		this.removeEntry(file.path);
-		this.addEntry(file);
-		if (wasSelected) {
-			this.setTileSelected(file.path, true);
-			if (wasAnchor) this.selectionAnchor = file.path;
-			if (wasActive) this.activePath = file.path;
-		}
+		this.queueVaultEvent({ type: 'modify', file });
 	}
 
-	private addEntry(entry: BrowserEntry): void {
-		if (!this.gridEl) {
+	private requestFullRender(): void {
+		this.pendingFullRender = true;
+		this.queueVaultEventFlush();
+	}
+
+	private queueVaultEvent(event: PendingVaultEvent): void {
+		this.pendingVaultEvents.push(event);
+		this.queueVaultEventFlush();
+	}
+
+	private queueVaultEventFlush(): void {
+		if (this.vaultEventFlushScheduled || this.batchRenameInProgress) return;
+		this.vaultEventFlushScheduled = true;
+		queueMicrotask(() => {
+			this.vaultEventFlushScheduled = false;
+			if (!this.isOpen) {
+				this.pendingVaultEvents = [];
+				this.pendingFullRender = false;
+				return;
+			}
+			this.flushVaultEvents();
+		});
+	}
+
+	/**
+	 * Applies all vault events collected in the current task with a single
+	 * folder rebuild and at most one grid sync. Bulk operations (batch rename,
+	 * mass import/delete) therefore cost O(n log n) instead of O(n^2), and only
+	 * events touching the viewed folder enter the queue at all.
+	 */
+	private flushVaultEvents(): void {
+		const events = this.pendingVaultEvents;
+		const needsFullRender = this.pendingFullRender;
+		this.pendingVaultEvents = [];
+		this.pendingFullRender = false;
+
+		if (needsFullRender) {
+			this.sortedEntriesCache = null;
+			this.render();
+			return;
+		}
+		if (events.length === 0) return;
+
+		const modifiedPaths = new Set<string>();
+		let hasStructuralChange = false;
+
+		for (const event of events) {
+			if (event.type === 'rename') {
+				hasStructuralChange = true;
+				const wasSelected = this.selectedPaths.has(event.oldPath);
+				const wasAnchor = this.selectionAnchor === event.oldPath;
+				const wasActive = this.activePath === event.oldPath;
+				const isVisible =
+					isBrowserEntry(event.file) &&
+					getParentPath(event.file.path) === this.folderPath;
+
+				if (wasSelected) this.selectedPaths.delete(event.oldPath);
+				if (wasAnchor) this.selectionAnchor = null;
+				if (wasActive) this.activePath = null;
+				if (isVisible && wasSelected) this.selectedPaths.add(event.file.path);
+				if (isVisible && wasAnchor) this.selectionAnchor = event.file.path;
+				if (isVisible && wasActive) this.activePath = event.file.path;
+			} else if (event.type === 'delete') {
+				hasStructuralChange = true;
+				this.selectedPaths.delete(event.file.path);
+				if (this.selectionAnchor === event.file.path) this.selectionAnchor = null;
+				if (this.activePath === event.file.path) this.activePath = null;
+				modifiedPaths.delete(event.file.path);
+			} else if (event.type === 'create') {
+				hasStructuralChange = true;
+			} else if (event.type === 'modify') {
+				modifiedPaths.add(event.file.path);
+			}
+		}
+
+		const folder = this.getFolder();
+		if (!folder) {
 			this.render();
 			return;
 		}
 
-		const wasSelected = this.selectedPaths.has(entry.path);
-		const wasAnchor = this.selectionAnchor === entry.path;
-		const wasActive = this.activePath === entry.path;
-		this.removeEntry(entry.path);
-		this.insertEntrySorted(entry);
-		this.requestGridSync();
-		if (wasSelected) this.setTileSelected(entry.path, true);
-		if (wasAnchor) this.selectionAnchor = entry.path;
-		if (wasActive) this.activePath = entry.path;
-		this.updateEmptyState();
-	}
-
-	private insertEntrySorted(entry: BrowserEntry): void {
-		const mode = this.sortMode;
-		const customIndex = this.getCurrentCustomIndex();
-		const info = toSortInfo(entry);
-		// Binary search: the array is already sorted, so one insert costs
-		// O(log n) comparisons instead of rebuilding or scanning all entries.
-		let low = 0;
-		let high = this.entries.length;
-		while (low < high) {
-			const middle = (low + high) >> 1;
-			const existing = this.entries[middle];
-			if (
-				existing &&
-				compareSortInfo(info, toSortInfo(existing), mode, customIndex) < 0
-			) {
-				high = middle;
-			} else {
-				low = middle + 1;
+		// A modify-only refresh cannot change the order in name/custom modes,
+		// because names and custom indices are unaffected by mtime/size. Keep
+		// the sorted-list cache and update just the affected tile(s).
+		const orderAffected =
+			hasStructuralChange || this.sortMode === 'date' || this.sortMode === 'size';
+		if (orderAffected) {
+			this.sortedEntriesCache = null;
+			const nextEntries = this.getSortedEntriesForFolder(folder);
+			const validPaths = new Set(nextEntries.map((entry) => entry.path));
+			for (const path of Array.from(this.selectedPaths)) {
+				if (!validPaths.has(path)) this.selectedPaths.delete(path);
 			}
+			if (this.selectionAnchor && !validPaths.has(this.selectionAnchor)) {
+				this.selectionAnchor = null;
+			}
+			if (this.activePath && !validPaths.has(this.activePath)) {
+				this.activePath = null;
+			}
+
+			this.entries = nextEntries.slice();
 		}
-		this.entries.splice(low, 0, entry);
+
+		// Force remount of changed files so previews pick up the new mtime/size
+		// (vault.getResourcePath embeds mtime for cache busting).
+		for (const path of modifiedPaths) {
+			const tile = this.tiles.get(path);
+			if (!tile) continue;
+			this.tiles.delete(path);
+			this.releaseTile(tile);
+		}
+
+		this.syncGridWithEntries();
+		this.updateEmptyState();
 	}
 
 	/**
@@ -1756,7 +1938,18 @@ export class VaultBrowserView extends ItemView {
 			});
 		}
 
-		const renamed = await this.runBatchRenameJobs(jobs, failures);
+		this.batchRenameInProgress = true;
+		let renamed = 0;
+		try {
+			renamed = await this.runBatchRenameJobs(jobs, failures);
+		} finally {
+			this.batchRenameInProgress = false;
+			if (this.pendingVaultEvents.length > 0 || this.pendingFullRender) {
+				this.queueVaultEventFlush();
+			} else if (this.sortMode === 'custom') {
+				this.handleSettingsChange();
+			}
+		}
 		return { ok: failures.length === 0, total, renamed, failures };
 	}
 
