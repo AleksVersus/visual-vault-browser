@@ -1,0 +1,30 @@
+{
+  "at": "2027-01-02T13:32:33.174Z",
+  "build": "post-fix",
+  "img": "_bench/img-large-200/large_180.jpg",
+  "cbz": "_bench/archive-cbz-200/comic_00196.cbz",
+  "checks": {
+    "imageAbort": {
+      "settled": true,
+      "value": null,
+      "raceImmediate": "settled",
+      "services": {
+        "cache": 1,
+        "pending": 0,
+        "queue": 0,
+        "activeJobs": 0
+      }
+    },
+    "archiveAbort": {
+      "settled": true,
+      "value": null,
+      "raceImmediate": "settled",
+      "services": {
+        "cache": 0,
+        "pending": 0,
+        "queue": 0,
+        "activeJobs": 0
+      }
+    }
+  }
+}

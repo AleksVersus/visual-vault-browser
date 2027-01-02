@@ -370,6 +370,10 @@ export abstract class CachedThumbnailService {
 	private removeSubscriber(job: ThumbnailJob, subscriber: ThumbnailSubscriber): void {
 		if (!job.subscribers.delete(subscriber)) return;
 		this.cleanupSubscriber(subscriber);
+		// An aborted caller must still observe completion; otherwise its promise
+		// (and the tile/media closures in its `.then` handlers) stays pending
+		// forever even though the job is cancelled or finishes for other callers.
+		subscriber.resolve(null);
 		if (job.subscribers.size === 0 && !job.settled) {
 			this.cancelJob(job);
 		}

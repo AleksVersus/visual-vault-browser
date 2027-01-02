@@ -1,0 +1,64 @@
+{
+  "at": "2027-01-02T13:35:03.428Z",
+  "beforeStart": {
+    "live": 0,
+    "byType": {},
+    "stats": {
+      "created": 0,
+      "revoked": 0,
+      "revokedLive": 0,
+      "unknownRevoke": 0
+    },
+    "workers": {
+      "created": 0,
+      "terminated": 0,
+      "active": 0
+    }
+  },
+  "beforeState": {
+    "mem": {
+      "live": 13,
+      "byType": {
+        "image/webp": 12,
+        "text/javascript": 1
+      },
+      "stats": {
+        "created": 13,
+        "revoked": 0,
+        "revokedLive": 0,
+        "unknownRevoke": 0
+      },
+      "workers": {
+        "created": 1,
+        "terminated": 0,
+        "active": 1
+      }
+    },
+    "services": {
+      "cache": 12,
+      "pending": 11,
+      "queue": 9,
+      "activeJobs": 2
+    },
+    "leaves": 1
+  },
+  "afterDisable": {
+    "mem": {
+      "live": 0,
+      "byType": {},
+      "stats": {
+        "created": 13,
+        "revoked": 13,
+        "revokedLive": 13,
+        "unknownRevoke": 0
+      },
+      "workers": {
+        "created": 1,
+        "terminated": 1,
+        "active": 0
+      }
+    },
+    "pluginPresent": false,
+    "leaves": 1
+  }
+}

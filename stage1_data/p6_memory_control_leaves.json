@@ -1,0 +1,106 @@
+{
+  "at": "2027-01-02T13:33:05.572Z",
+  "cycles": [
+    {
+      "kind": "markdown-core",
+      "i": 1,
+      "c": {
+        "documents": 2,
+        "nodes": 62076,
+        "jsEventListeners": 1233
+      },
+      "m": {
+        "Documents": 2,
+        "JSEventListeners": 1233,
+        "Nodes": 62076
+      }
+    },
+    {
+      "kind": "markdown-core",
+      "i": 2,
+      "c": {
+        "documents": 2,
+        "nodes": 62169,
+        "jsEventListeners": 1268
+      },
+      "m": {
+        "Documents": 2,
+        "JSEventListeners": 1268,
+        "Nodes": 62169
+      }
+    },
+    {
+      "kind": "markdown-core",
+      "i": 3,
+      "c": {
+        "documents": 2,
+        "nodes": 62262,
+        "jsEventListeners": 1303
+      },
+      "m": {
+        "Documents": 2,
+        "JSEventListeners": 1303,
+        "Nodes": 62262
+      }
+    },
+    {
+      "kind": "plugin",
+      "i": 1,
+      "c": {
+        "documents": 3,
+        "nodes": 62377,
+        "jsEventListeners": 1338
+      },
+      "m": {
+        "Documents": 3,
+        "JSEventListeners": 1338,
+        "Nodes": 62377
+      }
+    },
+    {
+      "kind": "plugin",
+      "i": 2,
+      "c": {
+        "documents": 3,
+        "nodes": 62474,
+        "jsEventListeners": 1373
+      },
+      "m": {
+        "Documents": 3,
+        "JSEventListeners": 1373,
+        "Nodes": 62474
+      }
+    },
+    {
+      "kind": "plugin",
+      "i": 3,
+      "c": {
+        "documents": 3,
+        "nodes": 62571,
+        "jsEventListeners": 1408
+      },
+      "m": {
+        "Documents": 3,
+        "JSEventListeners": 1408,
+        "Nodes": 62571
+      }
+    }
+  ],
+  "ready": {
+    "plugin": true,
+    "leaves": 0,
+    "files": 19684
+  },
+  "before": {
+    "c": {
+      "documents": 2,
+      "nodes": 61921,
+      "jsEventListeners": 1198
+    },
+    "m": {
+      "Documents": 2,
+      "JSEventListeners": 1198,
+      "Nodes": 61921
+    }
+  }
+}

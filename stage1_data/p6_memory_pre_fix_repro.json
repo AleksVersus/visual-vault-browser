@@ -1,0 +1,28 @@
+{
+  "at": "2027-01-02T13:27:34.981Z",
+  "build": "pre-fix",
+  "img": "_bench/img-large-200/large_199.jpg",
+  "cbz": "_bench/archive-cbz-200/comic_00199.cbz",
+  "checks": {
+    "imageAbort": {
+      "settled": false,
+      "value": null,
+      "services": {
+        "cache": 1,
+        "pending": 0,
+        "queue": 0,
+        "activeJobs": 0
+      }
+    },
+    "archiveAbort": {
+      "settled": false,
+      "value": null,
+      "services": {
+        "cache": 0,
+        "pending": 0,
+        "queue": 0,
+        "activeJobs": 0
+      }
+    }
+  }
+}
